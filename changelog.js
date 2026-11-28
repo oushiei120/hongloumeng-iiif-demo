@@ -12,7 +12,7 @@
       badgeTip: (v) => `当前版本 ${v} · 点击查看更新日志`,
       meta: (s) => s ? `当前收录：${s.editions} 部古籍抄本 · 本地索引 ${s.local_leaves.toLocaleString()} 叶 · 公开示范 ${s.public_leaves.toLocaleString()} 叶 · ${s.chapters} 回边界` : '',
       currentBadge: '当前版本',
-      policyFoot: '版本规范：v0.x.0 仅用于阶段里程碑，日常功能增强与修复递增末位修订号 v0.x.y。'
+      policyFoot: '版本规范：仅在重大里程碑更新版本号，日常词表扩充与细节修复静默上线、不另立小版本号。'
     },
     ja: {
       newTag: '新着',
@@ -23,7 +23,7 @@
       badgeTip: (v) => `現在のバージョン ${v} · クリックで更新履歴を表示`,
       meta: (s) => s ? `収録状況：古鈔本 ${s.editions} 種 ・ ローカル索引 ${s.local_leaves.toLocaleString()} 葉 ・ 公開版 ${s.public_leaves.toLocaleString()} 葉 ・ ${s.chapters} 回境界` : '',
       currentBadge: '現在',
-      policyFoot: 'バージョン規約：v0.x.0 は主要マイルストーン時のみ更新し、日常の改善・修正は末尾番号 v0.x.y で管理します。'
+      policyFoot: 'バージョン規約：主要マイルストーン時のみバージョン番号を更新し、日常の辞書拡充や細部修正は静黙反映します。'
     }
   };
 
