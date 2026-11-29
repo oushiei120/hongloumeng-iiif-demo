@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>红楼梦藏书地图（GIS）· 十二种核心抄本/刻本公藏分布</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="./vendor/leaflet.min.css" />
+<script src="./vendor/leaflet.min.js"></script>
+<style>
+  :root {
+    --ink: #221e1a;
+    --ink-soft: #574f47;
+    --stone: #8a8075;
+    --paper: #f6f1e7;
+    --paper-pure: #fbf8f1;
+    --panel: #fffdf9;
+    --border: rgba(45, 36, 26, 0.12);
+    --cinnabar: #9e2a22;
+    --cinnabar-soft: rgba(158, 42, 34, 0.10);
+    --serif: "Source Han Serif TC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--paper); color: var(--ink); font-family: var(--sans);
+    letter-spacing: 0.015em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body, button, input, select, textarea { font-family: var(--sans); }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-thumb { background: rgba(45, 36, 26, 0.16); border-radius: 3px; }
+  body.is-embedded .hide-when-embedded,
+  body.is-embedded .h-brand { display: none !important; }
+  body.is-resizing { user-select: none; cursor: col-resize; }
+  body.is-resizing .map-stage { pointer-events: none; }
+
+  header {
+    height: 44px; background: #1c1916; color: #efe8dc;
+    padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .h-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .seal {
+    background: var(--cinnabar); color: #fff; font-family: var(--serif); font-weight: 700;
+    font-size: 11.5px; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.06em;
+  }
+  .h-title { font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+
+  .h-regions { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
+  .reg-btn {
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: #d5cbbd;
+    padding: 4px 10px; border-radius: 4px; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+    transition: all .15s;
+  }
+  .reg-btn:hover { color: #fff; border-color: rgba(255,255,255,0.36); }
+  .reg-btn.on { background: var(--cinnabar); border-color: var(--cinnabar); color: #fff; font-weight: 600; }
+
+  .h-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .t-toggle {
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #d5cbbd;
+    padding: 4px 10px; border-radius: 4px; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+  }
+  .t-toggle.on { background: rgba(180, 83, 9, 0.35); border-color: rgba(245, 158, 11, 0.65); color: #fef3c7; }
+  #tileSelect {
+    background: #2a2521; color: #f3ece0; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 4px; height: 26px; padding: 0 7px; font-size: 11.5px; cursor: pointer;
+  }
+  .h-link {
+    border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #d6ccc0;
+    padding: 4px 9px; border-radius: 4px; font-size: 11.5px; text-decoration: none; white-space: nowrap;
+  }
+  .h-link:hover { color: #fff; border-color: rgba(255,255,255,0.38); }
+
+  .main { display: flex; height: calc(100vh - 44px); }
+  .map-stage { flex: 1; min-width: 320px; position: relative; background: #ede6d6; overflow: hidden; }
+  #mapCanvas { width: 100%; height: 100%; background: #ede6d6; }
+
+  /* Subtle museum scroll frame vignette */
+  .map-stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 410;
+    box-shadow: inset 0 0 0 1px rgba(42,35,29,0.12), inset 0 0 36px rgba(80,62,40,0.10);
+  }
+
+  /* Curated Basemap Filters */
+  .theme-parchment .leaflet-tile-pane {
+    filter: grayscale(76%) sepia(36%) brightness(1.03) contrast(0.90) saturate(0.80);
+  }
+  .theme-terrain .leaflet-tile-pane {
+    filter: sepia(24%) contrast(0.94) brightness(1.03);
+  }
+  .theme-inkdark, .theme-inkdark #mapCanvas {
+    background: #141210 !important;
+  }
+  .theme-inkdark .leaflet-tile-pane {
+    filter: grayscale(100%) invert(92%) sepia(18%) brightness(0.85) contrast(0.96);
+  }
+  .theme-street .leaflet-tile-pane {
+    filter: saturate(0.55) sepia(12%);
+  }
+
+  /* Custom Leaflet Control Polish */
+  .leaflet-control-zoom a {
+    background: rgba(251, 248, 241, 0.94) !important;
+    color: var(--ink) !important;
+    border-color: rgba(45, 36, 26, 0.16) !important;
+    font-family: var(--serif);
+  }
+  .leaflet-control-attribution {
+    background: rgba(251, 248, 241, 0.78) !important;
+    font-size: 10px !important; color: var(--stone) !important;
+  }
+  .theme-inkdark .leaflet-control-attribution {
+    background: rgba(24, 21, 18, 0.80) !important; color: #a79d90 !important;
+  }
+
+  /* Calligraphic Seal-Tag Markers */
+  .gis-marker {
+    position: relative; width: 0; height: 0; cursor: pointer;
+  }
+  .gis-dot {
+    position: absolute; left: -12px; top: -12px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #3f3a34; color: #fff;
+    border: 2px solid #fbf8f1;
+    box-shadow: 0 2px 8px rgba(34, 24, 16, 0.30);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .gis-dot.has-ocr { background: var(--cinnabar); }
+  .gis-dot.cluster {
+    left: -14px; top: -14px; width: 28px; height: 28px;
+    background: var(--cinnabar); border-width: 2.5px; font-size: 12px;
+  }
+  .gis-marker:hover .gis-dot { transform: scale(1.16); }
+  .gis-marker.active .gis-dot {
+    background: #b45309; border-color: #fef3c7; transform: scale(1.20);
+    box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.25), 0 3px 10px rgba(0,0,0,0.3);
+  }
+
+  .gis-tag {
+    position: absolute; white-space: nowrap;
+    background: rgba(252, 249, 242, 0.94); color: #241e19;
+    border: 1px solid rgba(68, 52, 36, 0.22);
+    border-radius: 4px; padding: 2px 8px;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+    line-height: 1.4; letter-spacing: 0.015em;
+    box-shadow: 0 1px 5px rgba(34, 24, 16, 0.12);
+    pointer-events: auto;
+  }
+  .gis-tag small {
+    font-family: var(--sans); font-weight: 500; font-size: 10px;
+    color: var(--cinnabar); margin-left: 4px;
+  }
+  .gis-marker.active .gis-tag {
+    border-color: #b45309; background: #fffbeb; color: #78350f;
+  }
+  .theme-inkdark .gis-tag {
+    background: rgba(26, 22, 19, 0.92); color: #efe8dc;
+    border-color: rgba(214, 196, 170, 0.28);
+  }
+  .theme-inkdark .gis-tag small { color: #f87171; }
+
+  /* Exact directional tag anchors for zero collisions */
+  .gis-tag.dir-right  { left: 17px; top: -11px; }
+  .gis-tag.dir-left   { right: 17px; top: -11px; }
+  .gis-tag.dir-top    { left: 50%; transform: translateX(-50%); bottom: 16px; }
+  .gis-tag.dir-bottom { left: 50%; transform: translateX(-50%); top: 16px; }
+  .gis-tag.dir-tr     { left: 15px; bottom: 10px; }
+  .gis-tag.dir-br     { left: 15px; top: 10px; }
+
+  .leaflet-tooltip.gis-tip {
+    background: rgba(28, 25, 22, 0.92); color: #f6f1e7; border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 4px; font-family: var(--sans); font-size: 11.5px; padding: 4px 8px;
+  }
+
+  /* Map Floating Legend + Cartographic Subtitle */
+  .map-title-seal {
+    position: absolute; left: 54px; top: 12px; z-index: 450; pointer-events: none;
+    background: rgba(251, 248, 241, 0.90); border: 1px solid rgba(45, 36, 26, 0.16);
+    border-radius: 4px; padding: 5px 11px; font-family: var(--serif);
+    font-size: 12.5px; color: #3d342c; letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .theme-inkdark .map-title-seal {
+    background: rgba(26, 22, 19, 0.88); color: #dfd4c3; border-color: rgba(255,255,255,0.14);
+  }
+
+  .map-legend {
+    position: absolute; left: 12px; bottom: 16px; z-index: 450;
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(251, 248, 241, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid rgba(45, 36, 26, 0.14);
+    border-radius: 20px; padding: 5px 12px; font-size: 11px; color: var(--ink-soft);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .theme-inkdark .map-legend {
+    background: rgba(26, 22, 19, 0.86); color: #cec4b6; border-color: rgba(255,255,255,0.14);
+  }
+  .leg-row { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.16); }
+
+  /* Resizable Splitter + Right Panel */
+  .split-handle-x {
+    width: 6px; flex: 0 0 6px; cursor: col-resize; background: #ede7da;
+    border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; transition: background .15s;
+  }
+  .split-handle-x::after {
+    content: ""; width: 2px; height: 30px; border-radius: 2px; background: rgba(45,36,26,0.22);
+  }
+  .split-handle-x:hover, .split-handle-x.active { background: rgba(158,42,34,0.16); }
+  .split-handle-x:hover::after, .split-handle-x.active::after { background: var(--cinnabar); }
+
+  .detail-pane {
+    width: 390px; flex: 0 0 auto; min-width: 280px; max-width: 60vw;
+    background: var(--paper-pure); overflow-y: auto; padding: 16px 18px 40px;
+  }
+
+  .dir-head { margin: 0 0 10px; font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: 0.02em; }
+  .dir-sub { font-size: 12px; color: var(--stone); line-height: 1.6; margin-bottom: 14px; }
+  .grp-label {
+    font-size: 11px; font-weight: 600; color: var(--stone); letter-spacing: 0.05em;
+    margin: 14px 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+  }
+  .inst-item {
+    border: 1px solid var(--border); background: #fff; border-radius: 6px;
+    padding: 9px 11px; margin-bottom: 7px; cursor: pointer;
+    transition: border-color .16s, box-shadow .16s, transform .16s;
+  }
+  .inst-item:hover { border-color: rgba(158, 42, 34, 0.42); box-shadow: 0 3px 10px rgba(0,0,0,0.05); transform: translateY(-1px); }
+  .inst-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .inst-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .inst-city { font-size: 11px; color: var(--stone); white-space: nowrap; }
+  .inst-eds { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .mini-chip {
+    font-size: 11px; padding: 1.5px 6px; border-radius: 3px;
+    background: #f3ede2; color: var(--ink-soft);
+  }
+  .mini-chip.ocr { background: var(--cinnabar-soft); color: var(--cinnabar); font-weight: 600; }
+
+  .back-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink-soft);
+    padding: 4px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-bottom: 12px;
+  }
+  .back-btn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+  .sel-inst-title { font-family: var(--sans); font-size: 17.5px; font-weight: 600; margin: 0 0 4px; }
+  .sel-inst-en { font-size: 11.5px; color: var(--stone); margin-bottom: 12px; }
+
+  .ed-card {
+    border: 1px solid var(--border); background: #fff; border-radius: 7px;
+    padding: 12px 13px; margin-bottom: 11px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .ed-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .ed-card-title { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); }
+  .status-pill { font-size: 10.5px; padding: 2px 7px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  .st-ocr { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .st-pdf { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+  .st-miss { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
+
+  .ed-field { font-size: 12px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 4px; }
+  .ed-field b { color: var(--ink); font-weight: 600; }
+  .ed-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .act-btn {
+    border: 1px solid rgba(158, 42, 34, 0.35); background: #fff; color: var(--cinnabar);
+    border-radius: 4px; padding: 4px 10px; font-size: 11.5px; font-weight: 500; cursor: pointer;
+  }
+  .act-btn:hover { background: var(--cinnabar); color: #fff; }
+  .act-btn.primary { background: var(--cinnabar); color: #fff; border-color: var(--cinnabar); }
+  .act-btn.primary:hover { background: #822019; }
+
+  @media (max-width: 768px) {
+    .main { flex-direction: column; }
+    .map-stage { flex: 0 0 50vh; min-width: 0; width: 100%; }
+    .split-handle-x { display: none; }
+    .detail-pane { width: 100% !important; max-width: none; min-width: 0; flex: 1; padding: 14px 14px 32px; }
+    .h-regions { scrollbar-width: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-brand">
+    <span class="seal">藏书图</span>
+    <span class="h-title">红楼梦藏书地图（GIS）</span>
+  </div>
+  <div class="h-regions">
+    <button type="button" class="reg-btn on" data-reg="eurasia" onclick="zoomRegion('eurasia')">欧亚</button>
+    <button type="button" class="reg-btn" data-reg="china" onclick="zoomRegion('china')">中国</button>
+    <button type="button" class="reg-btn" data-reg="beijing" onclick="zoomRegion('beijing')">北京 (7)</button>
+    <button type="button" class="reg-btn" data-reg="jiangnan" onclick="zoomRegion('jiangnan')">沪宁 (3)</button>
+    <button type="button" class="reg-btn" data-reg="overseas" onclick="zoomRegion('overseas')">海外 (2)</button>
+  </div>
+  <div class="h-right">
+    <select id="tileSelect" onchange="switchBaseLayer(this.value)" title="底图风格">
+      <option value="parchment">宣纸</option>
+      <option value="terrain">地形</option>
+      <option value="inkdark">深墨</option>
+      <option value="street">街区</option>
+    </select>
+    <a class="h-link hide-when-embedded" href="./">返回检索</a>
+  </div>
+</header>
+
+<div class="main" id="mapSplit">
+  <div class="map-stage theme-parchment" id="mapStage">
+    <div id="mapCanvas"></div>
+    <div class="map-legend">
+      <div class="leg-row"><i class="leg-dot" style="background:var(--cinnabar)"></i><span>精选已入检</span></div>
+      <div class="leg-row"><i class="leg-dot" style="background:#3f3a34"></i><span>馆藏著录</span></div>
+    </div>
+  </div>
+  <div class="split-handle-x" id="mapResizer" title="拖拽调整地图与详情栏宽度（双击复位）"></div>
+  <aside class="detail-pane" id="mapDetailPane">正在载入藏馆与书志数据…</aside>
+</div>
+
+<script>
+const INSTITUTIONS = [
+  {
+    id: 'nlc', name: '中国国家图书馆', short: '国家图书馆', sub: '4 种核心抄本', en: 'National Library of China',
+    city: '中国 · 北京', region: 'beijing', lat: 39.9432, lng: 116.3235, labelDir: 'left',
+    primary_eds: ['jimao', 'mengfu', 'jiachen', 'zheng'],
+    note_eds: [{ ed_id: 'chengjia', label: '另有配本藏本（待核）' }, { ed_id: 'shuxu', label: '另藏朱南铣影钞本' }],
+    extra_notes: '国家图书馆为现存红楼古抄本最大公藏重镇：分藏己卯本大部，并独藏蒙府本（120回）、甲辰本（80回）、郑藏本（23–24回）。'
+  },
+  {
+    id: 'pku', name: '北京大学图书馆', short: '北京大学图书馆', sub: '庚辰本', en: 'Peking University Library',
+    city: '中国 · 北京', region: 'beijing', lat: 39.9929, lng: 116.3109, labelDir: 'left',
+    primary_eds: ['gengchen'],
+    note_eds: [{ ed_id: 'chengjia', label: '另藏程甲本' }],
+    extra_notes: '徐星署旧藏庚辰本由燕京大学转入北京大学图书馆，现存78回（原缺64、67回），系存世最早且保有完整庚辰题记与脂批系统的核心抄本之一。'
+  },
+  {
+    id: 'nmc', name: '中国国家博物馆', short: '国家博物馆', sub: '己卯本分藏', en: 'National Museum of China',
+    city: '中国 · 北京', region: 'beijing', lat: 39.9050, lng: 116.4015, labelDir: 'bottom',
+    primary_eds: ['jimao'],
+    note_eds: [],
+    extra_notes: '与中国国家图书馆分藏「己卯本」原抄与陶洙补配卷帙。'
+  },
+  {
+    id: 'clcn', name: '首都图书馆', short: '首都图书馆', sub: '舒序本', en: 'Capital Library of China',
+    city: '中国 · 北京', region: 'beijing', lat: 39.8732, lng: 116.4631, labelDir: 'right',
+    primary_eds: ['shuxu'],
+    note_eds: [],
+    extra_notes: '吴晓铃旧藏乾隆五十四年己酉（1789）舒元炜序本，存前40回。'
+  },
+  {
+    id: 'cass_lib', name: '中国社会科学院图书馆', short: '社科院图书馆', sub: '杨藏梦稿本', en: 'Library of Chinese Academy of Social Sciences',
+    city: '中国 · 北京', region: 'beijing', lat: 39.9082, lng: 116.4256, labelDir: 'top',
+    primary_eds: ['menggao'],
+    note_eds: [],
+    extra_notes: '杨继振旧藏《红楼梦稿》（题「兰墅阅过」），前80回脂本过录并带朱墨改笔、后40回呈程乙删节态。'
+  },
+  {
+    id: 'cass_lit', name: '中国社科院文学研究所图书馆', short: '社科院文学所', sub: '程甲原刊代表', en: 'Library of Institute of Literature, CASS',
+    city: '中国 · 北京', region: 'beijing', lat: 39.9096, lng: 116.4330, labelDir: 'right',
+    primary_eds: ['chengjia'],
+    note_eds: [],
+    extra_notes: '公认保存乾隆五十六年（1791）萃文书屋程甲本较纯正原刊本的代表馆藏。'
+  },
+  {
+    id: 'bnu', name: '北京师范大学图书馆', short: '北师大图书馆', sub: '程乙初刊本', en: 'Beijing Normal University Library',
+    city: '中国 · 北京', region: 'beijing', lat: 39.9616, lng: 116.3662, labelDir: 'right',
+    primary_eds: ['chengyi'],
+    note_eds: [],
+    extra_notes: '另藏公认较完好纯正之乾隆五十七年（1792）程乙本初刊木活字本。'
+  },
+  {
+    id: 'shm', name: '上海博物馆', short: '上海博物馆', sub: '甲戌本', en: 'Shanghai Museum',
+    city: '中国 · 上海', region: 'jiangnan', lat: 31.2289, lng: 121.4754, labelDir: 'right',
+    primary_eds: ['jiaxu'],
+    note_eds: [],
+    extra_notes: '清代刘铨福旧藏→民国胡适购藏并曾寄存美国康奈尔大学图书馆→2005年入藏上海博物馆（16回最古题记本）。'
+  },
+  {
+    id: 'shlib', name: '上海图书馆', short: '上海图书馆', sub: '戚沪本', en: 'Shanghai Library',
+    city: '中国 · 上海', region: 'jiangnan', lat: 31.2098, lng: 121.4445, labelDir: 'left',
+    primary_eds: ['qixu'],
+    note_eds: [],
+    extra_notes: '现藏「戚沪本」（残存40回抄本）。民国上海有正书局石印大/小字本即据戚序系统派生。'
+  },
+  {
+    id: 'njlib', name: '南京图书馆', short: '南京图书馆', sub: '戚宁本', en: 'Nanjing Library',
+    city: '中国 · 南京', region: 'jiangnan', lat: 32.0419, lng: 118.7966, labelDir: 'left',
+    primary_eds: ['qixu'],
+    note_eds: [],
+    extra_notes: '现藏「戚宁本」（80回工整楷书双行夹批抄本）。本库检索台现暂以1975年人民文学出版社有正大字影印本建索引。'
+  },
+  {
+    id: 'iom_ras', name: '俄罗斯科学院东方文献研究所', short: '俄科院东方所', sub: '列藏本', en: 'Institute of Oriental Manuscripts, RAS',
+    city: '俄罗斯 · 圣彼得堡', region: 'overseas', lat: 59.9447, lng: 30.3220, labelDir: 'right',
+    primary_eds: ['liecang'],
+    note_eds: [],
+    extra_notes: '清代传往俄国，1962年经李福清等重新发现。存78回（缺第5、6回），馆内已收 3,548 叶影印。'
+  },
+  {
+    id: 'utokyo_iasa', name: '东京大学东洋文化研究所（仓石文库）', short: '东京大学东文研', sub: '程乙仓石本', en: 'Institute for Advanced Studies on Asia, Univ. of Tokyo',
+    city: '日本 · 东京', region: 'overseas', lat: 35.7102, lng: 139.7618, labelDir: 'right',
+    primary_eds: ['chengyi'],
+    note_eds: [],
+    extra_notes: '汉学家仓石武四郎旧藏1792年程乙本原刻（即「仓石本」），已收齐 3,240 叶原刻影印。'
+  }
+];
+
+const OVERVIEW_CLUSTERS = [
+  { id: 'ov_bj', title: '北京 · 7 馆', sub: '9 种抄/刻本', count: 7, lat: 39.935, lng: 116.38, labelDir: 'top', hasOcr: true, action: () => zoomRegion('beijing') },
+  { id: 'ov_sh', title: '上海 · 2 馆', sub: '甲戌 · 戚沪', count: 2, lat: 31.22, lng: 121.46, labelDir: 'right', hasOcr: true, action: () => zoomRegion('shanghai') },
+  { id: 'ov_nj', title: '南京图书馆', sub: '戚宁本', count: 1, lat: 32.0419, lng: 118.7966, labelDir: 'left', hasOcr: true, instId: 'njlib' },
+  { id: 'ov_spb', title: '圣彼得堡 · 东方文献所', sub: '列藏本', count: 1, lat: 59.9447, lng: 30.3220, labelDir: 'right', hasOcr: false, instId: 'iom_ras' },
+  { id: 'ov_tyo', title: '东京大学', sub: '程乙仓石本', count: 1, lat: 35.7102, lng: 139.7618, labelDir: 'top', hasOcr: false, instId: 'utokyo_iasa' },
+];
+
+const BASE_TILES = {
+  parchment: {
+    url: 'https://wprd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&ltype=11&x={x}&y={y}&z={z}',
+    subdomains: '1234',
+    attr: '&copy; 高德舆图 (宣纸滤镜)',
+    gcj: true,
+    cls: 'theme-parchment',
+  },
+  terrain: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',
+    attr: '&copy; Esri World Terrain Base',
+    gcj: false,
+    cls: 'theme-terrain',
+  },
+  inkdark: {
+    url: 'https://wprd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&ltype=11&x={x}&y={y}&z={z}',
+    subdomains: '1234',
+    attr: '&copy; 高德舆图 (深墨展陈)',
+    gcj: true,
+    cls: 'theme-inkdark',
+  },
+  street: {
+    url: 'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+    subdomains: '1234',
+    attr: '&copy; 高德地图 AutoNavi',
+    gcj: true,
+    cls: 'theme-street',
+  }
+};
+
+function outOfChina(lat, lng) {
+  return lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271;
+}
+function wgs84ToGcj02(lat, lng) {
+  if (outOfChina(lat, lng)) return [lat, lng];
+  const a = 6378245.0, ee = 0.00669342162296594323;
+  const x = lng - 105.0, y = lat - 35.0;
+  let dLat = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+  dLat += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
+  dLat += (20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin(y / 3.0 * Math.PI)) * 2.0 / 3.0;
+  dLat += (160.0 * Math.sin(y / 12.0 * Math.PI) + 320.0 * Math.sin(y * Math.PI / 30.0)) * 2.0 / 3.0;
+  let dLng = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+  dLng += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
+  dLng += (20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin(x / 3.0 * Math.PI)) * 2.0 / 3.0;
+  dLng += (150.0 * Math.sin(x / 12.0 * Math.PI) + 300.0 * Math.sin(x / 30.0 * Math.PI)) * 2.0 / 3.0;
+  const radLat = lat / 180.0 * Math.PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - ee * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  dLat = (dLat * 180.0) / ((a * (1 - ee)) / (magic * sqrtMagic) * Math.PI);
+  dLng = (dLng * 180.0) / (a / sqrtMagic * Math.cos(radLat) * Math.PI);
+  return [lat + dLat, lng + dLng];
+}
+
+let MAP = null;
+let TILE_LAYER = null;
+let CUR_TILE_KEY = 'parchment';
+let MARKER_LAYER = null;
+let BIB_BY_ED = {};
+let PUBLIC_ED_MAP = {};
+let SELECTED_INST_ID = null;
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function displayLatLng(lat, lng) {
+  const spec = BASE_TILES[CUR_TILE_KEY] || BASE_TILES.parchment;
+  return spec.gcj ? wgs84ToGcj02(lat, lng) : [lat, lng];
+}
+
+function setupResizerAndEmbed() {
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embedded');
+  }
+  const pane = document.getElementById('mapDetailPane');
+  const handle = document.getElementById('mapResizer');
+  const saved = parseFloat(localStorage.getItem('hlm_map_side_w') || '');
+  if (saved && saved >= 280 && saved <= window.innerWidth * 0.6) pane.style.width = saved + 'px';
+
+  handle.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    document.body.classList.add('is-resizing');
+    handle.classList.add('active');
+    const onMove = (ev) => {
+      const rightW = window.innerWidth - ev.clientX;
+      const w = Math.max(280, Math.min(window.innerWidth * 0.6, rightW));
+      pane.style.width = w + 'px';
+    };
+    const onUp = (ev) => {
+      try { handle.releasePointerCapture(ev.pointerId); } catch (_) {}
+      document.body.classList.remove('is-resizing');
+      handle.classList.remove('active');
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      localStorage.setItem('hlm_map_side_w', String(Math.round(pane.getBoundingClientRect().width)));
+      if (MAP) MAP.invalidateSize();
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  });
+  handle.addEventListener('dblclick', () => {
+    pane.style.width = '390px';
+    localStorage.setItem('hlm_map_side_w', '390');
+    if (MAP) MAP.invalidateSize();
+  });
+}
+
+function edStatusInfo(edId) {
+  const pub = PUBLIC_ED_MAP[edId];
+  if (pub && pub.public_pages && pub.public_pages.length > 0) {
+    return { cls: 'st-ocr', label: `精选已入检（${pub.public_pages.length} 叶）`, hasOcr: true, hasShelf: true };
+  }
+  return { cls: 'st-miss', label: '馆藏著录', hasOcr: false, hasShelf: false };
+}
+
+function rebuildMarkers() {
+  if (!MAP) return;
+  MARKER_LAYER.clearLayers();
+  const z = MAP.getZoom();
+  const isDetail = z >= 9;
+  const sealEl = document.getElementById('mapModeSeal');
+  if (sealEl) {
+    sealEl.textContent = isDetail ? `精细视图 Lv.${z}` : `欧亚概览 Lv.${z}`;
+  }
+
+  if (!isDetail) {
+    OVERVIEW_CLUSTERS.forEach(c => {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="gis-marker">
+          <div class="gis-dot ${c.hasOcr ? 'cluster' : ''}">${c.count}</div>
+          <div class="gis-tag dir-${c.labelDir}">${esc(c.title)}<small>${esc(c.sub)}</small></div>
+        </div>`,
+        iconSize: [0, 0], iconAnchor: [0, 0]
+      });
+      const m = L.marker(displayLatLng(c.lat, c.lng), { icon }).addTo(MARKER_LAYER);
+      m.on('click', () => {
+        if (c.action) c.action();
+        else if (c.instId) selectInstitution(c.instId, true);
+      });
+    });
+    return;
+  }
+
+  INSTITUTIONS.forEach(inst => {
+    const anyOcr = inst.primary_eds.some(id => edStatusInfo(id).hasOcr);
+    const active = SELECTED_INST_ID === inst.id;
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="gis-marker ${active ? 'active' : ''}">
+        <div class="gis-dot ${anyOcr ? 'has-ocr' : ''}">${inst.primary_eds.length}</div>
+        <div class="gis-tag dir-${inst.labelDir}">${esc(inst.short)}<small>${esc(inst.sub)}</small></div>
+      </div>`,
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+    const m = L.marker(displayLatLng(inst.lat, inst.lng), { icon }).addTo(MARKER_LAYER);
+    m.bindTooltip(`${inst.name}（${inst.primary_eds.length}种）`, { direction: 'top', offset: [0, -16], className: 'gis-tip' });
+    m.on('click', () => selectInstitution(inst.id, false));
+  });
+}
+
+function switchBaseLayer(key) {
+  if (!MAP) return;
+  CUR_TILE_KEY = BASE_TILES[key] ? key : 'parchment';
+  const spec = BASE_TILES[CUR_TILE_KEY];
+  const stage = document.getElementById('mapStage');
+  stage.classList.remove('theme-parchment', 'theme-terrain', 'theme-inkdark', 'theme-street');
+  stage.classList.add(spec.cls);
+
+  if (TILE_LAYER) MAP.removeLayer(TILE_LAYER);
+  const opts = { attribution: spec.attr, maxZoom: 18 };
+  if (spec.subdomains) opts.subdomains = spec.subdomains;
+  TILE_LAYER = L.tileLayer(spec.url, opts).addTo(MAP);
+
+  rebuildMarkers();
+}
+
+function zoomRegion(reg) {
+  document.querySelectorAll('.reg-btn').forEach(b => b.classList.toggle('on', b.dataset.reg === reg));
+  if (!MAP) return;
+  const sm = window.innerWidth <= 600;
+  const pad = (tl, br) => sm ? { padding: [26, 26] } : { paddingTopLeft: tl, paddingBottomRight: br };
+  if (reg === 'eurasia') {
+    MAP.fitBounds(INSTITUTIONS.map(i => displayLatLng(i.lat, i.lng)), pad([70, 65], [140, 70]));
+  } else if (reg === 'china') {
+    const pts = INSTITUTIONS.filter(i => i.region !== 'overseas').map(i => displayLatLng(i.lat, i.lng));
+    MAP.fitBounds(pts, pad([75, 60], [140, 65]));
+  } else if (reg === 'beijing') {
+    const pts = INSTITUTIONS.filter(i => i.region === 'beijing').map(i => displayLatLng(i.lat, i.lng));
+    MAP.fitBounds(pts, pad([110, 65], [165, 70]));
+  } else if (reg === 'shanghai') {
+    const pts = INSTITUTIONS.filter(i => i.id === 'shm' || i.id === 'shlib').map(i => displayLatLng(i.lat, i.lng));
+    MAP.fitBounds(pts, { padding: sm ? [32, 32] : [95, 130], maxZoom: 13 });
+  } else if (reg === 'jiangnan') {
+    const pts = INSTITUTIONS.filter(i => i.region === 'jiangnan').map(i => displayLatLng(i.lat, i.lng));
+    MAP.fitBounds(pts, pad([110, 65], [130, 70]));
+  } else if (reg === 'overseas') {
+    const pts = INSTITUTIONS.filter(i => i.region === 'overseas').map(i => displayLatLng(i.lat, i.lng));
+    MAP.fitBounds(pts, pad([70, 70], [150, 70]));
+  }
+}
+
+function renderDirectory() {
+  SELECTED_INST_ID = null;
+  rebuildMarkers();
+  const pane = document.getElementById('mapDetailPane');
+  const groups = [
+    { key: 'beijing', title: '北京公藏机构（7 馆）' },
+    { key: 'jiangnan', title: '上海与南京（3 馆）' },
+    { key: 'overseas', title: '圣彼得堡与东京（2 馆）' },
+  ];
+  let html = `
+    <h2 class="dir-head">公藏机构（12 馆）</h2>
+  `;
+  groups.forEach(g => {
+    html += `<div class="grp-label">${g.title}</div>`;
+    INSTITUTIONS.filter(i => i.region === g.key).forEach(inst => {
+      const chips = inst.primary_eds.map(edId => {
+        const bib = BIB_BY_ED[edId];
+        const st = edStatusInfo(edId);
+        const name = (bib && bib.short_name_zh) || edId;
+        return `<span class="mini-chip ${st.hasOcr ? 'ocr' : ''}">${esc(name)}</span>`;
+      }).join('');
+      html += `<div class="inst-item" onclick="selectInstitution('${inst.id}', true)">
+        <div class="inst-top">
+          <span class="inst-name">${esc(inst.name)}</span>
+          <span class="inst-city">${esc(inst.city)}</span>
+        </div>
+        <div class="inst-eds">${chips}</div>
+      </div>`;
+    });
+  });
+  pane.innerHTML = html;
+}
+
+function selectInstitution(instId, fly = true) {
+  const inst = INSTITUTIONS.find(i => i.id === instId);
+  if (!inst) return;
+  SELECTED_INST_ID = instId;
+  if (fly && MAP) {
+    MAP.flyTo(displayLatLng(inst.lat, inst.lng), inst.region === 'beijing' ? 12 : 9, { duration: 0.55 });
+  }
+  rebuildMarkers();
+
+  const pane = document.getElementById('mapDetailPane');
+  let cards = inst.primary_eds.map(edId => {
+    const bib = BIB_BY_ED[edId] || {};
+    const st = edStatusInfo(edId);
+    const actions = [];
+    if (st.hasShelf) {
+      actions.push(`<button type="button" class="act-btn primary" onclick="jumpToSearchShelf('${edId}')">在检索台翻看原叶 ↗</button>`);
+    }
+    return `<div class="ed-card">
+      <div class="ed-card-head">
+        <span class="ed-card-title">${esc(bib.short_name_zh || edId)}</span>
+        <span class="status-pill ${st.cls}">${esc(st.label)}</span>
+      </div>
+      <div class="ed-field"><b>文献题名：</b>${esc(bib.canonical_title || '')}</div>
+      <div class="ed-field"><b>现存回数：</b>${esc(bib.chapters_extant || '')}</div>
+      <div class="ed-field"><b>年代与源流：</b>${esc(bib.dated_period || '')}</div>
+      <div class="ed-field"><b>递藏脉络：</b>${esc(bib.provenance_summary || '')}</div>
+      ${actions.length ? `<div class="ed-actions">${actions.join('')}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  if (inst.note_eds && inst.note_eds.length) {
+    cards += `<div class="grp-label">兼藏参考（配本 / 影钞）</div>` + inst.note_eds.map(ne => {
+      const bib = BIB_BY_ED[ne.ed_id] || {};
+      return `<div class="ed-card" style="background:#faf7f0">
+        <div class="ed-field"><b>${esc(bib.short_name_zh || ne.ed_id)}：</b>${esc(ne.label)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  pane.innerHTML = `
+    <button type="button" class="back-btn" onclick="renderDirectory()">← 返回全部 12 处藏馆</button>
+    <h2 class="sel-inst-title">${esc(inst.name)}</h2>
+    <div class="sel-inst-en">${esc(inst.city)} · ${esc(inst.en)}</div>
+    <div class="dir-sub">${esc(inst.extra_notes)}</div>
+    <div class="grp-label">本馆核心藏本（${inst.primary_eds.length} 种）</div>
+    ${cards}
+  `;
+  pane.scrollTop = 0;
+}
+
+function jumpToSearchShelf(edId) {
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'openShelfEdition', ed_id: edId }, '*');
+  } else {
+    location.href = './search.html';
+  }
+}
+
+window.addEventListener('message', (ev) => {
+  if (ev.data && ev.data.type === 'portalTabActive' && MAP) {
+    setTimeout(() => MAP.invalidateSize(), 60);
+  }
+});
+
+async function boot() {
+  setupResizerAndEmbed();
+  MAP = L.map('mapCanvas', { zoomControl: true, minZoom: 3 }).setView([40.0, 96.0], 3);
+  MARKER_LAYER = L.layerGroup().addTo(MAP);
+  MAP.on('zoomend', () => rebuildMarkers());
+
+  const [bibRes, citeRes] = await Promise.all([
+    fetch('./data/editions_metadata.json'),
+    fetch('./data/cite_config.json')
+  ]);
+  const bibData = await bibRes.json();
+  const citeData = await citeRes.json();
+  (bibData.editions || []).forEach(e => { BIB_BY_ED[e.ed_id] = e; });
+  PUBLIC_ED_MAP = (citeData && citeData.editions) || {};
+
+  switchBaseLayer('parchment');
+  zoomRegion(window.innerWidth <= 600 ? 'china' : 'eurasia');
+  renderDirectory();
+  window.addEventListener('resize', () => { if (MAP) MAP.invalidateSize(); });
+}
+
+boot();
+</script>
+</body>
+</html>
