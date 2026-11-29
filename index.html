@@ -191,9 +191,28 @@ function ensureLoaded(mod) {
   if (mod === 'search') {
     const curQs = new URLSearchParams(location.search);
     const pass = new URLSearchParams({ embed: '1' });
+    let cleanedParent = false;
     ['at', 'q', 't2', 'dist', 'lang'].forEach(k => {
-      if (curQs.has(k)) pass.set(k, curQs.get(k));
+      if (!curQs.has(k)) return;
+      let val = curQs.get(k);
+      if (k === 'q') {
+        const cleanQ = (val || '').split(/[\r\n]+/).map(s => s.trim()).find(Boolean) || '';
+        if (cleanQ !== val) {
+          cleanedParent = true;
+          if (cleanQ) curQs.set('q', cleanQ);
+          else curQs.delete('q');
+        }
+        val = cleanQ;
+        if (!val) return;
+      }
+      pass.set(k, val);
     });
+    if (cleanedParent) {
+      try {
+        const nextQs = curQs.toString();
+        history.replaceState(null, '', location.pathname + (nextQs ? '?' + nextQs : '') + location.hash);
+      } catch (e) {}
+    }
     src = './search.html?' + pass.toString();
   }
   fr.src = src;
@@ -235,6 +254,21 @@ window.addEventListener('message', (ev) => {
   if (!ev.data) return;
   if (ev.data.type === 'switchModule' && MODULES[ev.data.module]) {
     switchModule(ev.data.module);
+  } else if (ev.data.type === 'syncSearchUrl') {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('at');
+      if (ev.data.q) u.searchParams.set('q', ev.data.q); else u.searchParams.delete('q');
+      if (ev.data.t2) {
+        u.searchParams.set('t2', ev.data.t2);
+        u.searchParams.set('dist', ev.data.dist || '20');
+      } else {
+        u.searchParams.delete('t2');
+        u.searchParams.delete('dist');
+      }
+      if (ev.data.lang) u.searchParams.set('lang', ev.data.lang);
+      history.replaceState(null, '', u.toString());
+    } catch (e) {}
   } else if (ev.data.type === 'openShelfEdition' && ev.data.ed_id) {
     const wasLoaded = LOADED.search;
     switchModule('search');

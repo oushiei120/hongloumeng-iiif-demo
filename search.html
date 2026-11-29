@@ -1440,13 +1440,15 @@ function syncUrl() {
   try {
     const p = new URLSearchParams();
     const q = document.getElementById('queryInput').value.trim();
+    const t2 = PROX_MODE ? document.getElementById('proxTermInput').value.trim() : '';
+    const dist = PROX_MODE && t2 ? (document.getElementById('proxDistInput').value || '20') : '';
     if (q) p.set('q', q);
-    if (PROX_MODE) {
-      const t2 = document.getElementById('proxTermInput').value.trim();
-      if (t2) { p.set('t2', t2); p.set('dist', document.getElementById('proxDistInput').value || '20'); }
-    }
+    if (t2) { p.set('t2', t2); p.set('dist', dist); }
     p.set('lang', LANG);
     history.replaceState(null, '', location.pathname + '?' + p.toString());
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'syncSearchUrl', q, t2, dist, lang: LANG }, '*');
+    }
   } catch (e) {}
 }
 
@@ -1618,7 +1620,8 @@ async function boot() {
   });
 
   const qs = new URLSearchParams(location.search);
-  const q0 = qs.get('q');
+  const rawQ0 = qs.get('q');
+  const q0 = (rawQ0 || '').split(/[\r\n]+/).map(s => s.trim()).find(Boolean) || '';
   const t2_0 = qs.get('t2');
   if (q0) document.getElementById('queryInput').value = q0;
   if (t2_0) {
@@ -1626,6 +1629,7 @@ async function boot() {
     document.getElementById('proxTermInput').value = t2_0;
     if (qs.get('dist')) document.getElementById('proxDistInput').value = qs.get('dist');
   }
+  if (rawQ0 && q0 !== rawQ0) syncUrl();
   document.getElementById('searchBtn').disabled = false;
 
   HLMCite.init('./data/cite_config.json');
