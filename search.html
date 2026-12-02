@@ -1982,21 +1982,96 @@ function openParallel(qi, pick) {
   Object.assign(document.getElementById('stageCaption').dataset, { query: qShort, count: picks.length });
   updateStageCaption();
   CUR = { qi, picks, activeEd: pick ? pick.edId : picks[0].edId, focusKey };
-  picks.forEach((p, i) => { p.viewerId = mountWin(grid, p.hit, i); });
+  picks.forEach((p, i) => {
+    const zoomClose = Boolean(pick && pick.zoomClose && pick.edId === p.edId);
+    p.viewerId = mountWin(grid, p.hit, i, { zoomClose });
+  });
   setActiveWin(CUR.activeEd, !!pick);
 }
 
-// 点击结果行：保持诸本并观，只把该本定位到这一处
+// 点击结果行：保持诸本并观，原位聚焦并放大到所搜句段（再次点击可顺次切换跨栏/分段特写）
 function openHit(qi, edId, hi) {
-  const same = CUR && CUR.qi === qi && CUR.picks.find(p => p.edId === edId && p.hi === hi);
-  if (same) {
-    CUR.focusKey = `${qi}:${edId}:${hi}`;
-    markActiveEntry(qi, CUR.focusKey);
-    setActiveWin(edId, true);
-    refocus(same.viewerId);
-  } else {
-    openParallel(qi, { edId, hi });
+  const item = LAST_RESULTS && LAST_RESULTS.results[qi];
+  const hit = item && item.by_edition && item.by_edition[edId] && item.by_edition[edId][hi];
+  if (!hit) return;
+
+  const pickEntry = (CUR && CUR.qi === qi) ? CUR.picks.find(p => p.edId === edId) : null;
+  const v = pickEntry ? VIEWERS.find(x => x.id === pickEntry.viewerId) : null;
+  if (!pickEntry || !v) {
+    openParallel(qi, { edId, hi, zoomClose: true });
+    const newPick = CUR && CUR.picks.find(p => p.edId === edId);
+    const nv = newPick && VIEWERS.find(x => x.id === newPick.viewerId);
+    if (nv && nv._meta && nv._meta.win) {
+      nv._meta.win.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    if (isMobile()) setMobileView('stage');
+    return;
   }
+
+  pickEntry.hi = hi;
+  pickEntry.hit = hit;
+  CUR.focusKey = `${qi}:${edId}:${hi}`;
+  markActiveEntry(qi, CUR.focusKey);
+  setActiveWin(edId, true);
+  if (v._meta && v._meta.win) {
+    v._meta.win.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  const inpEl = document.getElementById(v._meta.inpId);
+  const sameLeaf = (v._meta.currentHit === hit && inpEl && String(inpEl.value) === String(hit.page_no));
+
+  if (sameLeaf) {
+    if (v._meta.closeupRects && v._meta.closeupRects.length) {
+      const nextIdx = v._meta.isZoomedClose ? ((v._meta.closeupIdx + 1) % v._meta.closeupRects.length) : 0;
+      v._meta.closeupIdx = nextIdx;
+      v._meta.isZoomedClose = true;
+      v.viewport.fitBounds(v._meta.closeupRects[nextIdx], false);
+    } else if (v.viewport) {
+      v.viewport.zoomTo(Math.min(v.viewport.getMaxZoom(), v.viewport.getHomeZoom() * 1.75), null, false);
+    }
+    if (isMobile()) setMobileView('stage');
+    return;
+  }
+
+  if (inpEl) inpEl.value = hit.page_no;
+  const win = v._meta.win;
+  const bxEl = win && win.querySelector('.win-banxin');
+  if (bxEl) bxEl.textContent = hit.banxin || '';
+  const lblEl = win && win.querySelector('.win-label');
+  const oldPill = lblEl && lblEl.querySelector('.win-align-pill');
+  const isAl = hit.hit_type === 'aligned';
+  if (isAl) {
+    const isRange = hit.align_precision === 'range';
+    const txKey = isRange ? 'rangeHud' : 'alignHud';
+    if (oldPill) {
+      oldPill.dataset.tx = txKey;
+      applyDataT(win);
+    } else if (lblEl) {
+      const pill = document.createElement('span');
+      pill.className = 'win-align-pill';
+      pill.dataset.tx = txKey;
+      pill.dataset.t = 'legAlignedFull';
+      lblEl.insertBefore(pill, bxEl || null);
+      applyDataT(win);
+    }
+  } else if (oldPill) {
+    oldPill.remove();
+  }
+
+  if (v._meta.statusEl) {
+    v._meta.statusEl.dataset.tx = 'loading';
+    v._meta.statusEl.textContent = I18N[LANG].loading;
+    v._meta.statusEl.hidden = false;
+  }
+  v.clearOverlays();
+  v._meta.currentHit = hit;
+  v._meta.pendingHit = hit;
+  v._meta.pendingZoomClose = true;
+  v._meta.overviewRect = null;
+  v._meta.closeupRects = [];
+  v._meta.closeupIdx = 0;
+  v._meta.isZoomedClose = false;
+  v.open({ type: 'image', url: `${BUNDLE.cos_base}/images/${edId}/page_${String(hit.page_no).padStart(4, '0')}.jpg`, buildPyramid: false });
   if (isMobile()) setMobileView('stage');
 }
 
@@ -2048,7 +2123,93 @@ function openCitedLeaf(at) {
   if (isMobile()) setMobileView('stage');
 }
 
-function mountWin(grid, hit, idx) {
+function computeHitRects(viewer, hit, edMeta) {
+  if (!hit || !hit.region_xywh || !hit.char_boxes || !hit.char_boxes.length) {
+    return { overviewRect: null, closeupRects: [] };
+  }
+  const cw = hit.canvas_w || (edMeta && edMeta.sample_w) || 1696;
+  const ch = hit.canvas_h || (edMeta && edMeta.sample_h) || 2400;
+  const [rx, ry, rw, rh] = hit.region_xywh;
+  const toVp = (x, y, w, h) => {
+    const fx = Math.max(0, Math.min(cw - 40, x));
+    const fy = Math.max(0, Math.min(ch - 40, y));
+    const fw = Math.max(40, Math.min(cw - fx, w));
+    const fh = Math.max(40, Math.min(ch - fy, h));
+    return viewer.viewport.imageToViewportRectangle(fx, fy, fw, fh);
+  };
+
+  const padX = Math.max(260, rw * 1.35);
+  const padY = Math.max(180, rh * 0.18);
+  const overviewRect = toVp(rx - padX, ry - padY, rw + padX * 2, rh + padY * 2);
+
+  const activeBoxes = hit.hit_type === 'proximity'
+    ? hit.char_boxes.filter(b => b.p !== 0)
+    : hit.char_boxes;
+  const srcBoxes = activeBoxes.length ? activeBoxes : hit.char_boxes;
+
+  const segments = [];
+  srcBoxes.forEach(cb => {
+    const [bx, by] = cb.xywh;
+    const prev = segments.length ? segments[segments.length - 1].lastBox : null;
+    if (!prev || by < prev[1] - 120 || (by - (prev[1] + prev[3])) > 260 || Math.abs(bx - prev[0]) > 75) {
+      segments.push({ boxes: [cb], lastBox: cb.xywh });
+    } else {
+      segments[segments.length - 1].boxes.push(cb);
+      segments[segments.length - 1].lastBox = cb.xywh;
+    }
+  });
+
+  const maxSliceH = 520;
+  const rawSlices = [];
+  segments.forEach(seg => {
+    const sx0 = Math.min(...seg.boxes.map(b => b.xywh[0]));
+    const sx1 = Math.max(...seg.boxes.map(b => b.xywh[0] + b.xywh[2]));
+    const sy0 = Math.min(...seg.boxes.map(b => b.xywh[1]));
+    const sy1 = Math.max(...seg.boxes.map(b => b.xywh[1] + b.xywh[3]));
+    const sw = sx1 - sx0;
+    const sh = sy1 - sy0;
+    const cx = (sx0 + sx1) / 2;
+    const tw = Math.max(sw + 140, 240);
+    if (sh <= maxSliceH) {
+      const th = Math.max(sh + 110, 260);
+      const cy = (sy0 + sy1) / 2;
+      const hasVar = seg.boxes.some(b => b.v || b.p === 2);
+      rawSlices.push({
+        rect: toVp(cx - tw / 2, cy - th / 2, tw, th),
+        hasVar,
+        count: seg.boxes.length
+      });
+    } else {
+      const k = Math.ceil(sh / 440);
+      const step = Math.max(1, (sh - (maxSliceH - 100)) / Math.max(1, k - 1));
+      for (let i = 0; i < k; i++) {
+        const top = Math.min(sy1 - maxSliceH + 50, sy0 - 40 + i * step);
+        const bot = top + maxSliceH;
+        const inside = seg.boxes.filter(b => (b.xywh[1] + b.xywh[3] / 2) >= top && (b.xywh[1] + b.xywh[3] / 2) <= bot);
+        rawSlices.push({
+          rect: toVp(cx - tw / 2, top, tw, maxSliceH),
+          hasVar: inside.some(b => b.v || b.p === 2),
+          count: inside.length
+        });
+      }
+    }
+  });
+
+  if (!rawSlices.length) {
+    return { overviewRect, closeupRects: [overviewRect] };
+  }
+  let bestIdx = 0;
+  rawSlices.forEach((s, idx) => {
+    const best = rawSlices[bestIdx];
+    const sScore = (s.hasVar ? 1000 : 0) + s.count;
+    const bScore = (best.hasVar ? 1000 : 0) + best.count;
+    if (sScore > bScore) bestIdx = idx;
+  });
+  const ordered = [...rawSlices.slice(bestIdx), ...rawSlices.slice(0, bestIdx)].map(s => s.rect);
+  return { overviewRect, closeupRects: ordered };
+}
+
+function mountWin(grid, hit, idx, opts = {}) {
   const ed = BUNDLE.editions.find(e => e.ed_id === hit.ed_id);
   const miradorUrl = `https://projectmirador.org/embed/?iiif-content=${encodeURIComponent(hit.manifest_url)}`;
   const win = document.createElement('section');
@@ -2095,12 +2256,27 @@ function mountWin(grid, hit, idx) {
     maxZoomPixelRatio: 4.0,
     tileSources: { type: 'image', url: hit.img_url, buildPyramid: false }
   });
-  viewer._meta = { ed, focusBounds: null, win, firstHit: hit };
+  viewer._meta = {
+    ed,
+    ed_id: hit.ed_id,
+    currentHit: hit,
+    pendingHit: hit,
+    pendingZoomClose: Boolean(opts.zoomClose),
+    overviewRect: null,
+    closeupRects: [],
+    closeupIdx: 0,
+    isZoomedClose: false,
+    win,
+    statusEl,
+    inpId: id + '-inp'
+  };
 
   viewer.addHandler('open', () => {
     statusEl.hidden = true;
-    const h0 = viewer._meta.firstHit;
-    viewer._meta.firstHit = null;   // 翻页后不再套用首个命中的字框
+    const h0 = viewer._meta.pendingHit;
+    const zClose = viewer._meta.pendingZoomClose;
+    viewer._meta.pendingHit = null;
+    viewer._meta.pendingZoomClose = false;
     if (!h0) return;
     (h0.char_boxes || []).forEach(cb => {
       if (h0.hit_type === 'proximity' && cb.p === 0) return;
@@ -2115,15 +2291,16 @@ function mountWin(grid, hit, idx) {
       el.title = cb.c;
       viewer.addOverlay({ element: el, location: viewer.viewport.imageToViewportRectangle(x, y, w, h) });
     });
-    if (h0.region_xywh && h0.char_boxes && h0.char_boxes.length > 0) {
-      const [rx, ry, rw, rh] = h0.region_xywh;
-      const padX = Math.max(250, rw * 1.35), padY = Math.max(170, rh * 0.16);
-      const fx = Math.max(0, rx - padX), fy = Math.max(0, ry - padY);
-      const fw = Math.min(h0.canvas_w - fx, rw + padX * 2);
-      const fh = Math.min(h0.canvas_h - fy, rh + padY * 2);
-      const b = viewer.viewport.imageToViewportRectangle(fx, fy, fw, fh);
-      viewer._meta.focusBounds = b;
-      viewer.viewport.fitBounds(b, true);
+    const rects = computeHitRects(viewer, h0, ed);
+    viewer._meta.overviewRect = rects.overviewRect;
+    viewer._meta.closeupRects = rects.closeupRects;
+    viewer._meta.closeupIdx = 0;
+    if (zClose && rects.closeupRects.length) {
+      viewer._meta.isZoomedClose = true;
+      viewer.viewport.fitBounds(rects.closeupRects[0], true);
+    } else if (rects.overviewRect) {
+      viewer._meta.isZoomedClose = false;
+      viewer.viewport.fitBounds(rects.overviewRect, true);
     }
   });
   viewer.addHandler('open-failed', () => {
@@ -2139,7 +2316,9 @@ function mountWin(grid, hit, idx) {
 function refocus(id) {
   const v = VIEWERS.find(x => x.id === id);
   if (!v || !v.viewport) return;
-  if (v._meta.focusBounds) v.viewport.fitBounds(v._meta.focusBounds, false);
+  v._meta.isZoomedClose = false;
+  v._meta.closeupIdx = 0;
+  if (v._meta.overviewRect) v.viewport.fitBounds(v._meta.overviewRect, false);
   else v.viewport.goHome(false);
 }
 
@@ -2191,8 +2370,13 @@ function jumpLeaf(id, edId, target) {
   statusEl.textContent = I18N[LANG].loading;
   statusEl.hidden = false;
   v.clearOverlays();
-  v._meta.focusBounds = null;
-  v._meta.firstHit = null;
+  v._meta.currentHit = null;
+  v._meta.pendingHit = null;
+  v._meta.pendingZoomClose = false;
+  v._meta.overviewRect = null;
+  v._meta.closeupRects = [];
+  v._meta.closeupIdx = 0;
+  v._meta.isZoomedClose = false;
   v.open({ type: 'image', url: `${BUNDLE.cos_base}/images/${edId}/page_${String(pno).padStart(4, '0')}.jpg`, buildPyramid: false });
 }
 
