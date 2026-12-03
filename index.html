@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>红楼梦古籍善本工作台 · 潇湘竹影门户、诸本检索与藏书地图</title>
+<title>红楼梦古籍善本工作台 · 首页、多版本检索、TEI 文献对读与红学抄本地图</title>
 <link rel="icon" href="data:," />
 <style>
   :root {
@@ -149,11 +149,18 @@
       <span class="nav-lbl">多版本检索</span>
     </button>
 
-    <button type="button" class="nav-btn" data-mod="map" onclick="switchModule('map')" title="藏书地图（三图志）">
+    <button type="button" class="nav-btn" data-mod="gengchen" onclick="switchModule('gengchen')" title="TEI 文献对读">
+      <span class="nav-ico">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="nav-lbl">TEI 文献对读</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-mod="map" onclick="switchModule('map')" title="红学抄本地图">
       <span class="nav-ico">
         <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
       </span>
-      <span class="nav-lbl">藏书地图</span>
+      <span class="nav-lbl">红学抄本地图</span>
     </button>
   </div>
 
@@ -168,22 +175,26 @@
 </aside>
 
 <main class="stage-shell" id="stageShell">
-  <iframe class="mod-frame active" id="frame-home" title="潇湘竹影门户"></iframe>
+  <iframe class="mod-frame active" id="frame-home" title="首页"></iframe>
   <iframe class="mod-frame" id="frame-search" title="多版本检索"></iframe>
-  <iframe class="mod-frame" id="frame-map" title="藏书地图"></iframe>
+  <iframe class="mod-frame" id="frame-gengchen" title="TEI 文献对读"></iframe>
+  <iframe class="mod-frame" id="frame-map" title="红学抄本地图"></iframe>
 </main>
 
 <script>
+const BUILD_VER = '20261203d';
 const MODULES = {
-  home: './home.html?embed=1',
-  search: './search.html?embed=1',
-  map: './holdings_map.html?embed=1'
+  home: `./home.html?embed=1&v=${BUILD_VER}`,
+  search: `./search.html?embed=1&v=${BUILD_VER}`,
+  gengchen: `./gengchen_reader.html?embed=1&v=${BUILD_VER}`,
+  map: `./holdings_map.html?embed=1&v=${BUILD_VER}`
 };
 let LOADED = {};
 let CUR_MOD = 'home';
 let PENDING_SHELF_ED = null;
 let PENDING_ENTITY_SEARCH = null;
 let PENDING_ENTITY_PANE = false;
+let PENDING_TEI_CH = null;
 let PENDING_GARDEN_SITE = null;
 let PENDING_MACRO_PLACE = null;
 
@@ -226,9 +237,15 @@ function ensureLoaded(mod) {
         history.replaceState(null, '', location.pathname + (nextQs ? '?' + nextQs : '') + location.hash);
       } catch (e) {}
     }
-    src = './search.html?' + pass.toString();
+    src = './search.html?' + pass.toString() + '&v=' + BUILD_VER;
+  } else if (mod === 'gengchen') {
+    const pass = new URLSearchParams({ embed: '1', v: BUILD_VER });
+    const chVal = PENDING_TEI_CH || curQs.get('ch');
+    PENDING_TEI_CH = null;
+    if (chVal) pass.set('ch', chVal);
+    src = './gengchen_reader.html?' + pass.toString();
   } else if (mod === 'map') {
-    const pass = new URLSearchParams({ embed: '1' });
+    const pass = new URLSearchParams({ embed: '1', v: BUILD_VER });
     ['mode', 'site', 'garden', 'macro'].forEach(k => {
       if (curQs.has(k)) pass.set(k, curQs.get(k));
     });
@@ -284,12 +301,18 @@ function switchModule(mod, keepQuery, opts = {}) {
     const u = new URL(location.href);
     if (mod === 'map') {
       u.searchParams.delete('at');
+      u.searchParams.delete('ch');
       u.searchParams.set('tab', 'map');
+    } else if (mod === 'gengchen') {
+      u.searchParams.delete('at');
+      u.searchParams.set('tab', 'gengchen');
     } else if (mod === 'search') {
+      u.searchParams.delete('ch');
       u.searchParams.set('tab', 'search');
     } else {
       u.searchParams.delete('tab');
       u.searchParams.delete('at');
+      u.searchParams.delete('ch');
     }
     history.replaceState(null, '', u.toString());
   }
@@ -355,6 +378,15 @@ window.addEventListener('message', (ev) => {
     } else {
       PENDING_MACRO_PLACE = ev.data.place_id;
     }
+  } else if (ev.data.type === 'openTeiChapter' && ev.data.ch) {
+    const wasLoaded = LOADED.gengchen;
+    PENDING_TEI_CH = ev.data.ch;
+    switchModule('gengchen');
+    const gf = document.getElementById('frame-gengchen');
+    if (wasLoaded && gf.contentWindow) {
+      gf.contentWindow.postMessage({ type: 'openTeiChapter', ch: ev.data.ch }, '*');
+      PENDING_TEI_CH = null;
+    }
   }
 });
 
@@ -364,9 +396,12 @@ window.addEventListener('message', (ev) => {
     document.getElementById('pinLabel').textContent = '自动隐藏';
   }
   const qs = new URLSearchParams(location.search);
-  const startMod = (qs.has('at') || qs.has('q') || qs.has('t2') || qs.get('tab') === 'search')
+  const tab = qs.get('tab');
+  const startMod = (qs.has('at') || qs.has('q') || qs.has('t2') || tab === 'search')
     ? 'search'
-    : ((qs.get('tab') === 'map' || qs.has('mode') || qs.has('site') || qs.has('garden') || qs.has('macro')) ? 'map' : 'home');
+    : ((tab === 'gengchen' || tab === 'tei' || qs.has('ch'))
+      ? 'gengchen'
+      : ((tab === 'map' || qs.has('mode') || qs.has('site') || qs.has('garden') || qs.has('macro')) ? 'map' : 'home'));
   switchModule(startMod, true);
 })();
 </script>

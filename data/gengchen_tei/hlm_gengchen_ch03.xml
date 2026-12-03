@@ -1,0 +1,875 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>脂硯齋重評石頭記（庚辰本）第 03 回</title>
+        <author>曹雪芹</author>
+        <respStmt><resp>原葉OCR建骨・零成本視覺規則補字・雙行夾批與專名權威標註</resp><name>紅樓夢古籍數字工作台 (TEI-EAJ Compatible)</name></respStmt>
+      </titleStmt>
+      <publicationStmt><p>Scholarly TEI P5 Collation Workspace (HLM-IIIF)</p></publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>中國</country>
+            <settlement>北京</settlement>
+            <repository>北京大學圖書館</repository>
+            <idno>庚辰秋月定本（存七十八回）</idno>
+          </msIdentifier>
+        </msDesc>
+        <p>正文骨架與逐欄座標：100% 直出石頭記庚辰再造善本原葉 OCR（第 25–38 葉）並經 Top-10 視覺候選與固定草寫規則自動補字，零外部正文與標點混入，絕不竄入他本批語；專名標註採開放權威詞表（honglou-atlas / daguanyuan-3d）。</p>
+        <listWit xml:id="hlm_witnesses">
+          <witness xml:id="wit_jiaxu" corresp="/iiif/3/jiaxu/manifest.json" n="HLM044">甲戌本：脂砚斋重评石头记（甲戌抄阅再评本）（题记乾隆十九年 (1754)；上海博物馆；16回：第1–8、13–16、25–28回，装四册）</witness>
+          <witness xml:id="wit_jimao" corresp="/iiif/3/jimao/manifest.json" n="HLM045">己卯本：脂砚斋重评石头记（己卯冬月定本）（题记乾隆二十四年 (1759)；国图 / 国博分藏；41回又两个半回）</witness>
+          <witness xml:id="wit_gengchen" corresp="/iiif/3/gengchen/manifest.json" n="HLM001">庚辰本：脂砚斋重评石头记（庚辰秋月定本）（题记乾隆二十五年 (1760)；北京大学图书馆；78回：第1–63、65–66、68–80回；原缺第64、67回）</witness>
+          <witness xml:id="wit_qixu" corresp="/iiif/3/qixu/manifest.json" n="HLM047">戚序本（有正本）：戚蓼生序本石头记（戚宁本/戚沪本；有正大字本/小字本）（钞本清中后期 · 石印 1911；南图 / 上图（有正石印）；戚宁本80回；戚沪本残存40回）</witness>
+          <witness xml:id="wit_mengfu" corresp="/iiif/3/mengfu/manifest.json" n="HLM046">蒙府本：蒙古王府本石头记（前80回清中期 · 后40回配补；国家图书馆；120回（现帙））</witness>
+          <witness xml:id="wit_liecang" corresp="/iiif/3/liecang/manifest.json" n="HLM048">列藏本：石头记（列宁格勒/圣彼得堡藏本，俄藏本）（约乾嘉年间；俄科院东方文献所；78回，缺第5、6回；原书无题签、无回目总表）</witness>
+          <witness xml:id="wit_shuxu" corresp="/iiif/3/shuxu/manifest.json" n="HLM049">舒序本（己酉本）：舒元炜序本红楼梦（己酉本）（乾隆五十四年 (1789) 序；首都图书馆；40回：第1–40回）</witness>
+          <witness xml:id="wit_menggao" corresp="/iiif/3/menggao/manifest.json" n="HLM050">杨藏本（梦稿本）：红楼梦稿（杨继振藏本，题“兰墅阅过”）（约乾嘉或嘉道间稿本；中国社科院图书馆；120回全）</witness>
+          <witness xml:id="wit_jiachen" corresp="/iiif/3/jiachen/manifest.json" n="HLM051">甲辰本（梦觉本）：梦觉主人序本红楼梦（甲辰本）（乾隆四十九年 (1784) 序；国家图书馆；80回）</witness>
+          <witness xml:id="wit_zheng" corresp="/iiif/3/zheng/manifest.json" n="HLM052">郑藏本：郑振铎旧藏残抄本石头记（存第23–24回）（无纪年（约清中期）；国家图书馆；2回：第23、24回）</witness>
+          <witness xml:id="wit_chengjia" corresp="/iiif/3/chengjia/manifest.json" n="HLM053">程甲本：新镌全部绣像红楼梦（萃文书屋辛亥木活字本）（乾隆五十六年 (1791) 活字刊；社科院文学所 / 国图 / 北大；120回全；卷首木刻图像24幅（24叶，前图后赞））</witness>
+          <witness xml:id="wit_chengyi" corresp="/iiif/3/chengyi/manifest.json" n="HLM054">程乙本（仓石本）：新镌全部绣像红楼梦（萃文书屋壬子木活字本；仓石武四郎旧藏本）（乾隆五十七年 (1792) 活字刊；东大东文研（仓石本）/ 北师大；120回全；卷首绣像24幅，与程甲本同版）</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="pl-baoyu" role="主子">
+            <persName type="canonical">贾宝玉</persName>
+            <persName type="alias">怡红公子</persName>
+            <persName type="alias">绛洞花王</persName>
+            <persName type="alias">富贵闲人</persName>
+            <persName type="alias">宝玉</persName>
+            <persName type="alias">绛洞花主</persName>
+            <persName type="alias">神瑛侍者</persName>
+            <note>贾政与王夫人次子，衔玉而生，全书中心人物，鄙弃功名，重情。</note>
+          </person>
+          <person xml:id="pl-daiyu" role="主子">
+            <persName type="canonical">林黛玉</persName>
+            <persName type="alias">潇湘妃子</persName>
+            <persName type="alias">颦儿</persName>
+            <persName type="alias">林妹妹</persName>
+            <persName type="alias">黛玉</persName>
+            <persName type="alias">颦颦</persName>
+            <persName type="alias">林姑娘</persName>
+            <note>林如海与贾敏之女，宝玉的表妹与知己，才情绝世，多愁善感。</note>
+          </person>
+          <person xml:id="pl-jialian" role="主子">
+            <persName type="canonical">贾琏</persName>
+            <persName type="alias">琏二爷</persName>
+            <note>贾赦之子，王熙凤之夫，捐同知，在府中管外务。</note>
+          </person>
+          <person xml:id="pl-jiamu" role="主子">
+            <persName type="canonical">贾母</persName>
+            <persName type="alias">史太君</persName>
+            <persName type="alias">老祖宗</persName>
+            <persName type="alias">贾老太君</persName>
+            <note>荣国府老祖宗，史家之女，贾赦、贾政之母，宝玉的祖母。</note>
+          </person>
+          <person xml:id="pl-jiashe" role="主子">
+            <persName type="canonical">贾赦</persName>
+            <persName type="alias">一等将军</persName>
+            <note>贾母长子，袭一等将军，邢夫人之夫，贾琏、迎春之父。</note>
+          </person>
+          <person xml:id="pl-jiayuan" role="主子">
+            <persName type="canonical">贾源</persName>
+            <persName type="alias">荣国公</persName>
+            <note>荣国府始封祖，贾演之弟，以军功封荣国公。</note>
+          </person>
+          <person xml:id="pl-jiayucun" role="外人">
+            <persName type="canonical">贾雨村</persName>
+            <persName type="alias">时飞</persName>
+            <persName type="alias">贾化</persName>
+            <persName type="alias">雨村</persName>
+            <note>湖州穷儒，得甄士隐资助中举，后为黛玉塾师、应天府尹。</note>
+          </person>
+          <person xml:id="pl-jiazheng" role="主子">
+            <persName type="canonical">贾政</persName>
+            <persName type="alias">存周</persName>
+            <note>贾母次子，工部员外郎，宝玉之父，以方正守礼著称。</note>
+          </person>
+          <person xml:id="pl-jiazhu" role="主子">
+            <persName type="canonical">贾珠</persName>
+            <note>贾政长子，早亡，李纨之夫，贾兰之父。</note>
+          </person>
+          <person xml:id="pl-lengzixing" role="外人">
+            <persName type="canonical">冷子兴</persName>
+            <note>古董商，周瑞家的女婿，第2回向贾雨村演说荣国府。</note>
+          </person>
+          <person xml:id="pl-linruhai" role="亲戚">
+            <persName type="canonical">林如海</persName>
+            <note>黛玉之父，前科探花，任巡盐御史，病逝于扬州。</note>
+          </person>
+          <person xml:id="pl-tanchun" role="主子">
+            <persName type="canonical">贾探春</persName>
+            <persName type="alias">蕉下客</persName>
+            <persName type="alias">三姑娘</persName>
+            <persName type="alias">探春</persName>
+            <note>贾政与赵姨娘之女，精明果决，理家兴利，后远嫁。</note>
+          </person>
+          <person xml:id="pl-wangfuren" role="主子">
+            <persName type="canonical">王夫人</persName>
+            <note>贾政之妻，元春、贾珠、宝玉之母，王子腾之妹，薛姨妈之姐。</note>
+          </person>
+          <person xml:id="pl-wangxifeng" role="主子">
+            <persName type="canonical">王熙凤</persName>
+            <persName type="alias">凤姐</persName>
+            <persName type="alias">凤辣子</persName>
+            <persName type="alias">琏二奶奶</persName>
+            <persName type="alias">熙凤</persName>
+            <persName type="alias">凤姐儿</persName>
+            <persName type="alias">凤丫头</persName>
+            <note>贾琏之妻，王夫人侄女，荣国府实际当家人，精明泼辣，口才凌厉。</note>
+          </person>
+          <person xml:id="pl-wangziteng" role="亲戚">
+            <persName type="canonical">王子腾</persName>
+            <note>王夫人之兄，王熙凤之叔，官至九省都检点，贾府重要的外援。</note>
+          </person>
+          <person xml:id="pl-xichun" role="主子">
+            <persName type="canonical">贾惜春</persName>
+            <persName type="alias">藕榭</persName>
+            <persName type="alias">四姑娘</persName>
+            <persName type="alias">惜春</persName>
+            <note>贾敬之女，贾珍之妹，性冷僻，善画，后出家为尼。</note>
+          </person>
+          <person xml:id="pl-xingfuren" role="主子">
+            <persName type="canonical">邢夫人</persName>
+            <note>贾赦之妻，迎春的嫡母，邢岫烟的姑母，为人吝啬刻薄。</note>
+          </person>
+          <person xml:id="pl-xiren" role="丫鬟">
+            <persName type="canonical">袭人</persName>
+            <persName type="alias">珍珠</persName>
+            <persName type="alias">花袭人</persName>
+            <note>宝玉的贴身大丫鬟，后为宝玉之妾，性情温顺周全。</note>
+          </person>
+          <person xml:id="pl-xuepan" role="主子">
+            <persName type="canonical">薛蟠</persName>
+            <persName type="alias">呆霸王</persName>
+            <note>薛姨妈之子，宝钗之兄，纨绔霸道，打死冯渊后逍遥法外。</note>
+          </person>
+          <person xml:id="pl-xueyan" role="丫鬟">
+            <persName type="canonical">雪雁</persName>
+            <note>黛玉从苏州带来的小丫鬟，年幼单纯。</note>
+          </person>
+          <person xml:id="pl-yingchun" role="主子">
+            <persName type="canonical">贾迎春</persName>
+            <persName type="alias">二木头</persName>
+            <persName type="alias">菱洲</persName>
+            <persName type="alias">迎春</persName>
+            <note>贾赦之女，性懦弱，人称“二木头”，后嫁孙绍祖受虐而死。</note>
+          </person>
+          <person xml:id="pl-ziyuan" role="丫鬟">
+            <persName type="canonical">紫鹃</persName>
+            <persName type="alias">鹦哥</persName>
+            <note>黛玉的贴身丫鬟，忠心机敏，最知黛玉心事。</note>
+          </person>
+        </listPerson>
+        <listRelation>
+          <relation active="#pl-jiamu" passive="#pl-jiashe" name="母子" type="social"/>
+          <relation active="#pl-jiamu" passive="#pl-jiazheng" name="母子" type="social"/>
+          <relation active="#pl-jiamu" passive="#pl-baoyu" name="祖孙" type="social"/>
+          <relation active="#pl-jiamu" passive="#pl-daiyu" name="外祖母" type="social"/>
+          <relation active="#pl-jiashe" passive="#pl-xingfuren" name="夫妻" type="social"/>
+          <relation active="#pl-jiashe" passive="#pl-jialian" name="父子" type="social"/>
+          <relation active="#pl-jiashe" passive="#pl-yingchun" name="父女" type="social"/>
+          <relation active="#pl-xingfuren" passive="#pl-yingchun" name="嫡母" type="social"/>
+          <relation active="#pl-jiazheng" passive="#pl-wangfuren" name="夫妻" type="social"/>
+          <relation active="#pl-jiazheng" passive="#pl-jiazhu" name="父子" type="social"/>
+          <relation active="#pl-jiazheng" passive="#pl-baoyu" name="父子" type="social"/>
+          <relation active="#pl-jiazheng" passive="#pl-tanchun" name="父女" type="social"/>
+          <relation active="#pl-wangfuren" passive="#pl-jiazhu" name="母子" type="social"/>
+          <relation active="#pl-wangfuren" passive="#pl-baoyu" name="母子" type="social"/>
+          <relation active="#pl-jialian" passive="#pl-wangxifeng" name="夫妻" type="social"/>
+          <relation active="#pl-linruhai" passive="#pl-daiyu" name="父女" type="social"/>
+          <relation active="#pl-wangziteng" passive="#pl-wangfuren" name="兄妹" type="social"/>
+          <relation active="#pl-wangziteng" passive="#pl-wangxifeng" name="叔侄" type="social"/>
+          <relation active="#pl-wangfuren" passive="#pl-wangxifeng" name="姑侄" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-daiyu" name="知己" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-xiren" name="主仆" type="social"/>
+          <relation active="#pl-daiyu" passive="#pl-ziyuan" name="主仆" type="social"/>
+          <relation active="#pl-daiyu" passive="#pl-xueyan" name="主仆" type="social"/>
+          <relation active="#pl-jiayucun" passive="#pl-daiyu" name="塾师" type="social"/>
+          <relation active="#pl-jiayucun" passive="#pl-jiazheng" name="攀附" type="social"/>
+          <relation active="#pl-daiyu" passive="#pl-tanchun" name="诗社同人" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-daiyu" name="诗社同人" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-tanchun" name="诗社同人" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-tanchun" name="同父异母兄妹" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-jiazhu" name="兄弟" type="social"/>
+          <relation active="#pl-jiazhu" passive="#pl-tanchun" name="同父异母兄妹" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-yingchun" name="堂兄妹" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-yingchun" name="堂姐妹" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-jialian" name="堂兄妹" type="social"/>
+          <relation active="#pl-baoyu" passive="#pl-xichun" name="族兄妹" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-xichun" name="族姐妹" type="social"/>
+          <relation active="#pl-yingchun" passive="#pl-xichun" name="族姐妹" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-daiyu" name="诗社发起" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-baoyu" name="诗社发起" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-yingchun" name="诗社发起" type="social"/>
+          <relation active="#pl-tanchun" passive="#pl-xichun" name="诗社发起" type="social"/>
+          <relation active="#place-rongguofu" passive="#pl-jiamu" name="所在" type="social"/>
+          <relation active="#place-rongguofu" passive="#pl-jiazheng" name="所在" type="social"/>
+          <relation active="#place-rongguofu" passive="#pl-wangxifeng" name="所在" type="social"/>
+          <relation active="#pl-lengzixing" passive="#pl-jiayucun" name="友人" type="social"/>
+          <relation active="#pl-jiamu" passive="#place-rongguofu" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-jiazheng" passive="#place-rongguofu" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-baoyu" passive="#place-rongguofu" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-wangxifeng" passive="#place-rongguofu" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-jiayucun" passive="#place-jinling" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-xuepan" passive="#place-jinling" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-jiamu" passive="#place-changan" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-baoyu" passive="#place-changan" name="行迹/关联" type="spatial"/>
+          <relation active="#pl-daiyu" passive="#place-changan" name="行迹/关联" type="spatial"/>
+        </listRelation>
+      </particDesc>
+      <settingDesc>
+        <listPlace>
+          <place xml:id="place-changan" type="历史地理">
+            <placeName type="canonical">神京</placeName>
+            <placeName type="alias">长安</placeName>
+            <placeName type="alias">京师</placeName>
+            <location><geo>39.9163 116.3972</geo></location>
+            <note>书中帝都指代（常借称长安、神京），宁荣二府及大观园所在都城。</note>
+          </place>
+          <place xml:id="place-jinling" type="历史地理">
+            <placeName type="canonical">金陵</placeName>
+            <placeName type="alias">应天府</placeName>
+            <placeName type="alias">石头城</placeName>
+            <location><geo>32.0415 118.7781</geo></location>
+            <note>今江苏南京，贾、史、王、薛四大家族原籍及金陵十二钗命名之本。</note>
+          </place>
+          <place xml:id="place-ningguofu" type="府邸/境">
+            <placeName type="canonical">宁国府</placeName>
+            <placeName type="alias">宁府</placeName>
+            <placeName type="alias">宁国公府</placeName>
+            <location><geo>39.9225 116.3762</geo></location>
+            <note>贾敬、贾珍一支所居，与荣国府一墙之隔。</note>
+          </place>
+          <place xml:id="place-rongguofu" type="府邸/境">
+            <placeName type="canonical">荣国府</placeName>
+            <placeName type="alias">荣府</placeName>
+            <placeName type="alias">荣国公府</placeName>
+            <location><geo>39.9225 116.3712</geo></location>
+            <note>贾政、贾赦两支所居，贾母、王夫人与凤姐都住在此。</note>
+          </place>
+          <place xml:id="place-zhengmen" type="大观园景致">
+            <placeName type="canonical">大观园正门</placeName>
+            <placeName type="alias">正门</placeName>
+            <note>园南正门五间，筒瓦泥鳅脊，不施朱粉，左右粉墙下砌虎皮石。</note>
+          </place>
+        </listPlace>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+  <facsimile sameAs="/iiif/3/gengchen/manifest.json">
+    <surface xml:id="gc_p0025" n="25" sameAs="/iiif/3/gengchen/canvas/p25" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0025/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0025" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0025_c01_p25_0" rend="main" ulx="1260" uly="464" lrx="1396" lry="770"/>
+      <zone xml:id="z_ocr_03_001" rend="zhipi" ulx="1326" uly="817" lrx="1389" lry="1008"/>
+    </surface>
+    <surface xml:id="gc_p0026" n="26" sameAs="/iiif/3/gengchen/canvas/p26" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0026/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0026" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0026_c01_p26_0" rend="main" ulx="1978" uly="594" lrx="2042" lry="1001"/>
+      <zone xml:id="ch03_p0026_c02_p26_0" rend="main" ulx="1899" uly="587" lrx="1954" lry="711"/>
+      <zone xml:id="ch03_p0026_c03_p26_0" rend="main" ulx="1812" uly="713" lrx="1878" lry="1505"/>
+      <zone xml:id="ch03_p0026_c04_p26_0" rend="main" ulx="1730" uly="590" lrx="1799" lry="1825"/>
+      <zone xml:id="ch03_p0026_c05_p26_0" rend="main" ulx="1659" uly="588" lrx="1726" lry="1834"/>
+      <zone xml:id="ch03_p0026_c06_p26_0" rend="main" ulx="1578" uly="586" lrx="1648" lry="1816"/>
+      <zone xml:id="ch03_p0026_c07_p26_0" rend="main" ulx="1498" uly="585" lrx="1567" lry="1830"/>
+      <zone xml:id="ch03_p0026_c08_p26_0" rend="main" ulx="1420" uly="585" lrx="1484" lry="1831"/>
+      <zone xml:id="ch03_p0026_c09_p26_0" rend="main" ulx="1341" uly="588" lrx="1407" lry="1831"/>
+      <zone xml:id="ch03_p0026_c10_p26_0" rend="main" ulx="1258" uly="588" lrx="1328" lry="1835"/>
+      <zone xml:id="ch03_p0026_c11_p26_0" rend="main" ulx="1096" uly="580" lrx="1159" lry="1820"/>
+      <zone xml:id="ch03_p0026_c12_p26_0" rend="main" ulx="1018" uly="587" lrx="1077" lry="1829"/>
+      <zone xml:id="ch03_p0026_c13_p26_0" rend="main" ulx="934" uly="581" lrx="997" lry="1825"/>
+      <zone xml:id="ch03_p0026_c14_p26_0" rend="main" ulx="852" uly="579" lrx="917" lry="1829"/>
+      <zone xml:id="ch03_p0026_c15_p26_0" rend="main" ulx="774" uly="579" lrx="842" lry="1824"/>
+      <zone xml:id="ch03_p0026_c16_p26_0" rend="main" ulx="697" uly="583" lrx="764" lry="1832"/>
+      <zone xml:id="ch03_p0026_c17_p26_0" rend="main" ulx="618" uly="583" lrx="687" lry="1830"/>
+      <zone xml:id="ch03_p0026_c18_p26_0" rend="main" ulx="536" uly="582" lrx="603" lry="1842"/>
+      <zone xml:id="ch03_p0026_c19_p26_0" rend="main" ulx="453" uly="587" lrx="527" lry="1835"/>
+      <zone xml:id="ch03_p0026_c20_p26_0" rend="main" ulx="378" uly="588" lrx="443" lry="1810"/>
+    </surface>
+    <surface xml:id="gc_p0027" n="27" sameAs="/iiif/3/gengchen/canvas/p27" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0027/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0027" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0027_c01_p27_0" rend="main" ulx="1979" uly="588" lrx="2045" lry="1832"/>
+      <zone xml:id="ch03_p0027_c02_p27_0" rend="main" ulx="1895" uly="590" lrx="1963" lry="1831"/>
+      <zone xml:id="ch03_p0027_c03_p27_0" rend="main" ulx="1816" uly="588" lrx="1880" lry="1825"/>
+      <zone xml:id="ch03_p0027_c04_p27_0" rend="main" ulx="1736" uly="587" lrx="1800" lry="1829"/>
+      <zone xml:id="ch03_p0027_c05_p27_0" rend="main" ulx="1660" uly="583" lrx="1726" lry="1835"/>
+      <zone xml:id="ch03_p0027_c06_p27_0" rend="main" ulx="1582" uly="584" lrx="1647" lry="1824"/>
+      <zone xml:id="ch03_p0027_c07_p27_0" rend="main" ulx="1502" uly="587" lrx="1567" lry="1826"/>
+      <zone xml:id="ch03_p0027_c08_p27_0" rend="main" ulx="1424" uly="585" lrx="1490" lry="1821"/>
+      <zone xml:id="ch03_p0027_c09_p27_0" rend="main" ulx="1345" uly="583" lrx="1411" lry="1829"/>
+      <zone xml:id="ch03_p0027_c10_p27_0" rend="main" ulx="1262" uly="580" lrx="1330" lry="1829"/>
+      <zone xml:id="ch03_p0027_c11_p27_0" rend="main" ulx="1090" uly="579" lrx="1155" lry="1826"/>
+      <zone xml:id="ch03_p0027_c12_p27_0" rend="main" ulx="1013" uly="580" lrx="1075" lry="1827"/>
+      <zone xml:id="ch03_p0027_c13_p27_0" rend="main" ulx="929" uly="579" lrx="996" lry="1813"/>
+      <zone xml:id="ch03_p0027_c14_p27_0" rend="main" ulx="853" uly="577" lrx="918" lry="1827"/>
+      <zone xml:id="ch03_p0027_c15_p27_0" rend="main" ulx="772" uly="584" lrx="834" lry="1822"/>
+      <zone xml:id="ch03_p0027_c16_p27_0" rend="main" ulx="693" uly="580" lrx="760" lry="1830"/>
+      <zone xml:id="ch03_p0027_c17_p27_0" rend="main" ulx="614" uly="579" lrx="682" lry="1832"/>
+      <zone xml:id="ch03_p0027_c18_p27_0" rend="main" ulx="533" uly="577" lrx="602" lry="1824"/>
+      <zone xml:id="ch03_p0027_c19_p27_0" rend="main" ulx="452" uly="579" lrx="521" lry="1833"/>
+      <zone xml:id="ch03_p0027_c20_p27_0" rend="main" ulx="371" uly="581" lrx="441" lry="1826"/>
+    </surface>
+    <surface xml:id="gc_p0028" n="28" sameAs="/iiif/3/gengchen/canvas/p28" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0028/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0028" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0028_c01_p28_0" rend="main" ulx="1977" uly="589" lrx="2043" lry="1822"/>
+      <zone xml:id="ch03_p0028_c02_p28_0" rend="main" ulx="1896" uly="583" lrx="1965" lry="1825"/>
+      <zone xml:id="ch03_p0028_c03_p28_0" rend="main" ulx="1817" uly="583" lrx="1878" lry="1824"/>
+      <zone xml:id="ch03_p0028_c04_p28_0" rend="main" ulx="1734" uly="585" lrx="1799" lry="1822"/>
+      <zone xml:id="ch03_p0028_c05_p28_0" rend="main" ulx="1656" uly="583" lrx="1725" lry="1833"/>
+      <zone xml:id="ch03_p0028_c06_p28_0" rend="main" ulx="1579" uly="582" lrx="1648" lry="1828"/>
+      <zone xml:id="ch03_p0028_c07_p28_0" rend="main" ulx="1501" uly="583" lrx="1564" lry="1820"/>
+      <zone xml:id="ch03_p0028_c08_p28_0" rend="main" ulx="1422" uly="579" lrx="1489" lry="1821"/>
+      <zone xml:id="ch03_p0028_c09_p28_0" rend="main" ulx="1343" uly="579" lrx="1406" lry="1821"/>
+      <zone xml:id="ch03_p0028_c10_p28_0" rend="main" ulx="1263" uly="582" lrx="1324" lry="1824"/>
+      <zone xml:id="ch03_p0028_c11_p28_0" rend="main" ulx="1090" uly="573" lrx="1158" lry="1814"/>
+      <zone xml:id="ch03_p0028_c12_p28_0" rend="main" ulx="1010" uly="579" lrx="1086" lry="1824"/>
+      <zone xml:id="ch03_p0028_c13_p28_0" rend="main" ulx="928" uly="576" lrx="1002" lry="1829"/>
+      <zone xml:id="ch03_p0028_c14_p28_0" rend="main" ulx="850" uly="577" lrx="919" lry="1825"/>
+      <zone xml:id="ch03_p0028_c15_p28_0" rend="main" ulx="769" uly="579" lrx="843" lry="1829"/>
+      <zone xml:id="ch03_p0028_c16_p28_0" rend="main" ulx="695" uly="579" lrx="770" lry="1829"/>
+      <zone xml:id="ch03_p0028_c17_p28_0" rend="main" ulx="615" uly="577" lrx="685" lry="1825"/>
+      <zone xml:id="ch03_p0028_c18_p28_0" rend="main" ulx="532" uly="581" lrx="602" lry="1828"/>
+      <zone xml:id="ch03_p0028_c19_p28_0" rend="main" ulx="450" uly="580" lrx="523" lry="1837"/>
+      <zone xml:id="ch03_p0028_c20_p28_0" rend="main" ulx="372" uly="578" lrx="449" lry="1826"/>
+    </surface>
+    <surface xml:id="gc_p0029" n="29" sameAs="/iiif/3/gengchen/canvas/p29" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0029/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0029" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0029_c01_p29_0" rend="main" ulx="1977" uly="581" lrx="2041" lry="1829"/>
+      <zone xml:id="ch03_p0029_c02_p29_0" rend="main" ulx="1897" uly="576" lrx="1960" lry="1828"/>
+      <zone xml:id="ch03_p0029_c03_p29_0" rend="main" ulx="1814" uly="581" lrx="1881" lry="1826"/>
+      <zone xml:id="ch03_p0029_c04_p29_0" rend="main" ulx="1737" uly="575" lrx="1801" lry="1821"/>
+      <zone xml:id="ch03_p0029_c05_p29_0" rend="main" ulx="1659" uly="579" lrx="1729" lry="1821"/>
+      <zone xml:id="ch03_p0029_c06_p29_0" rend="main" ulx="1581" uly="574" lrx="1649" lry="1815"/>
+      <zone xml:id="ch03_p0029_c07_p29_0" rend="main" ulx="1501" uly="577" lrx="1569" lry="1804"/>
+      <zone xml:id="ch03_p0029_c08_p29_0" rend="main" ulx="1419" uly="573" lrx="1491" lry="1820"/>
+      <zone xml:id="ch03_p0029_c09_p29_0" rend="main" ulx="1339" uly="579" lrx="1412" lry="1821"/>
+      <zone xml:id="ch03_p0029_c10_p29_0" rend="main" ulx="1263" uly="580" lrx="1328" lry="1823"/>
+      <zone xml:id="ch03_p0029_c11_p29_0" rend="main" ulx="1089" uly="574" lrx="1155" lry="1819"/>
+      <zone xml:id="ch03_p0029_c12_p29_0" rend="main" ulx="1007" uly="575" lrx="1081" lry="1820"/>
+      <zone xml:id="ch03_p0029_c13_p29_0" rend="main" ulx="931" uly="577" lrx="1002" lry="1828"/>
+      <zone xml:id="ch03_p0029_c14_p29_0" rend="main" ulx="848" uly="577" lrx="917" lry="1829"/>
+      <zone xml:id="ch03_p0029_c15_p29_0" rend="main" ulx="769" uly="572" lrx="836" lry="1826"/>
+      <zone xml:id="ch03_p0029_c16_p29_0" rend="main" ulx="692" uly="574" lrx="764" lry="1827"/>
+      <zone xml:id="ch03_p0029_c17_p29_0" rend="main" ulx="613" uly="573" lrx="678" lry="1820"/>
+      <zone xml:id="ch03_p0029_c18_p29_0" rend="main" ulx="532" uly="574" lrx="602" lry="1819"/>
+      <zone xml:id="ch03_p0029_c19_p29_0" rend="main" ulx="449" uly="576" lrx="518" lry="1825"/>
+      <zone xml:id="ch03_p0029_c20_p29_0" rend="main" ulx="366" uly="580" lrx="440" lry="1832"/>
+    </surface>
+    <surface xml:id="gc_p0030" n="30" sameAs="/iiif/3/gengchen/canvas/p30" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0030/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0030" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0030_c01_p30_0" rend="main" ulx="1968" uly="588" lrx="2041" lry="1827"/>
+      <zone xml:id="ch03_p0030_c02_p30_0" rend="main" ulx="1896" uly="585" lrx="1959" lry="1819"/>
+      <zone xml:id="ch03_p0030_c03_p30_0" rend="main" ulx="1807" uly="585" lrx="1878" lry="1831"/>
+      <zone xml:id="ch03_p0030_c04_p30_0" rend="main" ulx="1731" uly="582" lrx="1799" lry="1828"/>
+      <zone xml:id="ch03_p0030_c05_p30_0" rend="main" ulx="1656" uly="583" lrx="1723" lry="1825"/>
+      <zone xml:id="ch03_p0030_c06_p30_0" rend="main" ulx="1578" uly="581" lrx="1647" lry="1822"/>
+      <zone xml:id="ch03_p0030_c07_p30_0" rend="main" ulx="1500" uly="580" lrx="1566" lry="1824"/>
+      <zone xml:id="ch03_p0030_c08_p30_0" rend="main" ulx="1420" uly="576" lrx="1484" lry="1825"/>
+      <zone xml:id="ch03_p0030_c09_p30_0" rend="main" ulx="1339" uly="580" lrx="1404" lry="1826"/>
+      <zone xml:id="ch03_p0030_c10_p30_0" rend="main" ulx="1258" uly="581" lrx="1325" lry="1825"/>
+      <zone xml:id="ch03_p0030_c11_p30_0" rend="main" ulx="1091" uly="580" lrx="1153" lry="1824"/>
+      <zone xml:id="ch03_p0030_c12_p30_0" rend="main" ulx="1009" uly="582" lrx="1078" lry="1824"/>
+      <zone xml:id="ch03_p0030_c13_p30_0" rend="main" ulx="931" uly="579" lrx="994" lry="1831"/>
+      <zone xml:id="ch03_p0030_c14_p30_0" rend="main" ulx="850" uly="576" lrx="914" lry="1824"/>
+      <zone xml:id="ch03_p0030_c15_p30_0" rend="main" ulx="768" uly="577" lrx="835" lry="1828"/>
+      <zone xml:id="ch03_p0030_c16_p30_0" rend="main" ulx="693" uly="578" lrx="759" lry="1825"/>
+      <zone xml:id="ch03_p0030_c17_p30_0" rend="main" ulx="608" uly="579" lrx="678" lry="1828"/>
+      <zone xml:id="ch03_p0030_c18_p30_0" rend="main" ulx="529" uly="581" lrx="597" lry="1832"/>
+      <zone xml:id="ch03_p0030_c19_p30_0" rend="main" ulx="452" uly="577" lrx="518" lry="1839"/>
+      <zone xml:id="ch03_p0030_c20_p30_0" rend="main" ulx="371" uly="579" lrx="434" lry="1830"/>
+    </surface>
+    <surface xml:id="gc_p0031" n="31" sameAs="/iiif/3/gengchen/canvas/p31" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0031/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0031" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0031_c01_p31_0" rend="main" ulx="1977" uly="586" lrx="2040" lry="1821"/>
+      <zone xml:id="ch03_p0031_c02_p31_0" rend="main" ulx="1897" uly="581" lrx="1963" lry="1821"/>
+      <zone xml:id="ch03_p0031_c03_p31_0" rend="main" ulx="1813" uly="582" lrx="1878" lry="1821"/>
+      <zone xml:id="ch03_p0031_c04_p31_0" rend="main" ulx="1734" uly="581" lrx="1798" lry="1823"/>
+      <zone xml:id="ch03_p0031_c05_p31_0" rend="main" ulx="1657" uly="582" lrx="1723" lry="1827"/>
+      <zone xml:id="ch03_p0031_c06_p31_0" rend="main" ulx="1578" uly="579" lrx="1643" lry="1827"/>
+      <zone xml:id="ch03_p0031_c07_p31_0" rend="main" ulx="1498" uly="587" lrx="1563" lry="1826"/>
+      <zone xml:id="ch03_p0031_c08_p31_0" rend="main" ulx="1421" uly="582" lrx="1488" lry="1820"/>
+      <zone xml:id="ch03_p0031_c09_p31_0" rend="main" ulx="1343" uly="579" lrx="1405" lry="1818"/>
+      <zone xml:id="ch03_p0031_c10_p31_0" rend="main" ulx="1265" uly="584" lrx="1329" lry="1823"/>
+      <zone xml:id="ch03_p0031_c11_p31_0" rend="main" ulx="1091" uly="578" lrx="1155" lry="1825"/>
+      <zone xml:id="ch03_p0031_c12_p31_0" rend="main" ulx="1011" uly="583" lrx="1075" lry="1826"/>
+      <zone xml:id="ch03_p0031_c13_p31_0" rend="main" ulx="929" uly="580" lrx="995" lry="1823"/>
+      <zone xml:id="ch03_p0031_c14_p31_0" rend="main" ulx="847" uly="582" lrx="913" lry="1833"/>
+      <zone xml:id="ch03_p0031_c15_p31_0" rend="main" ulx="772" uly="578" lrx="838" lry="1825"/>
+      <zone xml:id="ch03_p0031_c16_p31_0" rend="main" ulx="692" uly="580" lrx="763" lry="1824"/>
+      <zone xml:id="ch03_p0031_c17_p31_0" rend="main" ulx="613" uly="576" lrx="684" lry="1828"/>
+      <zone xml:id="ch03_p0031_c18_p31_0" rend="main" ulx="531" uly="580" lrx="600" lry="1840"/>
+      <zone xml:id="ch03_p0031_c19_p31_0" rend="main" ulx="455" uly="583" lrx="519" lry="1835"/>
+      <zone xml:id="ch03_p0031_c20_p31_0" rend="main" ulx="374" uly="580" lrx="440" lry="1829"/>
+    </surface>
+    <surface xml:id="gc_p0032" n="32" sameAs="/iiif/3/gengchen/canvas/p32" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0032/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0032" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0032_c01_p32_0" rend="main" ulx="1976" uly="589" lrx="2040" lry="1745"/>
+      <zone xml:id="ch03_p0032_c02_p32_0" rend="main" ulx="1896" uly="710" lrx="1960" lry="1416"/>
+      <zone xml:id="ch03_p0032_c03_p32_0" rend="main" ulx="1808" uly="588" lrx="1875" lry="1827"/>
+      <zone xml:id="ch03_p0032_c04_p32_0" rend="main" ulx="1732" uly="582" lrx="1795" lry="1829"/>
+      <zone xml:id="ch03_p0032_c05_p32_0" rend="main" ulx="1657" uly="583" lrx="1723" lry="1832"/>
+      <zone xml:id="ch03_p0032_c06_p32_0" rend="main" ulx="1576" uly="580" lrx="1645" lry="1831"/>
+      <zone xml:id="ch03_p0032_c07_p32_0" rend="main" ulx="1498" uly="582" lrx="1564" lry="1820"/>
+      <zone xml:id="ch03_p0032_c08_p32_0" rend="main" ulx="1417" uly="580" lrx="1483" lry="1807"/>
+      <zone xml:id="ch03_p0032_c09_p32_0" rend="main" ulx="1336" uly="580" lrx="1402" lry="1820"/>
+      <zone xml:id="ch03_p0032_c10_p32_0" rend="main" ulx="1258" uly="581" lrx="1324" lry="1825"/>
+      <zone xml:id="ch03_p0032_c11_p32_0" rend="main" ulx="1093" uly="582" lrx="1158" lry="1828"/>
+      <zone xml:id="ch03_p0032_c12_p32_0" rend="main" ulx="1014" uly="582" lrx="1081" lry="1827"/>
+      <zone xml:id="ch03_p0032_c13_p32_0" rend="main" ulx="930" uly="590" lrx="1002" lry="1824"/>
+      <zone xml:id="ch03_p0032_c14_p32_0" rend="main" ulx="848" uly="583" lrx="918" lry="1833"/>
+      <zone xml:id="ch03_p0032_c15_p32_0" rend="main" ulx="773" uly="585" lrx="841" lry="1829"/>
+      <zone xml:id="ch03_p0032_c16_p32_0" rend="main" ulx="695" uly="585" lrx="767" lry="1828"/>
+      <zone xml:id="ch03_p0032_c17_p32_0" rend="main" ulx="615" uly="583" lrx="687" lry="1829"/>
+      <zone xml:id="ch03_p0032_c18_p32_0" rend="main" ulx="537" uly="584" lrx="608" lry="1837"/>
+      <zone xml:id="ch03_p0032_c19_p32_0" rend="main" ulx="454" uly="589" lrx="525" lry="1850"/>
+      <zone xml:id="ch03_p0032_c20_p32_0" rend="main" ulx="374" uly="589" lrx="450" lry="1842"/>
+    </surface>
+    <surface xml:id="gc_p0033" n="33" sameAs="/iiif/3/gengchen/canvas/p33" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0033/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0033" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0033_c01_p33_0" rend="main" ulx="1971" uly="583" lrx="2039" lry="1824"/>
+      <zone xml:id="ch03_p0033_c02_p33_0" rend="main" ulx="1890" uly="585" lrx="1965" lry="1818"/>
+      <zone xml:id="ch03_p0033_c03_p33_0" rend="main" ulx="1810" uly="584" lrx="1877" lry="1824"/>
+      <zone xml:id="ch03_p0033_c04_p33_0" rend="main" ulx="1732" uly="585" lrx="1800" lry="1819"/>
+      <zone xml:id="ch03_p0033_c05_p33_0" rend="main" ulx="1655" uly="585" lrx="1722" lry="1820"/>
+      <zone xml:id="ch03_p0033_c06_p33_0" rend="main" ulx="1576" uly="581" lrx="1641" lry="1819"/>
+      <zone xml:id="ch03_p0033_c07_p33_0" rend="main" ulx="1499" uly="580" lrx="1564" lry="1815"/>
+      <zone xml:id="ch03_p0033_c08_p33_0" rend="main" ulx="1417" uly="576" lrx="1485" lry="1821"/>
+      <zone xml:id="ch03_p0033_c09_p33_0" rend="main" ulx="1339" uly="577" lrx="1405" lry="1828"/>
+      <zone xml:id="ch03_p0033_c10_p33_0" rend="main" ulx="1258" uly="579" lrx="1325" lry="1819"/>
+      <zone xml:id="ch03_p0033_c11_p33_0" rend="main" ulx="1093" uly="580" lrx="1155" lry="1822"/>
+      <zone xml:id="ch03_p0033_c12_p33_0" rend="main" ulx="1008" uly="592" lrx="1076" lry="1825"/>
+      <zone xml:id="ch03_p0033_c13_p33_0" rend="main" ulx="925" uly="586" lrx="998" lry="1825"/>
+      <zone xml:id="ch03_p0033_c14_p33_0" rend="main" ulx="849" uly="583" lrx="913" lry="1829"/>
+      <zone xml:id="ch03_p0033_c15_p33_0" rend="main" ulx="768" uly="581" lrx="837" lry="1826"/>
+      <zone xml:id="ch03_p0033_c16_p33_0" rend="main" ulx="691" uly="588" lrx="763" lry="1838"/>
+      <zone xml:id="ch03_p0033_c17_p33_0" rend="main" ulx="611" uly="580" lrx="686" lry="1834"/>
+      <zone xml:id="ch03_p0033_c18_p33_0" rend="main" ulx="534" uly="583" lrx="603" lry="1825"/>
+      <zone xml:id="ch03_p0033_c19_p33_0" rend="main" ulx="444" uly="580" lrx="521" lry="1824"/>
+      <zone xml:id="ch03_p0033_c20_p33_0" rend="main" ulx="370" uly="583" lrx="440" lry="1838"/>
+    </surface>
+    <surface xml:id="gc_p0034" n="34" sameAs="/iiif/3/gengchen/canvas/p34" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0034/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0034" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0034_c01_p34_0" rend="main" ulx="1972" uly="588" lrx="2043" lry="1824"/>
+      <zone xml:id="ch03_p0034_c02_p34_0" rend="main" ulx="1892" uly="584" lrx="1963" lry="1836"/>
+      <zone xml:id="ch03_p0034_c03_p34_0" rend="main" ulx="1809" uly="583" lrx="1883" lry="1824"/>
+      <zone xml:id="ch03_p0034_c04_p34_0" rend="main" ulx="1730" uly="583" lrx="1800" lry="1832"/>
+      <zone xml:id="ch03_p0034_c05_p34_0" rend="main" ulx="1652" uly="582" lrx="1722" lry="1826"/>
+      <zone xml:id="ch03_p0034_c06_p34_0" rend="main" ulx="1577" uly="588" lrx="1649" lry="1828"/>
+      <zone xml:id="ch03_p0034_c07_p34_0" rend="main" ulx="1496" uly="584" lrx="1562" lry="1823"/>
+      <zone xml:id="ch03_p0034_c08_p34_0" rend="main" ulx="1418" uly="581" lrx="1485" lry="1831"/>
+      <zone xml:id="ch03_p0034_c09_p34_0" rend="main" ulx="1337" uly="582" lrx="1407" lry="1829"/>
+      <zone xml:id="ch03_p0034_c10_p34_0" rend="main" ulx="1258" uly="584" lrx="1328" lry="1834"/>
+      <zone xml:id="ch03_p0034_c11_p34_0" rend="main" ulx="1089" uly="586" lrx="1155" lry="1828"/>
+      <zone xml:id="ch03_p0034_c12_p34_0" rend="main" ulx="1009" uly="592" lrx="1077" lry="1830"/>
+      <zone xml:id="ch03_p0034_c13_p34_0" rend="main" ulx="932" uly="587" lrx="1002" lry="1829"/>
+      <zone xml:id="ch03_p0034_c14_p34_0" rend="main" ulx="851" uly="585" lrx="918" lry="1834"/>
+      <zone xml:id="ch03_p0034_c15_p34_0" rend="main" ulx="772" uly="585" lrx="837" lry="1833"/>
+      <zone xml:id="ch03_p0034_c16_p34_0" rend="main" ulx="691" uly="585" lrx="761" lry="1828"/>
+      <zone xml:id="ch03_p0034_c17_p34_0" rend="main" ulx="610" uly="585" lrx="681" lry="1835"/>
+      <zone xml:id="ch03_p0034_c18_p34_0" rend="main" ulx="530" uly="586" lrx="600" lry="1834"/>
+      <zone xml:id="ch03_p0034_c19_p34_0" rend="main" ulx="450" uly="586" lrx="520" lry="1838"/>
+      <zone xml:id="ch03_p0034_c20_p34_0" rend="main" ulx="370" uly="586" lrx="443" lry="1835"/>
+    </surface>
+    <surface xml:id="gc_p0035" n="35" sameAs="/iiif/3/gengchen/canvas/p35" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0035/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0035" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0035_c01_p35_0" rend="main" ulx="1976" uly="588" lrx="2043" lry="1834"/>
+      <zone xml:id="ch03_p0035_c02_p35_0" rend="main" ulx="1892" uly="597" lrx="1965" lry="1820"/>
+      <zone xml:id="ch03_p0035_c03_p35_0" rend="main" ulx="1809" uly="585" lrx="1887" lry="1829"/>
+      <zone xml:id="ch03_p0035_c04_p35_0" rend="main" ulx="1731" uly="582" lrx="1807" lry="1828"/>
+      <zone xml:id="ch03_p0035_c05_p35_0" rend="main" ulx="1657" uly="581" lrx="1728" lry="1833"/>
+      <zone xml:id="ch03_p0035_c06_p35_0" rend="main" ulx="1578" uly="581" lrx="1647" lry="1446"/>
+      <zone xml:id="ch03_p0035_c07_p35_0" rend="main" ulx="1500" uly="582" lrx="1568" lry="1825"/>
+      <zone xml:id="ch03_p0035_c08_p35_0" rend="main" ulx="1422" uly="580" lrx="1491" lry="1825"/>
+      <zone xml:id="ch03_p0035_c09_p35_0" rend="main" ulx="1340" uly="579" lrx="1411" lry="1822"/>
+      <zone xml:id="ch03_p0035_c10_p35_0" rend="main" ulx="1261" uly="579" lrx="1329" lry="1616"/>
+      <zone xml:id="ch03_p0035_c11_p35_0" rend="main" ulx="1089" uly="575" lrx="1156" lry="1804"/>
+      <zone xml:id="ch03_p0035_c12_p35_0" rend="main" ulx="1007" uly="576" lrx="1078" lry="1813"/>
+      <zone xml:id="ch03_p0035_c13_p35_0" rend="main" ulx="933" uly="576" lrx="1003" lry="1817"/>
+      <zone xml:id="ch03_p0035_c14_p35_0" rend="main" ulx="848" uly="577" lrx="917" lry="1815"/>
+      <zone xml:id="ch03_p0035_c15_p35_0" rend="main" ulx="771" uly="579" lrx="839" lry="1820"/>
+      <zone xml:id="ch03_p0035_c16_p35_0" rend="main" ulx="692" uly="578" lrx="763" lry="1815"/>
+      <zone xml:id="ch03_p0035_c17_p35_0" rend="main" ulx="614" uly="578" lrx="675" lry="1820"/>
+      <zone xml:id="z_ocr_03_002" rend="zhipi" ulx="670" uly="1224" lrx="700" lry="1340"/>
+      <zone xml:id="z_ocr_03_003" rend="zhipi" ulx="674" uly="1427" lrx="706" lry="1585"/>
+      <zone xml:id="ch03_p0035_c18_p35_0" rend="main" ulx="529" uly="574" lrx="605" lry="1825"/>
+      <zone xml:id="ch03_p0035_c19_p35_0" rend="main" ulx="448" uly="578" lrx="521" lry="1835"/>
+      <zone xml:id="ch03_p0035_c20_p35_0" rend="main" ulx="369" uly="578" lrx="443" lry="1824"/>
+    </surface>
+    <surface xml:id="gc_p0036" n="36" sameAs="/iiif/3/gengchen/canvas/p36" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0036/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0036" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0036_c01_p36_0" rend="main" ulx="1972" uly="585" lrx="2046" lry="1824"/>
+      <zone xml:id="ch03_p0036_c02_p36_0" rend="main" ulx="1891" uly="587" lrx="1966" lry="1828"/>
+      <zone xml:id="ch03_p0036_c03_p36_0" rend="main" ulx="1812" uly="583" lrx="1877" lry="1825"/>
+      <zone xml:id="ch03_p0036_c04_p36_0" rend="main" ulx="1733" uly="584" lrx="1805" lry="1820"/>
+      <zone xml:id="ch03_p0036_c05_p36_0" rend="main" ulx="1653" uly="578" lrx="1724" lry="1815"/>
+      <zone xml:id="ch03_p0036_c06_p36_0" rend="main" ulx="1574" uly="578" lrx="1642" lry="1826"/>
+      <zone xml:id="ch03_p0036_c07_p36_0" rend="main" ulx="1498" uly="578" lrx="1565" lry="1815"/>
+      <zone xml:id="ch03_p0036_c08_p36_0" rend="main" ulx="1418" uly="573" lrx="1490" lry="1818"/>
+      <zone xml:id="ch03_p0036_c09_p36_0" rend="main" ulx="1337" uly="577" lrx="1406" lry="1819"/>
+      <zone xml:id="ch03_p0036_c10_p36_0" rend="main" ulx="1257" uly="577" lrx="1327" lry="1804"/>
+      <zone xml:id="ch03_p0036_c11_p36_0" rend="main" ulx="1087" uly="574" lrx="1157" lry="1808"/>
+      <zone xml:id="ch03_p0036_c12_p36_0" rend="main" ulx="1011" uly="569" lrx="1077" lry="1815"/>
+      <zone xml:id="ch03_p0036_c13_p36_0" rend="main" ulx="932" uly="567" lrx="999" lry="1806"/>
+      <zone xml:id="ch03_p0036_c14_p36_0" rend="main" ulx="849" uly="569" lrx="920" lry="1821"/>
+      <zone xml:id="ch03_p0036_c15_p36_0" rend="main" ulx="772" uly="567" lrx="839" lry="1817"/>
+      <zone xml:id="ch03_p0036_c16_p36_0" rend="main" ulx="691" uly="566" lrx="762" lry="1819"/>
+      <zone xml:id="ch03_p0036_c17_p36_0" rend="main" ulx="613" uly="566" lrx="685" lry="1822"/>
+      <zone xml:id="ch03_p0036_c18_p36_0" rend="main" ulx="530" uly="561" lrx="604" lry="1822"/>
+      <zone xml:id="ch03_p0036_c19_p36_0" rend="main" ulx="453" uly="565" lrx="523" lry="1804"/>
+      <zone xml:id="ch03_p0036_c20_p36_0" rend="main" ulx="370" uly="566" lrx="441" lry="1824"/>
+    </surface>
+    <surface xml:id="gc_p0037" n="37" sameAs="/iiif/3/gengchen/canvas/p37" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0037/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0037" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0037_c01_p37_0" rend="main" ulx="1972" uly="583" lrx="2034" lry="1823"/>
+      <zone xml:id="ch03_p0037_c02_p37_0" rend="main" ulx="1885" uly="585" lrx="1955" lry="1821"/>
+      <zone xml:id="ch03_p0037_c03_p37_0" rend="main" ulx="1808" uly="584" lrx="1878" lry="1818"/>
+      <zone xml:id="ch03_p0037_c04_p37_0" rend="main" ulx="1731" uly="579" lrx="1799" lry="1821"/>
+      <zone xml:id="ch03_p0037_c05_p37_0" rend="main" ulx="1651" uly="580" lrx="1719" lry="1831"/>
+      <zone xml:id="ch03_p0037_c06_p37_0" rend="main" ulx="1574" uly="582" lrx="1643" lry="1824"/>
+      <zone xml:id="ch03_p0037_c07_p37_0" rend="main" ulx="1496" uly="581" lrx="1559" lry="1829"/>
+      <zone xml:id="ch03_p0037_c08_p37_0" rend="main" ulx="1421" uly="574" lrx="1482" lry="1825"/>
+      <zone xml:id="ch03_p0037_c09_p37_0" rend="main" ulx="1338" uly="577" lrx="1402" lry="1833"/>
+      <zone xml:id="z_ocr_03_004" rend="zhipi" ulx="1391" uly="632" lrx="1426" lry="1132"/>
+      <zone xml:id="ch03_p0037_c10_p37_0" rend="main" ulx="1258" uly="576" lrx="1324" lry="1817"/>
+      <zone xml:id="ch03_p0037_c11_p37_0" rend="main" ulx="1087" uly="574" lrx="1153" lry="1815"/>
+      <zone xml:id="ch03_p0037_c12_p37_0" rend="main" ulx="1006" uly="576" lrx="1080" lry="1825"/>
+      <zone xml:id="ch03_p0037_c13_p37_0" rend="main" ulx="929" uly="574" lrx="1003" lry="1825"/>
+      <zone xml:id="ch03_p0037_c14_p37_0" rend="main" ulx="845" uly="574" lrx="914" lry="1825"/>
+      <zone xml:id="ch03_p0037_c15_p37_0" rend="main" ulx="768" uly="573" lrx="837" lry="1825"/>
+      <zone xml:id="ch03_p0037_c16_p37_0" rend="main" ulx="693" uly="580" lrx="758" lry="1826"/>
+      <zone xml:id="ch03_p0037_c17_p37_0" rend="main" ulx="613" uly="579" lrx="684" lry="1830"/>
+      <zone xml:id="ch03_p0037_c18_p37_0" rend="main" ulx="530" uly="578" lrx="602" lry="1818"/>
+      <zone xml:id="ch03_p0037_c19_p37_0" rend="main" ulx="451" uly="578" lrx="519" lry="1831"/>
+      <zone xml:id="ch03_p0037_c20_p37_0" rend="main" ulx="371" uly="576" lrx="445" lry="1824"/>
+    </surface>
+    <surface xml:id="gc_p0038" n="38" sameAs="/iiif/3/gengchen/canvas/p38" ulx="0" uly="0" lrx="2400" lry="2047">
+      <graphic url="/iiif/2/gengchen_0038/full/full/0/default.jpg" sameAs="/iiif/2/gengchen_0038" width="2400px" height="2047px"/>
+      <zone xml:id="ch03_p0038_c01_p38_0" rend="main" ulx="1973" uly="579" lrx="2042" lry="1826"/>
+      <zone xml:id="ch03_p0038_c02_p38_0" rend="main" ulx="1895" uly="580" lrx="1961" lry="1824"/>
+      <zone xml:id="ch03_p0038_c03_p38_0" rend="main" ulx="1815" uly="580" lrx="1879" lry="1167"/>
+    </surface>
+  </facsimile>
+  <text>
+    <body>
+      <div type="chapter" xml:id="ch_03" n="3">
+        <head>第三回：賈雨村夤緣復舊職，林代玉抛父進都京</head>
+        <p xml:id="p0025a">
+          <pb n="25" facs="#gc_p0025"/>
+          <seg xml:id="ch03_p0025_c01" facs="#ch03_p0025_c01_p25_0"><note xml:id="zk_03_001" type="總評" subtype="other" place="bottom" resp="蒙府/戚序参考">〔戚前批〕我為你持戒，我為你吃齋；我為你百行百計不舒懷，我為你淚眼愁眉難解。無人處，自疑猜，生怕那慧性靈心偸改。寶玉通靈可愛，天生有眼堪穿。萬年幸一遇仙緣，從此春光美滿。隨時喜怒哀樂，遠却離合悲歡。地久天長香影連，可意方舒心眼。寶玉啣來，是補天之餘，落地已久，得地氣收藏，因人而現。其性質內陽外陰，其形體光白溫潤，天生有眼可穿，故名曰寶玉，將欲得者盡皆寶愛此玉之意也。天地循環秋復春生生死死舊重新君家著筆描風月寶玉顰顰解愛人（）</note><note xml:id="zk_03_002" type="割書" subtype="other" place="inline" resp="甲戌本参考">二字觸目淒<lb/>涼之至！</note><note xml:id="zk_03_094" type="割書" subtype="other" place="inline" resp="甲戌本参考">腰。</note><note xml:id="zk_03_095" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">大凡能事者，多是尚奇<lb/>好異，不肯泛泛同流。</note><note xml:id="zk_03_217" type="割書" subtype="other" place="inline" resp="甲戌本参考">妙想</note><note xml:id="zk_03_218" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇目</note><note xml:id="zk_03_219" type="割書" subtype="other" place="inline" resp="甲戌本参考">妙目</note><note xml:id="zk_03_220" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇想</note><note xml:id="zk_03_221" type="割書" subtype="other" place="inline" resp="甲戌本参考">妙想</note><note xml:id="zk_03_233" type="割書" subtype="other" place="inline" resp="甲戌本参考">亦是眞<lb/>話。</note><note xml:id="zk_03_234" type="割書" subtype="other" place="inline" resp="甲戌本参考">與黛玉兩次<lb/>打諒一對。</note><note xml:id="zk_03_235" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">姣慣處如畫。如此親近，而黛玉之靈心巧性，能不<lb/>被其縛住，反不是性理。文從寬緩中寫來，妙！</note><note xml:id="zk_03_263" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">世人有職任的，能如<lb/>襲人，則天下幸甚。</note><note xml:id="zk_03_274" type="割書" subtype="other" place="inline" resp="甲戌本参考">總是體貼，<lb/>不肯多事。</note><note xml:id="zk_03_275" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">他天生帶來的美玉，他自己不愛惜，遇知己替他愛惜，連<lb/>我看書的人也著實心疼不了，不覺背人一哭，以謝作者。</note>石頭記<note xml:id="ocr_03_001" type="割書" subtype="gengchen_ocr_extra" place="inline" resp="庚辰原页实识补录" corresp="#z_ocr_03_001">三囬第</note></seg>
+        </p>
+        <p xml:id="p0026a">
+          <pb n="26" facs="#gc_p0026"/>
+          <seg xml:id="ch03_p0026_c01" facs="#ch03_p0026_c01_p26_0">脂硯齋重評石頭記卷之</seg>
+          <seg xml:id="ch03_p0026_c02" facs="#ch03_p0026_c02_p26_0">第三回</seg>
+          <seg xml:id="ch03_p0026_c03" facs="#ch03_p0026_c03_p26_0"><persName ref="#pl-jiayucun">賈雨村</persName>夤縁復舊職<persName ref="#pl-daiyu">林代玉</persName>抛父進都京</seg>
+          <seg xml:id="ch03_p0026_c04" facs="#ch03_p0026_c04_p26_0">却說<persName ref="#pl-jiayucun">雨村</persName>忙回頭㸔時不是别人乃是当日同僚一案<note xml:id="zk_03_003" type="割書" subtype="other" place="inline" resp="甲戌本参考">盖言「如鬼如蜮」也，<lb/>亦非正人正言。</note>参革的号張如圭者他</seg>
+          <seg xml:id="ch03_p0026_c05" facs="#ch03_p0026_c05_p26_0">本係此地人革後家居今打听得都中奏准起復旧員之信他便四下里<note xml:id="zk_03_004" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">仕途宦境，<lb/>描寫的當。</note>尋情</seg>
+          <seg xml:id="ch03_p0026_c06" facs="#ch03_p0026_c06_p26_0">找門路忽遇見<persName ref="#pl-jiayucun">雨村</persName>故忙道喜二人見了礼張如圭便将此信告訴<persName ref="#pl-jiayucun">雨村</persName>之亠<note xml:id="zk_03_005" type="割書" subtype="other" place="inline" resp="甲戌本参考">畫出心<lb/>事。</note></seg>
+          <seg xml:id="ch03_p0026_c07" facs="#ch03_p0026_c07_p26_0">自是歡喜忙【的叙了両句遂作别各自回家<persName ref="#pl-lengzixing">冷子興</persName>听得此言<note xml:id="zk_03_006" type="割書" subtype="other" place="inline" resp="甲戌本参考">畢肖趕熱<lb/>竈者。</note>便忙献計令</seg>
+          <seg xml:id="ch03_p0026_c08" facs="#ch03_p0026_c08_p26_0"><persName ref="#pl-jiayucun">雨村</persName>央煩<persName ref="#pl-linruhai">林如海</persName>轉向都中去央煩<persName ref="#pl-jiazheng">賈政</persName><persName ref="#pl-jiayucun">雨村</persName>領其意作别回至舘中忙尋邸</seg>
+          <seg xml:id="ch03_p0026_c09" facs="#ch03_p0026_c09_p26_0">报㸔<note xml:id="zk_03_007" type="割書" subtype="other" place="inline" resp="甲戌本参考">細！</note>真確了次曰面謀之如海&amp;。道天緣凑巧因賤荆去世都中家岳母念</seg>
+          <seg xml:id="ch03_p0026_c10" facs="#ch03_p0026_c10_p26_0">及小女無人依傍教育前已遣了男女船支来接因小女未曾大痊故未及行</seg>
+        </p>
+        <p xml:id="p0026b">
+          <seg xml:id="ch03_p0026_c11" facs="#ch03_p0026_c11_p26_0">此刻正思向蒙訓教之恩未經酬報遇此机㑹豈有不盡心圖报之理但請放</seg>
+          <seg xml:id="ch03_p0026_c12" facs="#ch03_p0026_c12_p26_0">心弟已預為筹画至此已修下荐書一封轉託内兄務為周全協佐方可稍盡</seg>
+          <seg xml:id="ch03_p0026_c13" facs="#ch03_p0026_c13_p26_0">弟之鄙誠即有所費用之例弟于<note xml:id="zk_03_008" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">要說正文故以此作引，且黛玉路中<lb/>實無可託之人。文筆逼切得宜。</note>内家信中已註明白亦不劳尊兄多慮矣雨</seg>
+          <seg xml:id="ch03_p0026_c14" facs="#ch03_p0026_c14_p26_0">村一面打恭謝不釋口一面又問<note xml:id="zk_03_009" type="割書" subtype="other" place="inline" resp="甲戌本参考">奸險小人<lb/>欺人語。</note>不知令親大人<note xml:id="zk_03_010" type="割書" subtype="other" place="inline" resp="甲戌本参考">全是假，全<lb/>是詐。◯</note><note xml:id="zk_03_011" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">借雨村細密心思之語，容容易易轉入正<lb/>文，亦是宦途人之口頭心頭。最妙！</note>現居何聀只怕晚生艸率不</seg>
+          <seg xml:id="ch03_p0026_c15" facs="#ch03_p0026_c15_p26_0">敢驟然入都干瀆如海笑道若論舍親与尊兄犹係同譜乃荣公之孫大内兄</seg>
+          <seg xml:id="ch03_p0026_c16" facs="#ch03_p0026_c16_p26_0">現襲一等將軍名赦<note xml:id="zk_03_012" type="割書" subtype="other" place="inline" resp="甲戌本参考">二名二字皆頌德而來，<lb/>與子興口中作證。</note>字恩侯二内兄名政字<persName ref="#pl-jiazheng">存周</persName>現任工部員外郎其為人謙</seg>
+          <seg xml:id="ch03_p0026_c17" facs="#ch03_p0026_c17_p26_0">恭厚道大有祖父遺風非膏粱輕薄仕宦之流故弟方致書煩托<note xml:id="zk_03_013" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫如海實寫政老。所謂此<lb/>書有不寫之寫是也。◯</note><note xml:id="zk_03_014" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">作弊者每每偏<lb/>能如此說。</note>否則不但有</seg>
+          <seg xml:id="ch03_p0026_c18" facs="#ch03_p0026_c18_p26_0">污尊兄之清操即弟亦不屑爲矣<persName ref="#pl-jiayucun">雨村</persName>听了心下方信了昨曰子興之言于是</seg>
+          <seg xml:id="ch03_p0026_c19" facs="#ch03_p0026_c19_p26_0">又謝了<persName ref="#pl-linruhai">林如海</persName>（&amp;乃説巳择了出月初二曰小女入都尊即同路而往豈不</seg>
+          <seg xml:id="ch03_p0026_c20" facs="#ch03_p0026_c20_p26_0">兩便<persName ref="#pl-jiayucun">雨村</persName>唯之听命心中十分淂意如海遂打点礼物並餞行之事<persName ref="#pl-jiayucun">雨村</persName>一一</seg>
+        </p>
+        <p xml:id="p0027a">
+          <pb n="27" facs="#gc_p0027"/>
+          <seg xml:id="ch03_p0027_c01" facs="#ch03_p0027_c01_p27_0">領了那女斈生<persName ref="#pl-daiyu">代玉</persName>身体又愈原忍棄父而往無奈他外祖母致意務去且兼</seg>
+          <seg xml:id="ch03_p0027_c02" facs="#ch03_p0027_c02_p27_0">如海説汝父年将半百再無續室之意且汝多病年又極小上無親母<note xml:id="zk_03_015" type="割書" subtype="other" place="inline" resp="甲戌本参考">可憐！</note><note xml:id="zk_03_016" type="割書" subtype="other" place="inline" resp="甲戌本参考">一句一滴<lb/>血，一句</note>教養下</seg>
+          <seg xml:id="ch03_p0027_c03" facs="#ch03_p0027_c03_p27_0">無姊妹<note xml:id="zk_03_017" type="割書" subtype="other" place="inline" resp="甲戌本参考">一滴血<lb/>之文。</note>兄弟扶持今依傍外祖母及舅氏姊妹去<note xml:id="zk_03_018" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">此一段是不肯使黛玉作棄父樂為遠遊者。<lb/>以此可見作者之心寶愛黛玉如己。</note>正好減我顧盼之憂何反云</seg>
+          <seg xml:id="ch03_p0027_c04" facs="#ch03_p0027_c04_p27_0">不往<persName ref="#pl-daiyu">代玉</persName>听了方<note xml:id="zk_03_019" type="割書" subtype="other" place="inline" resp="甲戌本参考">實寫黛<lb/>玉。</note>洒泪拜别随了奶娘及<placeName ref="#place-rongguofu">荣府</placeName>几亇<note xml:id="zk_03_020" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">細密如此，是<lb/>大家風範。</note>老婦人登舟而去<note xml:id="zk_03_021" type="割書" subtype="other" place="inline" resp="甲戌本参考">老師依附門生，怪道今<lb/>時以收納門生為幸。</note><persName ref="#pl-jiayucun">雨村</persName>另</seg>
+          <seg xml:id="ch03_p0027_c05" facs="#ch03_p0027_c05_p27_0">有一支船帶両个小童依附<persName ref="#pl-daiyu">代玉</persName>而行<note xml:id="zk_03_022" type="割書" subtype="other" place="inline" resp="甲戌本参考">繁中減<lb/>筆。</note>有日到<note xml:id="zk_03_023" type="割書" subtype="other" place="inline" resp="甲戌本参考">且按下黛玉以待細寫。今故先將雨村<lb/>安置過一邊，方起榮府中之正文也。</note>了都中進入<placeName ref="#place-changan">神京</placeName><persName ref="#pl-jiayucun">雨村</persName>先整了</seg>
+          <seg xml:id="ch03_p0027_c06" facs="#ch03_p0027_c06_p27_0">衣冠<note xml:id="zk_03_024" type="割書" subtype="other" place="inline" resp="甲戌本参考">至此漸漸好<lb/>看起來也。</note>帶了小童拿着<note xml:id="zk_03_025" type="割書" subtype="other" place="inline" resp="甲戌本参考">此帖妙極。可知<lb/>雨村的品行矣。</note>宗姪的名帖至<placeName ref="#place-rongguofu">荣府</placeName>的門前投了彼時<persName ref="#pl-jiazheng">賈政</persName>巳㸔了妹丈</seg>
+          <seg xml:id="ch03_p0027_c07" facs="#ch03_p0027_c07_p27_0">之書即忙入廂会見<persName ref="#pl-jiayucun">雨村</persName>相貌魁偉<note xml:id="zk_03_026" type="眉批" subtype="other" place="top" resp="靖藏/他本参考">予聞之故老，云賈政指明珠而言，雨村指高江村。盖江村未遇時，因明珠之僕以進身，旋膺奇福擢顯秩。及納蘭執敗，反推井下石焉。玩此光景，則寶石之為容若無疑。請以質之知人論世者。同治丙寅季冬月左綿痴道人（孫桐生）記</note><note xml:id="zk_03_027" type="眉批" subtype="other" place="top" resp="甲戌本参考">情主人</note>言語不俗且这<persName ref="#pl-jiazheng">賈政</persName><note xml:id="zk_03_028" type="割書" subtype="other" place="inline" resp="甲戌本参考">君子可欺其方也，況雨村正在「王莽謙恭下士」<lb/>之時，雖政老亦為所惑，在作者係指東說西也。</note>最喜讀書人礼矣下</seg>
+          <seg xml:id="ch03_p0027_c08" facs="#ch03_p0027_c08_p27_0">士済弱扶危大有祖風况又係妹丈致意因此優待<persName ref="#pl-jiayucun">雨村</persName>更又不同便竭力内</seg>
+          <seg xml:id="ch03_p0027_c09" facs="#ch03_p0027_c09_p27_0">中協助題奏<note xml:id="zk_03_029" type="割書" subtype="other" place="inline" resp="甲戌本参考">春秋字<lb/>法。</note>之日輕〖謀了一个復聀候缺不上両亇月<note xml:id="zk_03_030" type="割書" subtype="other" place="inline" resp="甲戌本参考">春秋字法。◯因寶釵故<lb/>及之，一語過至下回。</note><placeName ref="#place-jinling">金陵</placeName>天應府缺出便</seg>
+          <seg xml:id="ch03_p0027_c10" facs="#ch03_p0027_c10_p27_0">謀補了此缺拜辞了<persName ref="#pl-jiazheng">賈政</persName>择曰上任去了<note xml:id="zk_03_031" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">了結雨<lb/>村。</note>不在話下且<note xml:id="zk_03_032" type="割書" subtype="other" place="inline" resp="甲戌本参考">這方是正文起頭處。此後<lb/>筆墨，與前兩回不同。</note>説<persName ref="#pl-daiyu">代玉</persName>自那曰棄舟登</seg>
+        </p>
+        <p xml:id="p0027b">
+          <seg xml:id="ch03_p0027_c11" facs="#ch03_p0027_c11_p27_0">岸时便有荣國府打發了轎子並拉行李的車輛久候了这<note xml:id="zk_03_033" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">以「常聽見」等字<lb/>省下多少筆墨。◯</note><note xml:id="zk_03_034" type="割書" subtype="other" place="inline" resp="甲戌本参考">三字<lb/>細。</note><persName ref="#pl-daiyu">林代玉</persName>常听得母</seg>
+          <seg xml:id="ch03_p0027_c12" facs="#ch03_p0027_c12_p27_0">親説过他外祖母家与别家不同他近日所見的这几亇三等的僕父婦吃穿</seg>
+          <seg xml:id="ch03_p0027_c13" facs="#ch03_p0027_c13_p27_0">用度巳是不凡了何况今至其家因此步：留心时（在意不肯輕易多説一</seg>
+          <seg xml:id="ch03_p0027_c14" facs="#ch03_p0027_c14_p27_0">句話<note xml:id="zk_03_035" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">顰顰故自<lb/>不凡。</note>多行一步路惟恐<note xml:id="zk_03_036" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫黛玉自幼<lb/>之心機。</note>被人恥笑了他去<note xml:id="zk_03_037" type="側批" subtype="other" place="right" resp="靖藏/他本参考">黛玉自忖之語。</note>自上了轎進入城中從紗窓外睄了</seg>
+          <seg xml:id="ch03_p0027_c15" facs="#ch03_p0027_c15_p27_0">一睄其街市之繁華人烟之阜盛<note xml:id="zk_03_038" type="割書" subtype="other" place="inline" resp="甲戌本参考">先從街市<lb/>寫來。</note>自与别䖏不同又行半日忽見街北蹲着両</seg>
+          <seg xml:id="ch03_p0027_c16" facs="#ch03_p0027_c16_p27_0">亇大石獅子三間獸頭大門【前列坐着十来亇華冠麗服之人<placeName ref="#place-zhengmen">正門</placeName>却不開</seg>
+          <seg xml:id="ch03_p0027_c17" facs="#ch03_p0027_c17_p27_0">只有東西兩角門有人出入<placeName ref="#place-zhengmen">正門</placeName>之上有<note xml:id="zk_03_039" type="割書" subtype="other" place="inline" resp="甲戌本参考">先寫寧府，這是<lb/>由東向西而來。</note>一匾〖上大書敕造<placeName ref="#place-ningguofu">寧國府</placeName>五个大</seg>
+          <seg xml:id="ch03_p0027_c18" facs="#ch03_p0027_c18_p27_0">字<persName ref="#pl-daiyu">代玉</persName>想道<note xml:id="zk_03_040" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">以下寫寧國府第，總借黛玉一雙俊眼中傳<lb/>來。非黛玉之眼，也不得如此細密周詳。</note>這外祖之長房了想着又往西行不多遠照樣也是三間大門方</seg>
+          <seg xml:id="ch03_p0027_c19" facs="#ch03_p0027_c19_p27_0">是荣國府了却不進<placeName ref="#place-zhengmen">正門</placeName>只進了西边角門那轎夫抬進去走了一射之地將</seg>
+          <seg xml:id="ch03_p0027_c20" facs="#ch03_p0027_c20_p27_0">轉弯時便歇下退出去了後面的婆子們已都下了轎赶上前来另换了三四</seg>
+        </p>
+        <p xml:id="p0028a">
+          <pb n="28" facs="#gc_p0028"/>
+          <seg xml:id="ch03_p0028_c01" facs="#ch03_p0028_c01_p28_0">個衣帽週全十七八歲的小厮上来復抬起轎子衆婆子在歩下圍随至一垂</seg>
+          <seg xml:id="ch03_p0028_c02" facs="#ch03_p0028_c02_p28_0">花門落下衆小厮退出衆婆子来打起轎簾扶<note xml:id="zk_03_041" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">以上寫<lb/>款項。</note><persName ref="#pl-daiyu">代玉</persName>下轎<persName ref="#pl-daiyu">林代玉</persName>扶着婆子的</seg>
+          <seg xml:id="ch03_p0028_c03" facs="#ch03_p0028_c03_p28_0">手進了垂花門両边是超手遊廊当中是串堂当地放着一个紫檀架子大理</seg>
+          <seg xml:id="ch03_p0028_c04" facs="#ch03_p0028_c04_p28_0">石的大插屏小、的三間斫：後就是後面的正房大院正面五間上房皆雕</seg>
+          <seg xml:id="ch03_p0028_c05" facs="#ch03_p0028_c05_p28_0">梁画棟両边穿山遊廊廂房掛着各色鸚鹉画眉等雀台磯之上坐着几个穿</seg>
+          <seg xml:id="ch03_p0028_c06" facs="#ch03_p0028_c06_p28_0">紅着緑的丫頭一見他們来了便忙<note xml:id="zk_03_042" type="割書" subtype="other" place="inline" resp="甲戌本参考">如見如聞，活現於紙<lb/>上之筆。好看煞！</note>都笑迎上来了說剛終老太之還念呢可</seg>
+          <seg xml:id="ch03_p0028_c07" facs="#ch03_p0028_c07_p28_0">巧就来了<note xml:id="zk_03_043" type="側批" subtype="other" place="right" resp="靖藏/他本参考">有層次。</note>于是三<note xml:id="zk_03_044" type="割書" subtype="other" place="inline" resp="甲戌本参考">眞有是事，<lb/>眞有是事！</note>四人争着打起簾籠一面听得人囬話<persName ref="#pl-daiyu">林姑娘</persName>到了<persName ref="#pl-daiyu">代玉</persName>方</seg>
+          <seg xml:id="ch03_p0028_c08" facs="#ch03_p0028_c08_p28_0">進入房時只見両亇人搀着一位鬢髮如銀的老母迊上来<persName ref="#pl-daiyu">代玉</persName>便知是他外<note xml:id="zk_03_045" type="眉批" subtype="other" place="top" resp="甲戌本参考">此書得力處，全是此等地方，所謂「頰上三毫」也。</note></seg>
+          <seg xml:id="ch03_p0028_c09" facs="#ch03_p0028_c09_p28_0">祖母方欲拜見時<note xml:id="zk_03_046" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">此一段文字是天性中流出，<lb/>我讀時不覺淚盈雙袖。◯</note><note xml:id="zk_03_047" type="割書" subtype="other" place="inline" resp="甲戌本参考">幾千斤力量<lb/>寫此一筆。</note>早被他外祖母一把搂入懷中心肝児肉呌着大哭起来<note xml:id="zk_03_048" type="側批" subtype="other" place="right" resp="蒙府/戚序参考">寫盡天下疼女兒的神理。</note>当</seg>
+          <seg xml:id="ch03_p0028_c10" facs="#ch03_p0028_c10_p28_0">下地下侍立之人<note xml:id="zk_03_049" type="割書" subtype="other" place="inline" resp="甲戌本参考">旁寫一筆，<lb/>更妙！</note>無不掩面涕泣<note xml:id="zk_03_050" type="割書" subtype="other" place="inline" resp="甲戌本参考">自然順寫<lb/>一筆。◯</note><note xml:id="zk_03_051" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">逼眞。</note><persName ref="#pl-daiyu">代玉</persName>也哭个不住一时衆人漫之觧<note xml:id="zk_03_052" type="眉批" subtype="other" place="top" resp="甲戌本参考">書中正文之人，却如此寫出，却是天生地設章法，不見一絲勉強。</note>勸住了</seg>
+        </p>
+        <p xml:id="p0028b">
+          <seg xml:id="ch03_p0028_c11" facs="#ch03_p0028_c11_p28_0"><persName ref="#pl-daiyu">代玉</persName>方拜<note xml:id="zk_03_053" type="割書" subtype="other" place="inline" resp="甲戌本参考">書中人目太繁，故明註<lb/>一筆，使觀者省眼。</note>見了外祖此即<persName ref="#pl-lengzixing">冷子興</persName>所云之史氏太君<persName ref="#pl-jiashe">賈赦</persName><persName ref="#pl-jiazheng">賈政</persName>之母也當下賈</seg>
+          <seg xml:id="ch03_p0028_c12" facs="#ch03_p0028_c12_p28_0">母一一指与<persName ref="#pl-daiyu">代玉</persName>这是你大舅母<note xml:id="zk_03_054" type="側批" subtype="other" place="right" resp="靖藏/他本参考">邢氏。</note>这是你二舅母<note xml:id="zk_03_055" type="側批" subtype="other" place="right" resp="靖藏/他本参考">王氏。</note>这是你先珠大哥的媳<note xml:id="zk_03_056" type="側批" subtype="other" place="right" resp="靖藏/他本参考">李紈。</note>婦珠</seg>
+          <seg xml:id="ch03_p0028_c13" facs="#ch03_p0028_c13_p28_0">大嫂<persName ref="#pl-daiyu">代玉</persName>一一拜見过<persName ref="#pl-jiamu">賈母</persName>又説請姑娘們来今曰遠客經来可以不必上斈</seg>
+          <seg xml:id="ch03_p0028_c14" facs="#ch03_p0028_c14_p28_0">去了衆人荅應了一声便去了兩亇不一時只見三亇奶嫫〖並<note xml:id="zk_03_057" type="割書" subtype="other" place="inline" resp="甲戌本参考">聲勢如現<lb/>紙上。</note>五六个丫環</seg>
+          <seg xml:id="ch03_p0028_c15" facs="#ch03_p0028_c15_p28_0">撮擁着三亇姊妹来了第一亇<note xml:id="zk_03_058" type="割書" subtype="other" place="inline" resp="甲戌本参考">不犯寶<lb/>釵。</note>肌膚微豐<note xml:id="zk_03_059" type="眉批" subtype="other" place="top" resp="甲戌本参考">從黛玉眼中寫三人。</note>合中身材腮凝新茘鼻膩鵝<note xml:id="zk_03_060" type="割書" subtype="other" place="inline" resp="甲戌本参考">為迎春<lb/>寫照。</note>脂温柔</seg>
+          <seg xml:id="ch03_p0028_c16" facs="#ch03_p0028_c16_p28_0">沈点覌<note xml:id="zk_03_061" type="割書" subtype="other" place="inline" resp="甲戌本参考">洛神賦〉中云「肩<lb/>若削成」是也。</note>之可親第二亇削肩細腰長挑身材鴉蛋臉面俊眼修眉顧盼神飛<note xml:id="zk_03_062" type="割書" subtype="other" place="inline" resp="甲戌本参考">為探春<lb/>寫照。</note>文</seg>
+          <seg xml:id="ch03_p0028_c17" facs="#ch03_p0028_c17_p28_0">彩精華見之忘俗<note xml:id="zk_03_063" type="割書" subtype="other" place="inline" resp="甲戌本参考">是極。◯<lb/>畢肖。◯</note><note xml:id="zk_03_064" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">欲畫天尊，先畫衆神。<lb/>如此，其天尊自當</note>第三亇身量未足形容尚小<note xml:id="zk_03_065" type="眉批" subtype="other" place="top" resp="甲戌本参考">渾寫一筆更妙！必個個寫去則板矣。可笑近之小說中有一百個女子，皆是如花似玉一副臉面。</note><note xml:id="zk_03_066" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">另有一番高山<lb/>世外的景象。</note>其釵環裙襖三人皆是一樣的</seg>
+          <seg xml:id="ch03_p0028_c18" facs="#ch03_p0028_c18_p28_0">粧<note xml:id="zk_03_067" type="割書" subtype="other" place="inline" resp="甲戌本参考">此筆亦不<lb/>可少。</note>飾<persName ref="#pl-daiyu">代玉</persName>忙起身迎上来見礼互相厮認过大家歸了坐丫嬛們斟上茶来不</seg>
+          <seg xml:id="ch03_p0028_c19" facs="#ch03_p0028_c19_p28_0">过説些<persName ref="#pl-daiyu">代玉</persName>之母如何得病如何請醫服藥如何送死發丧<note xml:id="zk_03_068" type="割書" subtype="other" place="inline" resp="甲戌本参考">妙！◯</note><note xml:id="zk_03_069" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">層層不露，<lb/>周密之至。</note>不免<persName ref="#pl-jiamu">賈母</persName>又傷感</seg>
+          <seg xml:id="ch03_p0028_c20" facs="#ch03_p0028_c20_p28_0">起来因説這些児女所疼者獨有你母今曰一旦先捨我而去連面也不能一</seg>
+        </p>
+        <p xml:id="p0029a">
+          <pb n="29" facs="#gc_p0029"/>
+          <seg xml:id="ch03_p0029_c01" facs="#ch03_p0029_c01_p29_0">見今見了你我怎不傷心説着搂了<persName ref="#pl-daiyu">代玉</persName>在怀<note xml:id="zk_03_070" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">不禁我也跟<lb/>他哭起。</note><note xml:id="zk_03_071" type="眉批" subtype="other" place="top" resp="甲戌本参考">從衆人目中寫黛玉。◯草胎卉質，豈能勝物耶？想其衣裙皆不得不勉強支持者也。</note>鳴咽起来衆人忙都寛慰解釋<note xml:id="zk_03_072" type="割書" subtype="other" place="inline" resp="甲戌本参考">總為黛玉自此<lb/>不能別往。</note></seg>
+          <seg xml:id="ch03_p0029_c02" facs="#ch03_p0029_c02_p29_0">方畧二止住衆人見<persName ref="#pl-daiyu">代玉</persName>年貌虽小其夅止言<note xml:id="zk_03_073" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫美人是如此筆仗，看<lb/>官怎得不叫絕稱賞！</note>談不俗身体面龐虽怯弱不勝<note xml:id="zk_03_074" type="割書" subtype="other" place="inline" resp="甲戌本参考">為黛玉寫照。衆<lb/>人目中，只此</note></seg>
+          <seg xml:id="ch03_p0029_c03" facs="#ch03_p0029_c03_p29_0">却有一段自然的<note xml:id="zk_03_075" type="眉批" subtype="other" place="top" resp="甲戌本参考">奇奇怪怪一至於此。通部中假借癩僧、跛道二人點明迷情幻海中有數之人也。非襲〈西遊〉中一味無稽、至不能處便用觀世音可比。◯</note><note xml:id="zk_03_076" type="眉批" subtype="other" place="top" resp="靖藏/他本参考">三歲上尚未能甚記事，故云聽說。莫以為親聞親見。</note><note xml:id="zk_03_077" type="割書" subtype="other" place="inline" resp="甲戌本参考">一句足<lb/>矣。</note>風流態度便知他有不足之症因問常服何薬如何不急為</seg>
+          <seg xml:id="ch03_p0029_c04" facs="#ch03_p0029_c04_p29_0">療治<persName ref="#pl-daiyu">代玉</persName>道我自来是如此從会吃飲食时便吃藥到今曰未断請了多少名</seg>
+          <seg xml:id="ch03_p0029_c05" facs="#ch03_p0029_c05_p29_0">医修方配薬皆不見效那一年我三歲时<note xml:id="zk_03_078" type="割書" subtype="other" place="inline" resp="甲戌本参考">文字細如<lb/>牛毛。</note>听淂説来了一亇癩頭和尚説要化</seg>
+          <seg xml:id="ch03_p0029_c06" facs="#ch03_p0029_c06_p29_0">我去出家我父固是不從他又説既捨不得他只怕他的一生也不能好的了<note xml:id="zk_03_079" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">作者既以黛玉為絳珠化<lb/>生，是要哭的了，反要</note></seg>
+          <seg xml:id="ch03_p0029_c07" facs="#ch03_p0029_c07_p29_0">要好时除非從此以<note xml:id="zk_03_080" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">使人先叫他不<lb/>許哭。妙！</note>後縂不説<note xml:id="zk_03_081" type="側批" subtype="other" place="right" resp="蒙府/戚序参考">愛哭的偏寫出有人不教哭。</note>許見哭声除父母之外<note xml:id="zk_03_082" type="割書" subtype="other" place="inline" resp="靖藏/他本参考">惟寶玉是更不<lb/>可見之人。</note>凡有外姓親友之人一</seg>
+          <seg xml:id="ch03_p0029_c08" facs="#ch03_p0029_c08_p29_0">槩不見方可平安了此一世疯〖癲〖<note xml:id="zk_03_083" type="割書" subtype="other" place="inline" resp="甲戌本参考">是作書者<lb/>自註。</note>説了這些不經之談也没人理他<note xml:id="zk_03_084" type="割書" subtype="other" place="inline" resp="甲戌本参考">人生自當自<lb/>養榮衛。</note>今</seg>
+          <seg xml:id="ch03_p0029_c09" facs="#ch03_p0029_c09_p29_0">还是吃人參養荣丸<note xml:id="zk_03_085" type="眉批" subtype="other" place="top" resp="甲戌本参考">甄英蓮乃副十二釵之首，却明寫癩僧一點。今黛玉為正十二釵之冠，反用暗筆。盖正十二釵人或洞悉可知，副十二釵或恐觀者忽略，故寫極力一提，使觀者萬勿稍加玩忽之意耳。</note><persName ref="#pl-jiamu">賈母</persName>道正好我这里正配丸薬呢呌他們<note xml:id="zk_03_086" type="割書" subtype="other" place="inline" resp="甲戌本参考">為後菖、<lb/>菱伏脈。</note>多配一料就是</seg>
+          <seg xml:id="ch03_p0029_c10" facs="#ch03_p0029_c10_p29_0">了一<note xml:id="zk_03_087" type="割書" subtype="other" place="inline" resp="甲戌本参考">第一筆，阿鳳三魂六魄已被作者拘定了，後文焉得不活跳紙上？此等<lb/>文字非仙助即神助，從何而得此機括耶？◯懦筆庸筆何能及此！◯</note><note xml:id="zk_03_088" type="割書" subtype="other" place="inline" resp="靖藏/他本参考">接筍甚便，史<lb/>公之筆力。</note>語未了只听後院中有人笑声說我来遲了不曾迎接遠客<persName ref="#pl-daiyu">代玉</persName>納罕道<note xml:id="zk_03_089" type="眉批" subtype="other" place="top" resp="甲戌本参考">另磨新墨，搦銳筆，特獨出熙鳳一人。未寫其形，先使聞聲，所謂「繡幡開，遙見英雄俺」也。「</note></seg>
+        </p>
+        <p xml:id="p0029b">
+          <seg xml:id="ch03_p0029_c11" facs="#ch03_p0029_c11_p29_0">這些人亇一皆斂声屏氣恭肃嚴整如此<note xml:id="zk_03_090" type="割書" subtype="other" place="inline" resp="甲戌本参考">原有此一<lb/>想。◯</note><note xml:id="zk_03_091" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">天下事，不可<lb/>一槪而論。</note>这来者係誰这樣放誕無礼心下想</seg>
+          <seg xml:id="ch03_p0029_c12" facs="#ch03_p0029_c12_p29_0">時只見一群媳婦丫妳圍擁着一亇人從後房門進来这個人打扮与衆姑娘</seg>
+          <seg xml:id="ch03_p0029_c13" facs="#ch03_p0029_c13_p29_0">不同彩袖輝煌恍若神妃仙子頭上帶着金絲八宝攢珠髻綰着朝陽五<note xml:id="zk_03_092" type="割書" subtype="other" place="inline" resp="甲戌本参考">頭。</note>鳯桂</seg>
+          <seg xml:id="ch03_p0029_c14" facs="#ch03_p0029_c14_p29_0">珠釵項上代着赤金盤螭瓔珞<note xml:id="zk_03_093" type="割書" subtype="other" place="inline" resp="甲戌本参考">頸。</note>圈裙边繫着緑邑宫縧雙衡皆政瑰珮身上穿</seg>
+          <seg xml:id="ch03_p0029_c15" facs="#ch03_p0029_c15_p29_0">着缕金百蝶穿犬紅萍緞窄褙襖外罩五彩刻絲石青銀鼠褂下着翡翠撒花</seg>
+          <seg xml:id="ch03_p0029_c16" facs="#ch03_p0029_c16_p29_0">洋縐<note xml:id="zk_03_096" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">非如此眼，非如此<lb/>眉，不得為熙鳳。</note>裙一雙丹鳯三角眼兩湾<note xml:id="zk_03_097" type="眉批" subtype="other" place="top" resp="甲戌本参考">試問諸公‥從來小說中可有寫形追像至此者？</note><note xml:id="zk_03_098" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">作者讀過《麻<lb/>衣相法》。</note>柳葉掉梢眉身量苗條体格風騷粉面含春威</seg>
+          <seg xml:id="ch03_p0029_c17" facs="#ch03_p0029_c17_p29_0">不露<note xml:id="zk_03_099" type="割書" subtype="other" place="inline" resp="甲戌本参考">為阿鳳寫<lb/>照。◯</note><note xml:id="zk_03_100" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">英豪本<lb/>等。</note>丹唇未啓笑先聞<persName ref="#pl-daiyu">代玉</persName>連起身接見<persName ref="#pl-jiamu">賈母</persName>笑道<note xml:id="zk_03_101" type="割書" subtype="other" place="inline" resp="甲戌本参考">阿鳳一至，賈母方笑，與後文多少笑字作偶。◯阿鳳笑聲進來，<lb/>老太君打諢，雖是空口傳聲，却是補出一向晨昏起居，阿鳳於</note>你不認得他：是我們这</seg>
+          <seg xml:id="ch03_p0029_c18" facs="#ch03_p0029_c18_p29_0">裡有名的一潑皮破落户児南省俗<note xml:id="zk_03_102" type="割書" subtype="other" place="inline" resp="甲戌本参考">太君處承歡應候一刻不可少之<lb/>人，看官勿以閒文淡文也。</note>謂作辣子你只呌他鳯辣<note xml:id="zk_03_103" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">想黛玉此時神情，<lb/>含渾可愛。</note>子就是<persName ref="#pl-daiyu">代玉</persName>正</seg>
+          <seg xml:id="ch03_p0029_c19" facs="#ch03_p0029_c19_p29_0">不知以何称呼只見衆姊妹都忙告訴他道這是璉嫂子<persName ref="#pl-daiyu">代玉</persName>虽不知曽听見</seg>
+          <seg xml:id="ch03_p0029_c20" facs="#ch03_p0029_c20_p29_0">母親説过大旧<persName ref="#pl-jiashe">賈赦</persName>之子<persName ref="#pl-jialian">賈璉</persName>娶的就是二旧母王氏之内姪女自幼<note xml:id="zk_03_104" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇想奇文。以女子曰「學名」固奇，然此偏<lb/>有學名的反倒不識字，不曰學名者反若假。</note>假充男</seg>
+        </p>
+        <p xml:id="p0030a">
+          <pb n="30" facs="#gc_p0030"/>
+          <seg xml:id="ch03_p0030_c01" facs="#ch03_p0030_c01_p30_0">児教養的斈名<persName ref="#pl-wangxifeng">王熙鳯</persName><persName ref="#pl-daiyu">代玉</persName>忙陪笑見礼以嫂呼之這<persName ref="#pl-wangxifeng">熙鳯</persName>擕着<persName ref="#pl-daiyu">代玉</persName>的手<note xml:id="zk_03_105" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫阿鳳全部傳<lb/>神第一筆也。</note>上</seg>
+          <seg xml:id="ch03_p0030_c02" facs="#ch03_p0030_c02_p30_0">下細？打諒了一回仍送至<persName ref="#pl-jiamu">賈母</persName>身边坐下<note xml:id="zk_03_106" type="眉批" subtype="other" place="top" resp="甲戌本参考">眞有這樣標緻人物」出自鳳口，黛玉丰姿可知。宜作史筆看。</note>因笑道<note xml:id="zk_03_107" type="割書" subtype="other" place="inline" resp="甲戌本参考">這方是阿鳳言語。若一味浮<lb/>詞套語，豈復為阿鳳哉！</note>天下真有这樣標致的人</seg>
+          <seg xml:id="ch03_p0030_c03" facs="#ch03_p0030_c03_p30_0">物我今児<note xml:id="zk_03_108" type="割書" subtype="other" place="inline" resp="甲戌本参考">仍歸太君，方不失〈石頭記〉文<lb/>字，且是阿鳳身心之至文。！</note>緱筭見了况且这通身的氣派竟不像<note xml:id="zk_03_109" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">以「眞有」「怨不得」五字，寫熙鳳之口頭，眞是機巧<lb/>異常，「怨不得」三字，愚弄了多少聰明特逹者。◯</note><note xml:id="zk_03_110" type="割書" subtype="other" place="inline" resp="甲戌本参考">却是極淡之語，偏<lb/>能恰投賈母之意。</note><persName ref="#pl-jiamu">老祖宗</persName>的外孫児竟是个嫡</seg>
+          <seg xml:id="ch03_p0030_c04" facs="#ch03_p0030_c04_p30_0">親的孫女怨不得<persName ref="#pl-jiamu">老祖宗</persName>天：口頭心頭一时不忘只<note xml:id="zk_03_111" type="割書" subtype="other" place="inline" resp="甲戌本参考">這是阿鳳見<lb/>黛玉正文。</note>可怜我这妹：這樣命</seg>
+          <seg xml:id="ch03_p0030_c05" facs="#ch03_p0030_c05_p30_0">苦怎庅<note xml:id="zk_03_112" type="割書" subtype="other" place="inline" resp="甲戌本参考">若無這幾句，便<lb/>不是賈府媳婦。</note>姑媽偏就去世了説着便用帕拭泪<persName ref="#pl-jiamu">賈母</persName>笑道<note xml:id="zk_03_113" type="割書" subtype="other" place="inline" resp="甲戌本参考">文字好看<lb/>之極。</note>我統好了你倒来招我</seg>
+          <seg xml:id="ch03_p0030_c06" facs="#ch03_p0030_c06_p30_0">你妹之<note xml:id="zk_03_114" type="割書" subtype="other" place="inline" resp="甲戌本参考">反用賈母勸，看阿<lb/>鳳之術亦甚矣。</note>遠路纔来身子又弱也纔劝住了快再休題前話這<persName ref="#pl-wangxifeng">熙鳯</persName>听了忙轉悲</seg>
+          <seg xml:id="ch03_p0030_c07" facs="#ch03_p0030_c07_p30_0">為喜道正遒是呢我一見了妹、一心都在他身上了又是喜欢又是傷心竟</seg>
+          <seg xml:id="ch03_p0030_c08" facs="#ch03_p0030_c08_p30_0">忘記了<persName ref="#pl-jiamu">老祖宗</persName>該打：之又忙擕<persName ref="#pl-daiyu">代玉</persName>之手問妹之几嵗了可也上过斈現吃</seg>
+          <seg xml:id="ch03_p0030_c09" facs="#ch03_p0030_c09_p30_0">什庅藥在这里不要想家想要什庅吃的什庅頑的只管告訴我丫頭老婆們</seg>
+          <seg xml:id="ch03_p0030_c10" facs="#ch03_p0030_c10_p30_0">不好了也只管告訴我一面又問婆子們<note xml:id="zk_03_115" type="割書" subtype="other" place="inline" resp="甲戌本参考">當家的人事如<lb/>此，畢肖！</note><persName ref="#pl-daiyu">林姑娘</persName>的行李東西可搬<note xml:id="zk_03_116" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">三句話不離本行，<lb/>職任在兹也。</note>進来代了</seg>
+        </p>
+        <p xml:id="p0030b">
+          <seg xml:id="ch03_p0030_c11" facs="#ch03_p0030_c11_p30_0">人来你們赶早打掃両間下房讓他<note xml:id="zk_03_117" type="割書" subtype="other" place="inline" resp="甲戌本参考">總為黛玉眼<lb/>中寫出。◯</note><note xml:id="zk_03_118" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">熙鳳後到，為有事，寫其勢能，先為<lb/>籌畫，寫其機巧。搖前映後之筆。</note>們去歇〖説話時已摆了茶菓上来<persName ref="#pl-wangxifeng">熙鳯</persName></seg>
+          <seg xml:id="ch03_p0030_c12" facs="#ch03_p0030_c12_p30_0">親為捧茶捧菓又見二旧<note xml:id="zk_03_119" type="割書" subtype="other" place="inline" resp="甲戌本参考">不見後文，不<lb/>見此筆之妙。</note>母問他月錢放过了不曾<persName ref="#pl-wangxifeng">熙鳯</persName>道月錢也放完了纔</seg>
+          <seg xml:id="ch03_p0030_c13" facs="#ch03_p0030_c13_p30_0">剛代<note xml:id="zk_03_120" type="割書" subtype="other" place="inline" resp="甲戌本参考">接閒文，是本<lb/>意避繁也。</note>着人到後楼上找緞子<note xml:id="zk_03_121" type="割書" subtype="other" place="inline" resp="甲戌本参考">却是日用家<lb/>常實事。</note>找了这半日也並没有見昨日<note xml:id="zk_03_122" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">陪筆用得靈活，兼能形容熙鳳之為<lb/>人，妙心妙手，故有妙文妙口。</note>太之説的那樣想</seg>
+          <seg xml:id="ch03_p0030_c14" facs="#ch03_p0030_c14_p30_0">是太、也記錯了<persName ref="#pl-wangfuren">王夫人</persName>道有沒有什庅要緊因又説道該随手拿出両个来</seg>
+          <seg xml:id="ch03_p0030_c15" facs="#ch03_p0030_c15_p30_0">給你<note xml:id="zk_03_123" type="割書" subtype="other" place="inline" resp="甲戌本参考">仍歸</note><note xml:id="zk_03_124" type="割書" subtype="other" place="inline" resp="甲戌本参考">前文。<lb/>妙妙！</note>这妹：去裁衣裳的等晚上想着呌人再去拿罢可别忘了<persName ref="#pl-wangxifeng">熙鳯</persName>道這道</seg>
+          <seg xml:id="ch03_p0030_c16" facs="#ch03_p0030_c16_p30_0">是我先料着了知道妹〖不过这両曰到的我巳<note xml:id="zk_03_125" type="眉批" subtype="other" place="top" resp="甲戌本参考">余知此緞阿鳳並未拿出，此借王夫人之語機變欺人處耳。若信彼果拿出預備，不獨被阿鳳瞞過，亦且被石頭瞞過了。</note>預偹下了等<note xml:id="zk_03_126" type="割書" subtype="other" place="inline" resp="甲戌本参考">試看他<lb/>心機。</note>太：回去过了</seg>
+          <seg xml:id="ch03_p0030_c17" facs="#ch03_p0030_c17_p30_0">目好送来<persName ref="#pl-wangfuren">王夫人</persName>一笑<note xml:id="zk_03_127" type="割書" subtype="other" place="inline" resp="甲戌本参考">深取之<lb/>意。</note>点頭不<note xml:id="zk_03_128" type="側批" subtype="other" place="right" resp="靖藏/他本参考">很漏鳳姐是個當家人。</note>語当下茶菓已撤<persName ref="#pl-jiamu">賈母</persName>命両个老嫫：代了代</seg>
+          <seg xml:id="ch03_p0030_c18" facs="#ch03_p0030_c18_p30_0">玉去見両亇母舅时<persName ref="#pl-jiashe">賈赦</persName>之妻邢氏忙亦<note xml:id="zk_03_129" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">以黛玉之來去候安之便，便將<lb/>榮寧二府的勢排描寫盡矣。</note>起身笑道正是呢你也去罢不必過</seg>
+          <seg xml:id="ch03_p0030_c19" facs="#ch03_p0030_c19_p30_0">来了<persName ref="#pl-xingfuren">邢夫人</persName>荅應了一声是字遂代了<persName ref="#pl-daiyu">代玉</persName>与<persName ref="#pl-wangfuren">王夫人</persName>作辞大家送至穿堂前</seg>
+          <seg xml:id="ch03_p0030_c20" facs="#ch03_p0030_c20_p30_0">出了垂花門早有衆小厮們拉过一輛翠幄青紬車<persName ref="#pl-xingfuren">邢夫人</persName>擕了<persName ref="#pl-daiyu">代玉</persName><note xml:id="zk_03_130" type="側批" subtype="other" place="right" resp="靖藏/他本参考">未識黛卿能乘此否。</note>坐在上</seg>
+        </p>
+        <p xml:id="p0031a">
+          <pb n="31" facs="#gc_p0031"/>
+          <seg xml:id="ch03_p0031_c01" facs="#ch03_p0031_c01_p31_0">面衆婆子們放下車簾方命小厮們抬起拉至寛䖏方駕上馴騾亦出了西角</seg>
+          <seg xml:id="ch03_p0031_c02" facs="#ch03_p0031_c02_p31_0">門往東过<placeName ref="#place-rongguofu">荣府</placeName><placeName ref="#place-zhengmen">正門</placeName>便入一黑油大門中至儀門前方下来衆小厮退出方打</seg>
+          <seg xml:id="ch03_p0031_c03" facs="#ch03_p0031_c03_p31_0">起車簾<persName ref="#pl-xingfuren">邢夫人</persName>搀省<persName ref="#pl-daiyu">代玉</persName>的手進入院中<persName ref="#pl-daiyu">代玉</persName>度其房屋院宇必是<note xml:id="zk_03_131" type="割書" subtype="other" place="inline" resp="甲戌本参考">黛玉之心<lb/>機眼力。</note><placeName ref="#place-rongguofu">荣府</placeName>中花</seg>
+          <seg xml:id="ch03_p0031_c04" facs="#ch03_p0031_c04_p31_0">園隔断过来的進入三層儀門果見正房廂廡游廊<note xml:id="zk_03_132" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">分別得瀝瀝，<lb/>可想如見。</note>悉皆小巧别致不<note xml:id="zk_03_133" type="割書" subtype="other" place="inline" resp="甲戌本参考">為大觀園伏脈。試思榮府園今<lb/>在西，後之大觀園偏寫在東，</note>似方纔</seg>
+          <seg xml:id="ch03_p0031_c05" facs="#ch03_p0031_c05_p31_0">那边軒峻壮麗且院中<note xml:id="zk_03_134" type="割書" subtype="other" place="inline" resp="甲戌本参考">何不畏難<lb/>之若此？</note>随処之樹木山石皆在一時進入正室早有許多盛籹</seg>
+          <seg xml:id="ch03_p0031_c06" facs="#ch03_p0031_c06_p31_0">麗服之姬妾丫妚迎着<persName ref="#pl-xingfuren">邢夫人</persName>讓<persName ref="#pl-daiyu">代玉</persName>坐了一面<note xml:id="zk_03_135" type="割書" subtype="other" place="inline" resp="甲戌本参考">這一句都是寫賈赦，妙在全是指東擊西、打草驚蛇之筆。若看其寫<lb/>一人即作此一人看，先生便獃了。◯若一見時，不獨死板，且亦</note>命人到外面書房去請<persName ref="#pl-jiashe">賈赦</persName></seg>
+          <seg xml:id="ch03_p0031_c07" facs="#ch03_p0031_c07_p31_0">一時人来回話説老爺説了連日<note xml:id="zk_03_136" type="割書" subtype="other" place="inline" resp="甲戌本参考">大失情理，亦不能有此等<lb/>妙文矣。◯追魂攝魄。◯</note><note xml:id="zk_03_137" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">作者繡口錦心，見有見的親切，不見有不見的<lb/>親切，直說橫講，一毫不爽。亦在情理之內。</note>身上不好見了姑娘彼此倒傷心暫且不忍</seg>
+          <seg xml:id="ch03_p0031_c08" facs="#ch03_p0031_c08_p31_0">相見劝姑娘不要傷心想家跟<note xml:id="zk_03_138" type="眉批" subtype="other" place="top" resp="甲戌本参考">余久不作此語矣，見此語未免一醒。</note>着老太之合舅母即同家裡一樣姊伊虽拙大</seg>
+          <seg xml:id="ch03_p0031_c09" facs="#ch03_p0031_c09_p31_0">家一處伴着亦<note xml:id="zk_03_139" type="割書" subtype="other" place="inline" resp="甲戌本参考">赦老亦能作此<lb/>語，嘆嘆！</note>可以觧些煩悶或有委屈之處只管説得不要外道終是<persName ref="#pl-daiyu">代玉</persName></seg>
+          <seg xml:id="ch03_p0031_c10" facs="#ch03_p0031_c10_p31_0">忙站起来一一听了再坐一刻便告辞<persName ref="#pl-xingfuren">邢夫人</persName>苦留吃过晚飯去<persName ref="#pl-daiyu">代玉</persName>笑回道</seg>
+        </p>
+        <p xml:id="p0031b">
+          <seg xml:id="ch03_p0031_c11" facs="#ch03_p0031_c11_p31_0">舅母爱惜賜飯原不应辞只是还要过去<note xml:id="zk_03_140" type="割書" subtype="other" place="inline" resp="甲戌本参考">得體。<lb/>◯</note><note xml:id="zk_03_141" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">黛玉之為人，必<lb/>當有如此身分。</note>拜見二舅〖恐領賜去恭異曰再領</seg>
+          <seg xml:id="ch03_p0031_c12" facs="#ch03_p0031_c12_p31_0">未為不可望旧母容量<persName ref="#pl-xingfuren">邢夫人</persName>听説笑道這到是了遂另兩三亇嫫〖用方纔</seg>
+          <seg xml:id="ch03_p0031_c13" facs="#ch03_p0031_c13_p31_0">的車好生送了过去于是<persName ref="#pl-daiyu">代玉</persName>告辞<persName ref="#pl-xingfuren">邢夫人</persName>送至儀門前<note xml:id="zk_03_142" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">又囑咐了幾句，方<lb/>是舅母的本等。</note>又嘱咐了衆人几句</seg>
+          <seg xml:id="ch03_p0031_c14" facs="#ch03_p0031_c14_p31_0">眼看着車去了方回来一时<persName ref="#pl-daiyu">代玉</persName>進了<placeName ref="#place-rongguofu">荣府</placeName>下了車衆嫫<note xml:id="zk_03_143" type="割書" subtype="other" place="inline" resp="甲戌本参考">這一個穿堂是賈母正房之南者，鳳<lb/>姐處所通者則是賈母正房之北。</note>之引着便往東轉湾</seg>
+          <seg xml:id="ch03_p0031_c15" facs="#ch03_p0031_c15_p31_0">穿過一个東西的穿堂向南大所之後儀門内大院落上面五間大正房兩边</seg>
+          <seg xml:id="ch03_p0031_c16" facs="#ch03_p0031_c16_p31_0">廂房鹿頂耳房鑽山四通八逹軒昂壮麗比<persName ref="#pl-jiamu">賈母</persName>処不同<persName ref="#pl-daiyu">代玉</persName>便知這方是正</seg>
+          <seg xml:id="ch03_p0031_c17" facs="#ch03_p0031_c17_p31_0">緊正内室一條大甬路直接出大門的進入堂屋中抬頭迎面先看見一亇赤</seg>
+          <seg xml:id="ch03_p0031_c18" facs="#ch03_p0031_c18_p31_0">金九龍青地大匾之上冩着斗大的三<note xml:id="zk_03_144" type="割書" subtype="other" place="inline" resp="甲戌本参考">眞是榮<lb/>國府。</note>亇大字是荣禧堂後有一行小字某年</seg>
+          <seg xml:id="ch03_p0031_c19" facs="#ch03_p0031_c19_p31_0">日月書賜荣國公<persName ref="#pl-jiayuan">賈源</persName>又有萬幾宸翰之宝大紫檀雕螭案上設着三尺来高</seg>
+          <seg xml:id="ch03_p0031_c20" facs="#ch03_p0031_c20_p31_0">青緑古銅鼎悬着待漏随朝墨龍大画一<note xml:id="zk_03_145" type="割書" subtype="other" place="inline" resp="甲戌本参考">蜼，音壘。<lb/>周器也。</note>边是蜼金彞<note xml:id="zk_03_146" type="割書" subtype="other" place="inline" resp="甲戌本参考">𥁐，音海。盛<lb/>酒之大器也。</note>一边是玻璃盞地下両</seg>
+        </p>
+        <p xml:id="p0032a">
+          <pb n="32" facs="#gc_p0032"/>
+          <seg xml:id="ch03_p0032_c01" facs="#ch03_p0032_c01_p32_0">溜十六張楠木交椅又有一付对聨乃<note xml:id="zk_03_147" type="割書" subtype="other" place="inline" resp="甲戌本参考">雅而麗，<lb/>富而文。</note>烏木聨匾廂着鏨銀的字跡道是</seg>
+          <seg xml:id="ch03_p0032_c02" facs="#ch03_p0032_c02_p32_0">座上珠璣昭曰月堂前黼黻焕烟霞<note xml:id="zk_03_148" type="側批" subtype="other" place="right" resp="甲戌本参考">實貼。（）</note></seg>
+          <seg xml:id="ch03_p0032_c03" facs="#ch03_p0032_c03_p32_0">下面一行小字道是同鄕世教弟勳襲東安郡王穆<note xml:id="zk_03_149" type="割書" subtype="other" place="inline" resp="甲戌本参考">先虛陪<lb/>一筆。</note>蒔拜手書原来<persName ref="#pl-wangfuren">王夫人</persName>時</seg>
+          <seg xml:id="ch03_p0032_c04" facs="#ch03_p0032_c04_p32_0">常居坐宴息<note xml:id="zk_03_150" type="割書" subtype="other" place="inline" resp="甲戌本参考">黛玉由正室一段而來，是為拜見政老耳，故進東<lb/>房。若見王夫人，直寫引至東廊小正室內矣。</note>亦不在這正室只在这正室東边的三間耳房内于是<note xml:id="zk_03_151" type="眉批" subtype="other" place="top" resp="甲戌本参考">近聞一俗笑語云‥一莊農人進京回家，衆人問曰‥「你進京去可見些個世面否？」莊人曰‥「連皇帝老爺都見了。」衆罕然問曰‥「皇帝如何景況？」莊人曰‥「皇帝左手拿一金元寶，右手拿一銀元寶，馬上捎着一口袋人參，行動人參不離口。一時要屙屎了，連擦屁股都用的是鵞黃緞子，所以京中掏茅廁的人都富貴無比。」試思凡稗官寫富貴字眼者，悉皆莊農進京之一流也。盖此時彼實未身經目覩，所言皆在情理之外焉。◯又如人嘲作詩者亦往往愛說富麗話，故有「脛骨變成金玳瑁，眼睛嵌作碧琉璃」之誚。余自是評〈石頭記〉，非鄙薄前人也。</note>老嬷之引</seg>
+          <seg xml:id="ch03_p0032_c05" facs="#ch03_p0032_c05_p32_0"><persName ref="#pl-daiyu">代玉</persName>進東房門来臨窻大炕猩紅洋罽正面設着大紅金錢蟒靠背石青金錢</seg>
+          <seg xml:id="ch03_p0032_c06" facs="#ch03_p0032_c06_p32_0">蟒引枕秋香色金錢蟒大條褥両边設一對梅鹉樣漆小几左边几上文王鼎</seg>
+          <seg xml:id="ch03_p0032_c07" facs="#ch03_p0032_c07_p32_0">匙箸香盒右边几上汝窑美人觚：内插着時鮮花艸並茗盔痰盒等物地下</seg>
+          <seg xml:id="ch03_p0032_c08" facs="#ch03_p0032_c08_p32_0">面西一溜四張椅上都搭着銀紅撒花椅搭底下四付脚踏椅之両边也有一<note xml:id="zk_03_152" type="割書" subtype="other" place="inline" resp="甲戌本参考">此不過略敘榮府家常之禮數，特使<lb/>黛玉一識階級座次耳，餘則繁。</note></seg>
+          <seg xml:id="ch03_p0032_c09" facs="#ch03_p0032_c09_p32_0">对髙几：上茗盌瓶花俱備其餘陳設自不必細説老嬷：們讓<persName ref="#pl-daiyu">代玉</persName>炕上坐</seg>
+          <seg xml:id="ch03_p0032_c10" facs="#ch03_p0032_c10_p32_0">炕沿上却有兩个錦褥对設<persName ref="#pl-daiyu">代玉</persName>度其位次便不上炕只<note xml:id="zk_03_153" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫黛玉<lb/>心意。</note>向東边上椅早莝了</seg>
+        </p>
+        <p xml:id="p0032b">
+          <seg xml:id="ch03_p0032_c11" facs="#ch03_p0032_c11_p32_0">本房内的丫妚忙捧上茶来<persName ref="#pl-daiyu">代玉</persName>一面吃茶一面<note xml:id="zk_03_154" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">借黛玉眼寫<lb/>三等使婢。</note>打諒这些丫妚們粧飾衣裙</seg>
+          <seg xml:id="ch03_p0032_c12" facs="#ch03_p0032_c12_p32_0">舉止行動果亦与别家不同茶未吃了只見一亇穿紅綾襖青<note xml:id="zk_03_155" type="割書" subtype="other" place="inline" resp="甲戌本参考">金乎？<lb/>玉乎？</note>緞揑牙背心的</seg>
+          <seg xml:id="ch03_p0032_c13" facs="#ch03_p0032_c13_p32_0">一亇了妚走来笑説道<note xml:id="zk_03_156" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">喚去見，方是舅母，<lb/>方是大家風範。</note>太『説請<persName ref="#pl-daiyu">林姑娘</persName>到那边坐罢老嬷之听了于是又引</seg>
+          <seg xml:id="ch03_p0032_c14" facs="#ch03_p0032_c14_p32_0"><persName ref="#pl-daiyu">代玉</persName>出来到了東廊三間小正房内正房炕上横設一張炕桌<note xml:id="zk_03_157" type="割書" subtype="other" place="inline" resp="甲戌本参考">傷心筆，<lb/>墮淚筆。</note>：上磊着書籍</seg>
+          <seg xml:id="ch03_p0032_c15" facs="#ch03_p0032_c15_p32_0">茶具靠東壁面西設着半旧的青緞靠背引枕<persName ref="#pl-wangfuren">王夫人</persName>却坐在西边下首亦是</seg>
+          <seg xml:id="ch03_p0032_c16" facs="#ch03_p0032_c16_p32_0">半旧的青緞靠背坐褥見<persName ref="#pl-daiyu">代玉</persName>来了便往東讓<persName ref="#pl-daiyu">代玉</persName>心中<note xml:id="zk_03_158" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫黛玉心到眼到，傖夫但云為賈府敘坐位，豈不可笑？◯此處則一色舊的，可知前正室中亦非家常之用度也。可笑近之小說中，不論何處，則曰商彝周鼎、繡幕珠簾、</note>料定这是<persName ref="#pl-jiazheng">賈政</persName>之位</seg>
+          <seg xml:id="ch03_p0032_c17" facs="#ch03_p0032_c17_p32_0">因見挨炕一溜三張椅子上也搭着半旧的弹墨椅袱<persName ref="#pl-daiyu">代玉</persName>便向椅<note xml:id="zk_03_159" type="割書" subtype="other" place="inline" resp="甲戌本参考">孔雀屏、芙蓉褥等樣<lb/>字眼。◯三字有神。</note>上坐了王</seg>
+          <seg xml:id="ch03_p0032_c18" facs="#ch03_p0032_c18_p32_0">夫人再四擕他上炕他方挨<persName ref="#pl-wangfuren">王夫人</persName>坐了<persName ref="#pl-wangfuren">王夫人</persName>因説<note xml:id="zk_03_160" type="割書" subtype="other" place="inline" resp="甲戌本参考">點綴宦<lb/>途。</note>你舅“今日齋戒去了</seg>
+          <seg xml:id="ch03_p0032_c19" facs="#ch03_p0032_c19_p32_0">再見罢<note xml:id="zk_03_161" type="割書" subtype="other" place="inline" resp="甲戌本参考">赦老不見，又寫政老。政老又不能見，是重<lb/>不見重，犯不見犯。作者慣用此等章法。</note>只是有一句話嘱咐你、三亇姊妹到都極好以後一處念書認字學</seg>
+          <seg xml:id="ch03_p0032_c20" facs="#ch03_p0032_c20_p32_0">針線或是偶一頑笑都有侭讓<note xml:id="zk_03_162" type="割書" subtype="other" place="inline" resp="甲戌本参考">四字是血淚盈面，不得已無奈<lb/>何而下。四字是作者痛哭。</note><note xml:id="zk_03_163" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">王夫人囑咐與邢夫人囑咐，似同而迥異。<lb/>兒女累心，我欲代伊哭訴，一面愁苦。</note>的但我不放心的最是一件我有一个孼根祸</seg>
+        </p>
+        <p xml:id="p0033a">
+          <pb n="33" facs="#gc_p0033"/>
+          <seg xml:id="ch03_p0033_c01" facs="#ch03_p0033_c01_p33_0">胎是家里<note xml:id="zk_03_164" type="割書" subtype="other" place="inline" resp="甲戌本参考">與「絳洞花王」<lb/>為對看。『</note>的混世魔王今日因<note xml:id="zk_03_165" type="割書" subtype="other" place="inline" resp="甲戌本参考">是富貴<lb/>公子。</note>庙裡還愿去了尚啬来晚間你看見便知了你</seg>
+          <seg xml:id="ch03_p0033_c02" facs="#ch03_p0033_c02_p33_0">只以後不要採他你這些姊妹都不敢沾惹他的<persName ref="#pl-daiyu">代玉</persName>亦常听淂母親說过二</seg>
+          <seg xml:id="ch03_p0033_c03" facs="#ch03_p0033_c03_p33_0">舅母生的有个表兄乃啣玉而誕<note xml:id="zk_03_166" type="割書" subtype="other" place="inline" resp="甲戌本参考">與甄家子<lb/>恰對。</note>頑劣異常<note xml:id="zk_03_167" type="割書" subtype="other" place="inline" resp="甲戌本参考">是極惡<lb/>每日</note>極惡讀<note xml:id="zk_03_168" type="割書" subtype="other" place="inline" resp="甲戌本参考">詩云」「子曰」<lb/>的讀書。</note>書最喜在内幃厮混外祖</seg>
+          <seg xml:id="ch03_p0033_c04" facs="#ch03_p0033_c04_p33_0">又極溺愛無人敢管今見<persName ref="#pl-wangfuren">王夫人</persName>如此説便知説的是这表兄了因陪笑道旧</seg>
+          <seg xml:id="ch03_p0033_c05" facs="#ch03_p0033_c05_p33_0">母説的可是啣玉所生的这位<note xml:id="zk_03_169" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">有曾聽得，所以聞言便<lb/>知不必用心搜求了。</note>哥〖在家时亦曾听見母<note xml:id="zk_03_170" type="眉批" subtype="other" place="top" resp="甲戌本参考">這是一段反襯章法。黛玉心用「猜度蠢物」等句對着去，方不失作者本旨。</note>親常說這位哥之比<note xml:id="zk_03_171" type="割書" subtype="other" place="inline" resp="甲戌本参考">以黛玉道寶玉名，<lb/>方不失正文。</note></seg>
+          <seg xml:id="ch03_p0033_c06" facs="#ch03_p0033_c06_p33_0">我大一嵗小名就唤<persName ref="#pl-baoyu">宝玉</persName>虽<note xml:id="zk_03_172" type="割書" subtype="other" place="inline" resp="甲戌本参考">雖」字是有情字，宿根<lb/>而發，勿得泛泛看過。</note>極憨頑説在姊妹情中極好的况<note xml:id="zk_03_173" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">黛玉口中心<lb/>中早中此。</note>我来了自然只</seg>
+          <seg xml:id="ch03_p0033_c07" facs="#ch03_p0033_c07_p33_0">和姊妹同處兄弟們自是别<note xml:id="zk_03_174" type="割書" subtype="other" place="inline" resp="甲戌本参考">又登開一筆，<lb/>妙妙！◯</note><note xml:id="zk_03_175" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">用黛玉反襯一句，<lb/>更有深味。</note>院另室的豈淂去沾惹之礼<note xml:id="zk_03_176" type="眉批" subtype="other" place="top" resp="甲戌本参考">不寫黛玉眼中之寶玉，却先寫黛玉心中已早有一寶玉矣，幻妙之至！自冷子興口中之後，余已極思欲一見，及今尚未得見，狡猾之至！</note><persName ref="#pl-wangfuren">王夫人</persName>笑道你不知</seg>
+          <seg xml:id="ch03_p0033_c08" facs="#ch03_p0033_c08_p33_0">道原故他與他人不同自幼因老太<note xml:id="zk_03_177" type="割書" subtype="other" place="inline" resp="甲戌本参考">此一筆收回，是明<lb/>通部同處原委也。</note>冫疼愛係同姊妹們原一処姣養慣了的</seg>
+          <seg xml:id="ch03_p0033_c09" facs="#ch03_p0033_c09_p33_0">若姊妹們有曰不理他：倒还安静些縂然他沒趣不过出了二門背地里拿</seg>
+          <seg xml:id="ch03_p0033_c10" facs="#ch03_p0033_c10_p33_0">着他両亇小優児出氣咕唧一㑹子就完了<note xml:id="zk_03_178" type="割書" subtype="other" place="inline" resp="甲戌本参考">這可是寶玉本性眞情，前四十九字<lb/>迥異之批今始方知。盖小人口碑</note>若這一日姊妹們和他多説一句</seg>
+        </p>
+        <p xml:id="p0033b">
+          <seg xml:id="ch03_p0033_c11" facs="#ch03_p0033_c11_p33_0">話<note xml:id="zk_03_179" type="割書" subtype="other" place="inline" resp="甲戌本参考">累累如是。是是非非任<lb/>爾口角，大都皆然。</note>他心裡一樂便生出多少事来所以囑咐你别採他【嘴里一時甜言宻語</seg>
+          <seg xml:id="ch03_p0033_c12" facs="#ch03_p0033_c12_p33_0">一時有天無曰一时又疯：儍<note xml:id="zk_03_180" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">客居之苦，在有<lb/>意無意中寫來。</note>：只休信他<persName ref="#pl-daiyu">代玉</persName>一一的都荅应着口見一亇</seg>
+          <seg xml:id="ch03_p0033_c13" facs="#ch03_p0033_c13_p33_0">丫妚又回老太￥那里傳晚飯了<persName ref="#pl-wangfuren">王夫人</persName>忙擕<persName ref="#pl-daiyu">代玉</persName>從<note xml:id="zk_03_181" type="割書" subtype="other" place="inline" resp="甲戌本参考">後房<lb/>門。</note>後房門由<note xml:id="zk_03_182" type="割書" subtype="other" place="inline" resp="甲戌本参考">是正房後<lb/>廊也。</note>後廊往西<note xml:id="zk_03_183" type="割書" subtype="other" place="inline" resp="甲戌本参考">這是正房後西<lb/>界牆角門。</note>出</seg>
+          <seg xml:id="ch03_p0033_c14" facs="#ch03_p0033_c14_p33_0">了角門是一條南北寛夾道南边是倒座三間小、的抱厦所北边立着一亇</seg>
+          <seg xml:id="ch03_p0033_c15" facs="#ch03_p0033_c15_p33_0">粉油大映壁後有一半大門小：一所房<note xml:id="zk_03_184" type="眉批" subtype="other" place="top" resp="甲戌本参考">這正是賈母正室後之穿堂也，與前穿堂是一帶之屋，中一帶乃賈母之下室也。記清。</note>室王人笑指向<persName ref="#pl-daiyu">代玉</persName>道这是你<persName ref="#pl-wangxifeng">鳯姐</persName></seg>
+          <seg xml:id="ch03_p0033_c16" facs="#ch03_p0033_c16_p33_0">之的屋子回来你好往<note xml:id="zk_03_185" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">靈活無一<lb/>漏空。</note>这里找他来少什庅東西你只管和他說就是了這<note xml:id="zk_03_186" type="割書" subtype="other" place="inline" resp="甲戌本参考">二字是他處不<lb/>寫之寫也。</note>院</seg>
+          <seg xml:id="ch03_p0033_c17" facs="#ch03_p0033_c17_p33_0">門上也有四五亇纔搃角的小厮都垂手侍立<persName ref="#pl-wangfuren">王夫人</persName>遂擕<persName ref="#pl-daiyu">代玉</persName>穿过一亇東</seg>
+          <seg xml:id="ch03_p0033_c18" facs="#ch03_p0033_c18_p33_0">西穿堂便是<note xml:id="zk_03_187" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫得<lb/>清，</note><note xml:id="zk_03_188" type="割書" subtype="other" place="inline" resp="甲戌本参考">一絲不<lb/>錯。</note><persName ref="#pl-jiamu">賈母</persName>的後院了于是進入後房門已有多人在此伺候<note xml:id="zk_03_189" type="割書" subtype="other" place="inline" resp="甲戌本参考">不是待王夫人用膳，是恐使<lb/>王夫人有失侍膳之禮耳。</note>見<persName ref="#pl-wangfuren">王夫人</persName></seg>
+          <seg xml:id="ch03_p0033_c19" facs="#ch03_p0033_c19_p33_0">耒了方安設桌椅<persName ref="#pl-jiazhu">賈珠</persName>之妻李氏捧飯<persName ref="#pl-wangxifeng">熙鳯</persName>安箸<note xml:id="zk_03_190" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">大人家規<lb/>矩禮法。</note><persName ref="#pl-wangfuren">王夫人</persName>進羹<persName ref="#pl-jiamu">賈母</persName>正面榻上</seg>
+          <seg xml:id="ch03_p0033_c20" facs="#ch03_p0033_c20_p33_0">独坐両边四張空椅<persName ref="#pl-wangxifeng">熙鳳</persName>忙拉了<persName ref="#pl-daiyu">代玉</persName>在左边第一張椅上坐了<persName ref="#pl-daiyu">代玉</persName>十分推</seg>
+        </p>
+        <p xml:id="p0034a">
+          <pb n="34" facs="#gc_p0034"/>
+          <seg xml:id="ch03_p0034_c01" facs="#ch03_p0034_c01_p34_0">讓<persName ref="#pl-jiamu">賈母</persName>笑道你旧母你嫂子們不在这里吃飯你是客原應如此坐的<persName ref="#pl-daiyu">代玉</persName>方</seg>
+          <seg xml:id="ch03_p0034_c02" facs="#ch03_p0034_c02_p34_0">告了坐了<persName ref="#pl-jiamu">賈母</persName>命<persName ref="#pl-wangfuren">王夫人</persName>坐了<persName ref="#pl-yingchun">迎春</persName>姊妹三亇告了座方上来<persName ref="#pl-yingchun">迎春</persName>便坐右手</seg>
+          <seg xml:id="ch03_p0034_c03" facs="#ch03_p0034_c03_p34_0">第一<persName ref="#pl-tanchun">探春</persName>坐第二<persName ref="#pl-xichun">惜春</persName>又在杏第二傍边丫妚執着拂麈漱盂巾帕李鳳二人</seg>
+          <seg xml:id="ch03_p0034_c04" facs="#ch03_p0034_c04_p34_0">立于案傍佈讓外間伺候之媳婦丫妚虽多却連一聲咳嗽不聞<note xml:id="zk_03_191" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">作者非身履其境過，<lb/>不能如此細密完足。</note>寂然飯畢各</seg>
+          <seg xml:id="ch03_p0034_c05" facs="#ch03_p0034_c05_p34_0">有丫妚用小茶盤捧上茶来当曰<persName ref="#pl-linruhai">林如海</persName><note xml:id="zk_03_192" type="割書" subtype="other" place="inline" resp="甲戌本参考">夾寫如海一派<lb/>書氣，最妙！</note>教女以惜福養身云飯後務待飯粒</seg>
+          <seg xml:id="ch03_p0034_c06" facs="#ch03_p0034_c06_p34_0">嚈尽过一时再吃茶方不傷脾胃<note xml:id="zk_03_193" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">幼而學，壯而行者常情。有不得已，行權逹變，<lb/>多至於失守者，亦千古同慨，誠可悲夫。</note>今<persName ref="#pl-daiyu">代玉</persName>見了這里許多事情不合家中之式</seg>
+          <seg xml:id="ch03_p0034_c07" facs="#ch03_p0034_c07_p34_0">不淂不随的少不得一一改<note xml:id="zk_03_194" type="眉批" subtype="other" place="top" resp="甲戌本参考">今看至此，故想日前所閱「王敦初尚公主，登廁時不知塞鼻用棗，敦輙取而啖之，早為宮人鄙誚多矣」。今黛玉若不漱此茶，或飲一口，不為榮婢所誚乎？觀此則知黛玉平生之心思過人。</note>过来因而接了茶早見人又捧过<note xml:id="zk_03_195" type="割書" subtype="other" place="inline" resp="甲戌本参考">總寫黛玉以後之事，故只以<lb/>此一件小事略為一表也。</note>嗽盂来<persName ref="#pl-daiyu">代玉</persName>也</seg>
+          <seg xml:id="ch03_p0034_c08" facs="#ch03_p0034_c08_p34_0">照樣漱了口盥手畢又捧上茶来这方是吃的茶<persName ref="#pl-jiamu">賈母</persName>便説你們去罢讓我們</seg>
+          <seg xml:id="ch03_p0034_c09" facs="#ch03_p0034_c09_p34_0">自在説話児<persName ref="#pl-wangfuren">王夫人</persName>听了忙起身又説了両句閒話方引鳯季二人去了<persName ref="#pl-jiamu">賈母</persName></seg>
+          <seg xml:id="ch03_p0034_c10" facs="#ch03_p0034_c10_p34_0">因問<persName ref="#pl-daiyu">代玉</persName>念何書<note xml:id="zk_03_196" type="割書" subtype="other" place="inline" resp="甲戌本参考">好極！稗官專用「腹<lb/>隱五車書」者來看。</note><persName ref="#pl-daiyu">代玉</persName>道只剛念了四書<persName ref="#pl-daiyu">代玉</persName>又問姊妹們讀何書<persName ref="#pl-jiamu">賈母</persName>道讀</seg>
+        </p>
+        <p xml:id="p0034b">
+          <seg xml:id="ch03_p0034_c11" facs="#ch03_p0034_c11_p34_0">的是什庅書不过是認得両个字不是睁眼的瞎子罢了一語未<note xml:id="zk_03_197" type="割書" subtype="other" place="inline" resp="甲戌本参考">與阿鳳之來相<lb/>映而不相犯。</note>了只听外面</seg>
+          <seg xml:id="ch03_p0034_c12" facs="#ch03_p0034_c12_p34_0">一陣脚步响丫妚進<note xml:id="zk_03_198" type="割書" subtype="other" place="inline" resp="甲戌本参考">余為一<lb/>樂。◯</note><note xml:id="zk_03_199" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">形容出姣養。<lb/>神。「</note>来笑道宝釆了<persName ref="#pl-daiyu">代玉</persName>心中正疑惑着<note xml:id="zk_03_200" type="割書" subtype="other" place="inline" resp="甲戌本参考">文字不反，不見正文之妙，<lb/>似此應從〈國策〉得來。◯</note><note xml:id="zk_03_201" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">從黛玉口中故反一句，<lb/>則下文更覺生色。◯</note><note xml:id="zk_03_202" type="割書" subtype="other" place="inline" resp="甲戌本参考">這蠢物不是那蠢物，却有<lb/>個極蠢之物相待。妙極！</note>这个<persName ref="#pl-baoyu">宝玉</persName>不知是怎</seg>
+          <seg xml:id="ch03_p0034_c13" facs="#ch03_p0034_c13_p34_0">生个憊戅人物矇暉頑童倒不見那蠢物也罢了<note xml:id="zk_03_203" type="眉批" subtype="other" place="top" resp="甲戌本参考">此非套「滿月」，盖人生有面扁而青白色者，則皆可謂之秋月也。用「滿月」者不知此意。「少年色嫩不堅牢」，以及「非夭即貧」之語，余猶在心。今閱至此，放聲一哭。</note>心中想着忽見丫妚話未报</seg>
+          <seg xml:id="ch03_p0034_c14" facs="#ch03_p0034_c14_p34_0">完巳進来了一位年軽的公子頭上帶着束髮嵌宝紫金冠斉眉勒着二龍搶</seg>
+          <seg xml:id="ch03_p0034_c15" facs="#ch03_p0034_c15_p34_0">珠金抹額穿一件二色金百蝶穿花大紅箭袖束着五彩系攢花結長穗宮縧</seg>
+          <seg xml:id="ch03_p0034_c16" facs="#ch03_p0034_c16_p34_0">外罩石青起花八團倭緞排穗褂登着青緞粉底小朝靴面若中秋之月色如</seg>
+          <seg xml:id="ch03_p0034_c17" facs="#ch03_p0034_c17_p34_0">春曉之花鬓若刀裁眉如墨画面如桃瓣目若秋波虽怒時而若笑即<note xml:id="zk_03_204" type="割書" subtype="other" place="inline" resp="甲戌本参考">眞眞寫<lb/>殺。</note>瞋視而</seg>
+          <seg xml:id="ch03_p0034_c18" facs="#ch03_p0034_c18_p34_0">有情項上金螭瓔珞又有一根五色系縧繫着一魂美玉<persName ref="#pl-daiyu">代玉</persName>一見<note xml:id="zk_03_205" type="側批" subtype="other" place="right" resp="蒙府/戚序参考">寫寶玉只是寶玉，寫黛玉只是黛玉，從中用黛玉一驚寶玉之面善等字，文氣自然籠就要分開不得了。</note><note xml:id="zk_03_206" type="割書" subtype="other" place="inline" resp="甲戌本参考">怪甚。<lb/>◯</note><note xml:id="zk_03_207" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">此一驚，方下文之留連纏綿，<lb/>不為猛浪，不是淫邪。◯</note><note xml:id="zk_03_208" type="割書" subtype="other" place="inline" resp="甲戌本参考">正是。想必在靈河岸<lb/>上三生石畔曾見過。</note>便吃一大</seg>
+          <seg xml:id="ch03_p0034_c19" facs="#ch03_p0034_c19_p34_0">驚心下想道這生竒怪倒像在那裡見过一般何等眼熟到如此只見這<persName ref="#pl-baoyu">宝玉</persName></seg>
+          <seg xml:id="ch03_p0034_c20" facs="#ch03_p0034_c20_p34_0">向<persName ref="#pl-jiamu">賈母</persName>請了安<persName ref="#pl-jiamu">賈母</persName>便命去見你娘来<persName ref="#pl-baoyu">宝玉</persName>即轉身去了一时回来再看已换</seg>
+        </p>
+        <p xml:id="p0035a">
+          <pb n="35" facs="#gc_p0035"/>
+          <seg xml:id="ch03_p0035_c01" facs="#ch03_p0035_c01_p35_0">了冠帶頭上週圍一轉的短髮都結成小辮紅系結束共攢至頂中胎髮縂辮</seg>
+          <seg xml:id="ch03_p0035_c02" facs="#ch03_p0035_c02_p35_0">一根大辮如漆黑亮從頂至梢一串四棵大珠用金八宝墜角身上穿着銀紅</seg>
+          <seg xml:id="ch03_p0035_c03" facs="#ch03_p0035_c03_p35_0">撒花半旧大襖仍舊戴着項圈<persName ref="#pl-baoyu">宝玉</persName>寄名鎖護身符等物下面半露松花撒花</seg>
+          <seg xml:id="ch03_p0035_c04" facs="#ch03_p0035_c04_p35_0">綾褲腿錦边弹墨襪厚底大紅鞋越顯淂面如敷粉唇若施脂轉盼多情語言</seg>
+          <seg xml:id="ch03_p0035_c05" facs="#ch03_p0035_c05_p35_0">常笑天然一段風騷全在眉梢<note xml:id="zk_03_209" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">總是寫寶玉，總是<lb/>為下文留地步。</note>半生萬種情思悉堆眼角看其外貌最卽好却</seg>
+          <seg xml:id="ch03_p0035_c06" facs="#ch03_p0035_c06_p35_0">难知其底細後人有西江月二詞批<persName ref="#pl-baoyu">宝玉</persName>極恰其詞曰<note xml:id="zk_03_210" type="眉批" subtype="other" place="top" resp="甲戌本参考">二詞更妙。最可厭野史「貌如潘安」「才如子建」等語。</note></seg>
+          <seg xml:id="ch03_p0035_c07" facs="#ch03_p0035_c07_p35_0">無故尋愁覓恨有時似儍如狂搃然生得好皮囊腹内原来草莽<note xml:id="zk_03_211" type="眉批" subtype="other" place="top" resp="甲戌本参考">末二語最要緊。只是紈絝膏粱，亦未必不見笑我玉卿。可知能效一二者，亦必不是蠢然紈絝矣。</note><note xml:id="zk_03_212" type="眉批" subtype="other" place="top" resp="蒙府/戚序参考">紈絝膏粱，此兒形狀有意思。當設想其像，合寶玉之來歴同看，方不被作者愚弄。</note><note xml:id="zk_03_213" type="眉批" subtype="other" place="top" resp="甲戌本参考">又從寶玉目中細寫一黛玉，直畫一美人圖。</note>潦</seg>
+          <seg xml:id="ch03_p0035_c08" facs="#ch03_p0035_c08_p35_0">倒不通世務愚頑怕讀文章行為偏僻性乖張那管世人誹謗富貴</seg>
+          <seg xml:id="ch03_p0035_c09" facs="#ch03_p0035_c09_p35_0">不知樂業貧窮难耐凄凉可憐辜負好韶光於國於家無望天下無</seg>
+          <seg xml:id="ch03_p0035_c10" facs="#ch03_p0035_c10_p35_0">能第一古今不肖無雙寄言紈褲與膏粱莫笑此兒形状</seg>
+        </p>
+        <p xml:id="p0035b">
+          <seg xml:id="ch03_p0035_c11" facs="#ch03_p0035_c11_p35_0"><persName ref="#pl-jiamu">賈母</persName>因笑道外客未見就脱了衣裳还不去見你妹、<persName ref="#pl-baoyu">寳玉</persName>早巳看見多了一</seg>
+          <seg xml:id="ch03_p0035_c12" facs="#ch03_p0035_c12_p35_0">個姊妹便料定是林姑媽之女忙来作揖厮見畢歸坐細看形容與衆各<note xml:id="zk_03_215" type="割書" subtype="other" place="inline" resp="甲戌本参考">妙眉</note><note xml:id="zk_03_216" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇想</note>别両</seg>
+          <seg xml:id="ch03_p0035_c13" facs="#ch03_p0035_c13_p35_0">灣<note xml:id="zk_03_214" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇眉</note>半蹙鵝眉一对多情杏眼態生両靨之愁嬌襲一身之病淚光点之娇喘微</seg>
+          <seg xml:id="ch03_p0035_c14" facs="#ch03_p0035_c14_p35_0">微閑静時如姣<note xml:id="zk_03_222" type="割書" subtype="other" place="inline" resp="甲戌本参考">至此八句是<lb/>寶玉眼中。</note>光照水行動時似弱柳扶風心較<note xml:id="zk_03_223" type="割書" subtype="other" place="inline" resp="甲戌本参考">此一句是寶<lb/>玉心中。</note>比干多一竅<note xml:id="zk_03_224" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">寫黛玉，也<lb/>是為下文</note>病如西子勝<note xml:id="zk_03_225" type="眉批" subtype="other" place="top" resp="甲戌本参考">更奇妙之至！多一竅固是好事，然未免偏僻了，所謂「過猶不及」也。不寫衣裙粧飾，正是寶玉眼中不屑之物，故不曾看見。黛玉之舉止容貌，亦是寶玉眼中看、心中評。若不是寶玉，斷不能知黛玉是何等品貌。</note><note xml:id="zk_03_226" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">留地<lb/>步。</note>三</seg>
+          <seg xml:id="ch03_p0035_c15" facs="#ch03_p0035_c15_p35_0">分<note xml:id="zk_03_227" type="割書" subtype="other" place="inline" resp="甲戌本参考">此十句定評，直抵一賦。◯看他第一句是何話。<lb/>◯瘋話。◯與黛玉同心，却是兩樣筆墨。</note><persName ref="#pl-baoyu">宝玉</persName>看罢因笑道這个妹：我曾見过的<note xml:id="zk_03_228" type="割書" subtype="other" place="inline" resp="甲戌本参考">觀此則知玉卿心中有則<lb/>說出，一毫宿滯皆無。</note><persName ref="#pl-jiamu">賈母</persName>笑道可又是胡説你又何曾</seg>
+          <seg xml:id="ch03_p0035_c16" facs="#ch03_p0035_c16_p35_0">見過他<persName ref="#pl-baoyu">宝玉</persName>笑道<note xml:id="zk_03_229" type="割書" subtype="other" place="inline" resp="甲戌本参考">一見便作如是語，宜乎王<lb/>夫人謂之瘋瘋儍儍也。◯</note><note xml:id="zk_03_230" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">世人得遇相好者，每曰<lb/>一見如故，與此一意。</note>虽然未曾見過他然我㸔着面善心裏就筭是旧相識<note xml:id="zk_03_231" type="割書" subtype="other" place="inline" resp="甲戌本参考">妙極奇語，全作如是等<lb/>語。怪人謂曰痴狂。</note>今日</seg>
+          <seg xml:id="ch03_p0035_c17" facs="#ch03_p0035_c17_p35_0">只作遠别重逢亦未<note xml:id="zk_03_232" type="割書" subtype="other" place="inline" resp="甲戌本参考">作小兒語瞞過<lb/>世人亦可。</note>為不可<persName ref="#pl-jiamu">賈母</persName>笑道更好氵<note xml:id="ocr_03_002" type="側批" subtype="gengchen_ocr_extra" place="right" resp="庚辰原页实识补录" corresp="#z_ocr_03_002">胡説了伯</note>的坐下又細“<note xml:id="ocr_03_003" type="側批" subtype="gengchen_ocr_extra" place="right" resp="庚辰原页实识补录" corresp="#z_ocr_03_003">罷宝玉坐下</note>打量一<note xml:id="zk_03_236" type="割書" subtype="other" place="inline" resp="甲戌本参考">自己不讀書，却<lb/>問到人，妙！</note>番因問</seg>
+          <seg xml:id="ch03_p0035_c18" facs="#ch03_p0035_c18_p35_0">妹可曾讀書<persName ref="#pl-daiyu">代玉</persName>道不<note xml:id="zk_03_237" type="眉批" subtype="other" place="top" resp="甲戌本参考">黛玉見寶玉寫一「驚」字，寶玉見黛玉寫一「笑」字，一存於中，一發乎外，可見文於下筆必推敲的准穩，方纔用字。</note>曾讀只上了一年學些湏認淂几个字<persName ref="#pl-baoyu">宝玉</persName>又道妹</seg>
+          <seg xml:id="ch03_p0035_c19" facs="#ch03_p0035_c19_p35_0">妹尊名是那両亇字<persName ref="#pl-daiyu">代玉</persName>便説了名<persName ref="#pl-baoyu">宝玉</persName>又問表号<persName ref="#pl-daiyu">代玉</persName>道無字<persName ref="#pl-baoyu">宝玉</persName>笑道我</seg>
+          <seg xml:id="ch03_p0035_c20" facs="#ch03_p0035_c20_p35_0">送妹一妙字莫若顰二<note xml:id="zk_03_238" type="割書" subtype="other" place="inline" resp="甲戌本参考">寫探春。<lb/>◯</note><note xml:id="zk_03_239" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">借問難說探春，<lb/>以足後文。</note>二字極妙<persName ref="#pl-tanchun">探春</persName>便問何出<persName ref="#pl-baoyu">宝玉</persName>道古今人物通考上</seg>
+        </p>
+        <p xml:id="p0036a">
+          <pb n="36" facs="#gc_p0036"/>
+          <seg xml:id="ch03_p0036_c01" facs="#ch03_p0036_c01_p36_0">説西方有石名代可代画眉之墨况这林妹〖眉<note xml:id="zk_03_240" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">黛玉淚因寶玉，而寶玉贈曰<lb/>顰顰，初見時亦定盟矣。</note>尖若蹙用取这両个字豈不</seg>
+          <seg xml:id="ch03_p0036_c02" facs="#ch03_p0036_c02_p36_0">両妙<persName ref="#pl-tanchun">探春</persName>笑道只恐又是你的杜撰<note xml:id="zk_03_241" type="割書" subtype="other" place="inline" resp="甲戌本参考">如此等語，焉得怪彼世人謂<lb/>之怪？只瞞不過批書者。</note><persName ref="#pl-baoyu">宝玉</persName>笑道除四書外杜撰的太多偏只我</seg>
+          <seg xml:id="ch03_p0036_c03" facs="#ch03_p0036_c03_p36_0">是<note xml:id="zk_03_242" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇極怪極，痴極愚極，<lb/>焉得怪人目為痴哉？</note>杜撰不成又問<persName ref="#pl-daiyu">代玉</persName>可也有玉没有衆人不觧其語<persName ref="#pl-daiyu">代玉</persName>便忖度着因他有</seg>
+          <seg xml:id="ch03_p0036_c04" facs="#ch03_p0036_c04_p36_0">玉故問<note xml:id="zk_03_243" type="眉批" subtype="other" place="top" resp="甲戌本参考">奇之至，怪之至，又忽將黛玉亦寫成一極痴女子，觀此初會二人之心，則可知以後之事矣。</note>我有也無因荅道我没有那亇想来那玉是一件罕物豈能人人有的</seg>
+          <seg xml:id="ch03_p0036_c05" facs="#ch03_p0036_c05_p36_0"><persName ref="#pl-baoyu">宝玉</persName>听了登时發作起痴狂<note xml:id="zk_03_244" type="割書" subtype="other" place="inline" resp="甲戌本参考">試問石兄‥此一摔，比在<lb/>青峺峰下蕭然坦臥何如？</note>病來摘下那玉就恨命摔去罵道什庅罕物連人</seg>
+          <seg xml:id="ch03_p0036_c06" facs="#ch03_p0036_c06_p36_0">之高低不擇还説通灵不通灵呢我也不要這劳什子了嚇的衆人一擁争去</seg>
+          <seg xml:id="ch03_p0036_c07" facs="#ch03_p0036_c07_p36_0">拾玉<persName ref="#pl-jiamu">賈母</persName>急的搂了<persName ref="#pl-baoyu">宝玉</persName>道孼障<note xml:id="zk_03_245" type="割書" subtype="other" place="inline" resp="甲戌本参考">如聞其聲，恨極<lb/>語却是疼極語。</note>你生氣要打罵人容易何苦<note xml:id="zk_03_246" type="割書" subtype="other" place="inline" resp="甲戌本参考">一字一千<lb/>斤重。</note>摔那根<note xml:id="zk_03_247" type="割書" subtype="other" place="inline" resp="甲戌本参考">千奇百怪，不寫黛玉泣，<lb/>却反先寫寶玉泣。◯</note><note xml:id="zk_03_248" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">不是寫寶玉狂，亦不是寫賈母疼，總是要下種在黛玉心<lb/>裡，則下文寫黛玉之近寶玉之由，作者苦心，妙妙。</note>子<persName ref="#pl-baoyu">宝玉</persName></seg>
+          <seg xml:id="ch03_p0036_c08" facs="#ch03_p0036_c08_p36_0">滿面泪痕泣道家里姐之妹、都没有单我有我就没趣如今来了这們一亇</seg>
+          <seg xml:id="ch03_p0036_c09" facs="#ch03_p0036_c09_p36_0">神仙似的妹、也没有可知这不是个好東西<persName ref="#pl-jiamu">賈母</persName>忙哄他道你這妹：原有</seg>
+          <seg xml:id="ch03_p0036_c10" facs="#ch03_p0036_c10_p36_0">这亇耒<note xml:id="zk_03_249" type="眉批" subtype="other" place="top" resp="甲戌本参考">不是冤家不聚頭」第一場也。</note>的因你姑媽去世时捨不得你妹：無法処只将他的玉帶了去了一</seg>
+        </p>
+        <p xml:id="p0036b">
+          <seg xml:id="ch03_p0036_c11" facs="#ch03_p0036_c11_p36_0">七則全殉葬之理進你妹：之孝心二則你姑媽之灵亦可權作見了女児之</seg>
+          <seg xml:id="ch03_p0036_c12" facs="#ch03_p0036_c12_p36_0">意因此他只説沒有这个<note xml:id="zk_03_250" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">不如此說則不為姣<lb/>養，文靈活之至。</note>不便自己誇張之意你如今怎比淂他还不好生慎</seg>
+          <seg xml:id="ch03_p0036_c13" facs="#ch03_p0036_c13_p36_0">重帶上仔細你娘知道了説着便向丫妚手中接来親<note xml:id="zk_03_251" type="割書" subtype="other" place="inline" resp="甲戌本参考">所謂小兒易哄，余則謂「<lb/>君子可欺以其方」云。</note>与他代上<persName ref="#pl-baoyu">宝玉</persName>听如此</seg>
+          <seg xml:id="ch03_p0036_c14" facs="#ch03_p0036_c14_p36_0">説想一想大有情理也就不生别論了当下奶娘来謂問<persName ref="#pl-daiyu">代玉</persName>之房舍<persName ref="#pl-jiamu">賈母</persName>説</seg>
+          <seg xml:id="ch03_p0036_c15" facs="#ch03_p0036_c15_p36_0">今将<persName ref="#pl-baoyu">宝玉</persName>挪出来同我在套間暖閣児裡把你<persName ref="#pl-daiyu">林姑娘</persName>暫安置碧紗廚里等过</seg>
+          <seg xml:id="ch03_p0036_c16" facs="#ch03_p0036_c16_p36_0">了殘冬<note xml:id="zk_03_252" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">女死外孫女來，不得不令其近己，<lb/>移疼女之心疼外孫女者當然。</note>春天再与他們収拾房屋另作一番安置罢<persName ref="#pl-baoyu">宝玉</persName>道<note xml:id="zk_03_253" type="割書" subtype="other" place="inline" resp="甲戌本参考">跳出一<lb/>小兒。</note>好祖宗<note xml:id="zk_03_254" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">小兒不禁，情事無違，<lb/>下筆運用有法。</note>我就在碧</seg>
+          <seg xml:id="ch03_p0036_c17" facs="#ch03_p0036_c17_p36_0">紗橱外之床上很妥当何必又出来閙的<persName ref="#pl-jiamu">老祖宗</persName>不淂安静<persName ref="#pl-jiamu">賈母</persName>想了一想説</seg>
+          <seg xml:id="ch03_p0036_c18" facs="#ch03_p0036_c18_p36_0">罢哩每人一亇奶娘並一亇丫頭照管餘者在外間上夜听唤一面早有<persName ref="#pl-wangxifeng">熙鳯</persName></seg>
+          <seg xml:id="ch03_p0036_c19" facs="#ch03_p0036_c19_p36_0">命人送了一頂藕合色花帳並几件錦被緞褥之類<persName ref="#pl-daiyu">代玉</persName>只代了両亇人来一</seg>
+          <seg xml:id="ch03_p0036_c20" facs="#ch03_p0036_c20_p36_0">亇是自幼奶娘王嫫〖一亇是十歲的小丫頭亦是自幼随身的<note xml:id="zk_03_255" type="割書" subtype="other" place="inline" resp="甲戌本参考">新雅不落套，是<lb/>黛玉之文章也。</note>名唤作<persName ref="#pl-xueyan">雪雁</persName></seg>
+        </p>
+        <p xml:id="p0037a">
+          <pb n="37" facs="#gc_p0037"/>
+          <seg xml:id="ch03_p0037_c01" facs="#ch03_p0037_c01_p37_0"><persName ref="#pl-jiamu">賈母</persName>見<persName ref="#pl-xueyan">雪雁</persName>甚小一團孩氣王嫫二又極老料<persName ref="#pl-daiyu">代玉</persName>皆不遂心<note xml:id="zk_03_256" type="眉批" subtype="other" place="top" resp="甲戌本参考">妙極！此等名號方是賈母之文章。最厭近之小說中，不論何處，滿紙皆是紅娘、小玉、嫣紅、香翠等俗字。</note>省力的便将自</seg>
+          <seg xml:id="ch03_p0037_c02" facs="#ch03_p0037_c02_p37_0">己身边的一亇二等丫頭名唤<persName ref="#pl-ziyuan">鸚哥</persName>者与了<persName ref="#pl-daiyu">代玉</persName>外亦如<persName ref="#pl-yingchun">迎春</persName>等例每人除自</seg>
+          <seg xml:id="ch03_p0037_c03" facs="#ch03_p0037_c03_p37_0">幼乳母外另有四亇教嫫〖除貼掌管釵釧盥沐両个丫妚外另有五六亇洒</seg>
+          <seg xml:id="ch03_p0037_c04" facs="#ch03_p0037_c04_p37_0">掃房屋来往使役的小丫妚当下王嫫与<persName ref="#pl-ziyuan">鸚哥</persName>陪侍<persName ref="#pl-daiyu">代玉</persName>在碧紗廚内<persName ref="#pl-baoyu">宝玉</persName>之</seg>
+          <seg xml:id="ch03_p0037_c05" facs="#ch03_p0037_c05_p37_0">乳母李嫫<note xml:id="zk_03_257" type="割書" subtype="other" place="inline" resp="甲戌本参考">奇名新名，<lb/>必有所出。</note>〖並大丫妚名唤<persName ref="#pl-xiren">襲人</persName>者陪侍在<note xml:id="zk_03_258" type="割書" subtype="other" place="inline" resp="甲戌本参考">亦是賈母之文章。前鸚哥已伏下一鴛鴦，今<lb/>珍珠伏下一琥珀矣。以下乃寶玉之文章。</note>外大床上原来这<persName ref="#pl-xiren">襲人</persName>亦是<persName ref="#pl-jiamu">賈母</persName></seg>
+          <seg xml:id="ch03_p0037_c06" facs="#ch03_p0037_c06_p37_0">之婢本名珍珠<persName ref="#pl-jiamu">賈母</persName>因溺爱<persName ref="#pl-baoyu">宝玉</persName><note xml:id="zk_03_259" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">襲人之情性，不得不點染<lb/>明白者，為後日舊案。</note>生恐<persName ref="#pl-baoyu">宝玉</persName>之婢無竭力盡<note xml:id="zk_03_260" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">賈母愛孫，錫以善人，此誠為<lb/>能愛人者，非世俗之愛也。</note>忠之人素喜<persName ref="#pl-xiren">襲人</persName></seg>
+          <seg xml:id="ch03_p0037_c07" facs="#ch03_p0037_c07_p37_0">心地純良克盡職任遂与了<persName ref="#pl-baoyu">宝玉</persName>≥。因知他本姓花又曾見旧人詩句上有</seg>
+          <seg xml:id="ch03_p0037_c08" facs="#ch03_p0037_c08_p37_0">花氣襲人之句遂回明<persName ref="#pl-jiamu">賈母</persName>更<note xml:id="zk_03_261" type="割書" subtype="other" place="inline" resp="甲戌本参考">只如此寫又好極！最厭近<lb/>之小說中，滿紙「千伶</note>名<persName ref="#pl-xiren">襲人</persName>这<persName ref="#pl-xiren">襲人</persName>亦有些痴䖏伏<note xml:id="zk_03_262" type="割書" subtype="other" place="inline" resp="甲戌本参考">百俐」「這妮子亦<lb/>通文墨」等語。</note>侍<persName ref="#pl-jiamu">賈母</persName>時心中</seg>
+          <seg xml:id="ch03_p0037_c09" facs="#ch03_p0037_c09_p37_0">眼中又只有一亇<persName ref="#pl-baoyu">宝玉</persName>只因<persName ref="#pl-baoyu">宝玉</persName><note xml:id="ocr_03_004" type="側批" subtype="gengchen_ocr_extra" place="right" resp="庚辰原页实识补录" corresp="#z_ocr_03_004">口有一了賈母如今服侍宝玉他心中眼中</note>性情乖僻<note xml:id="zk_03_264" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">我讀至此，不<lb/>覺放聲大哭。</note>每〖規諫<persName ref="#pl-baoyu">宝玉</persName>心中着寔憂鬱是</seg>
+          <seg xml:id="ch03_p0037_c10" facs="#ch03_p0037_c10_p37_0">晚<persName ref="#pl-baoyu">宝玉</persName>李嫫：已睡了他見里面<persName ref="#pl-daiyu">代玉</persName>和<persName ref="#pl-ziyuan">鸚哥</persName>犹未安息他自卸<note xml:id="zk_03_265" type="眉批" subtype="other" place="top" resp="甲戌本参考">前文反明寫寶玉之哭，今却反如此寫黛玉，幾被作者瞞過。這是第一次算還，不知下剩還該多少？</note>了粧悄：進</seg>
+        </p>
+        <p xml:id="p0037b">
+          <seg xml:id="ch03_p0037_c11" facs="#ch03_p0037_c11_p37_0">来笑問姑娘怎还不安息<persName ref="#pl-daiyu">代玉</persName>忙讓姐請坐<persName ref="#pl-xiren">襲人</persName>在床沿上坐<persName ref="#pl-ziyuan">鸚哥</persName>笑道林姑</seg>
+          <seg xml:id="ch03_p0037_c12" facs="#ch03_p0037_c12_p37_0">娘正<note xml:id="zk_03_267" type="割書" subtype="other" place="inline" resp="甲戌本参考">黛玉第一次哭<lb/>却如此寫來。</note><note xml:id="zk_03_266" type="割書" subtype="other" place="inline" resp="甲戌本参考">可知前批<lb/>不謬。</note>在这里傷饑巳淌眼抹泪的説今児纔来就惹出你家哥兒<note xml:id="zk_03_268" type="割書" subtype="other" place="inline" resp="甲戌本参考">所謂寶玉知己，<lb/>全用體貼功夫。</note>的狂病倘或<note xml:id="zk_03_269" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">我也心疼，<lb/>豈獨顰顰！</note></seg>
+          <seg xml:id="ch03_p0037_c13" facs="#ch03_p0037_c13_p37_0">摔坏那玉豈不是因我之过因此便傷心我好容易劝好了<persName ref="#pl-xiren">襲人</persName>道<note xml:id="zk_03_270" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">後百十回黛玉之淚，總不能出此二語。◯「月上窗紗<lb/>人到堦，窗上影兒先進來」，筆未到而境先到矣。</note>姑娘快休</seg>
+          <seg xml:id="ch03_p0037_c14" facs="#ch03_p0037_c14_p37_0">如此將来只怕比這个更奇怪的笑話兒还有呢若為他這種行止你多心傷</seg>
+          <seg xml:id="ch03_p0037_c15" facs="#ch03_p0037_c15_p37_0">感只怕你傷感不了呢快别多心<note xml:id="zk_03_271" type="側批" subtype="other" place="right" resp="靖藏/他本参考">應知此非傷感，來還甘露水也。</note><persName ref="#pl-daiyu">代玉</persName>道姐？們説的我記着就是了究竟那</seg>
+          <seg xml:id="ch03_p0037_c16" facs="#ch03_p0037_c16_p37_0">玉不知是怎庅亇来歴上面还有字跡<persName ref="#pl-xiren">襲人</persName>道連一家子也<note xml:id="zk_03_272" type="割書" subtype="other" place="inline" resp="甲戌本参考">癩僧幻術亦<lb/>太奇矣。◯</note><note xml:id="zk_03_273" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">天生帶來美玉，有現成可穿之<lb/>眼，豈不可愛，豈不可惜！</note>不知来歴上頭还</seg>
+          <seg xml:id="ch03_p0037_c17" facs="#ch03_p0037_c17_p37_0">有現成的眼児听得説落草時是從他口裡掏出来的等我拿来你看知便代</seg>
+          <seg xml:id="ch03_p0037_c18" facs="#ch03_p0037_c18_p37_0">玉忙止道罢了此刻夜深明日再㸔也不遲大家又叙了一囬方絻安歇次曰</seg>
+          <seg xml:id="ch03_p0037_c19" facs="#ch03_p0037_c19_p37_0">起来省过<persName ref="#pl-jiamu">賈母</persName>因往<persName ref="#pl-wangfuren">王夫人</persName>處来正值<persName ref="#pl-wangfuren">王夫人</persName>与<persName ref="#pl-wangxifeng">熙鳯</persName>在一家拆<placeName ref="#place-jinling">金陵</placeName>来的書</seg>
+          <seg xml:id="ch03_p0037_c20" facs="#ch03_p0037_c20_p37_0">信看又有<persName ref="#pl-wangfuren">王夫人</persName>之兄嫂處遣了両亇媳婦来説話的<persName ref="#pl-daiyu">代玉</persName>虽不知原委<persName ref="#pl-tanchun">探春</persName></seg>
+        </p>
+        <p xml:id="p0038a">
+          <pb n="38" facs="#gc_p0038"/>
+          <seg xml:id="ch03_p0038_c01" facs="#ch03_p0038_c01_p38_0">等却都曉得这議論<placeName ref="#place-jinling">金陵</placeName>城中所居的薛家姨母之子姨表兄<persName ref="#pl-xuepan">薛蟠</persName>仗財仗势</seg>
+          <seg xml:id="ch03_p0038_c02" facs="#ch03_p0038_c02_p38_0">打死人命現在<note xml:id="zk_03_276" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">作者每用牽前<lb/>搖後之筆。</note><placeName ref="#place-jinling">應天府</placeName>案下審理如今母旧<persName ref="#pl-wangziteng">王子騰</persName>得了信息故遣他家内的</seg>
+          <seg xml:id="ch03_p0038_c03" facs="#ch03_p0038_c03_p38_0">人来告訴这边意欲唤取<note xml:id="zk_03_277" type="割書" subtype="other" place="inline" resp="蒙府/戚序参考">㨄下<lb/>文。</note>進京之意<note xml:id="zk_03_278" type="總評" subtype="other" place="bottom" resp="蒙府/戚序参考">〔戚總評〕補不完的是離恨天，所餘之石豈非離恨石乎。而絳珠之淚偏不因離恨而落，為惜其石而落。可見惜其石必惜其人，其人不自惜，而知己能不千方百計為之惜乎？所以絳珠之淚至死不乾，萬苦不怨。所謂「求仁而得仁，又何怨」，悲夫！</note></seg>
+        </p>
+      </div>
+    </body>
+  </text>
+</TEI>

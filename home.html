@@ -369,7 +369,7 @@
     transition: box-shadow 0.28s var(--ease), border-color 0.28s;
   }
 
-  /* Primary #1 Plaque (诸本对校 · 对比系统) subtly warmer明霞玉色 & slightly taller */
+  /* Primary #1 Plaque (诸本对校 · 版本检索) subtly warmer明霞玉色 & slightly taller */
   .chime-slot.is-primary .jade-plaque {
     width: 130px;
     padding: 17px 12px 16px;
@@ -799,7 +799,7 @@
       <div class="intro-kicker" data-i18n="kicker">瀟湘竹影 · 清代鈔本數位人文</div>
       <h1 class="hero-title" data-i18n-html="heroTitle">披圖見真本，<br>展卷對朱墨。</h1>
       <p class="hero-desc" data-i18n-html="heroDesc">
-        匯聚甲戌、己卯、庚辰、戚序、舒序、夢稿、鄭藏等清代早期鈔本與原刊影印原葉，以單字像素定位、諸本並觀、人物地方參照關係及庋藏輿圖三圖志，呈顯古鈔本朱墨真跡。
+        匯聚甲戌、己卯、庚辰、戚序、舒序、夢稿、鄭藏等清代早期鈔本與原刊影印原葉，提供多版本檢索、TEI 文獻對讀（公開示範第1–3、23–24回）及紅學抄本地圖，呈顯古鈔本朱墨真跡。
       </p>
       <a class="editions-anchor" href="#editionsSection" data-i18n="edAnchor">十二善本收存情況 ↓</a>
     </div>
@@ -838,7 +838,7 @@
       </svg>
 
       <nav class="chime-rack" id="chimeRack">
-        <!-- Plaque 1: Multi-Edition Comparison System (Primary) -->
+        <!-- Plaque 1: Multi-Edition Search (Primary) -->
         <div class="chime-slot is-primary" data-chime-idx="0" style="margin-top: 33px;">
           <div class="chime-aura"></div>
           <span class="branch-tie"></span>
@@ -852,7 +852,7 @@
             <span class="jade-header-4" data-i18n="p1Head">諸本對校</span>
             <span class="jade-body">
               <span class="jade-col-side" data-i18n="p1Right">單字尋蹤</span>
-              <span class="jade-col-main" data-i18n="p1Main">對比系統</span>
+              <span class="jade-col-main" data-i18n="p1Main">版本檢索</span>
               <span class="jade-col-side" data-i18n="p1Left">七本並觀</span>
             </span>
           </a>
@@ -862,22 +862,22 @@
           </div>
         </div>
 
-        <!-- Plaque 2: Entity & Place Reference Directory -->
+        <!-- Plaque 2: TEI Reading -->
         <div class="chime-slot" data-chime-idx="1" style="margin-top: 22px;">
           <div class="chime-aura"></div>
           <span class="branch-tie"></span>
           <div class="silk-cord" style="height: 84px;"></div>
           <div class="silk-knot"></div>
-          <a class="jade-plaque" id="plaqueEntity" href="./index.html?tab=search&pane=entity" onclick="return navModule(event, 'search', { pane: 'entity' })">
+          <a class="jade-plaque" id="plaqueTei" href="./index.html?tab=gengchen" onclick="return navModule(event, 'gengchen')">
             <svg class="jade-crown" viewBox="0 0 64 16" fill="none" aria-hidden="true">
               <path d="M6 14 C12 14, 15 5, 23 5 C26 5, 28 8, 32 8 C36 8, 38 5, 41 5 C49 5, 52 14, 58 14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
               <circle cx="32" cy="8.5" r="2.7" stroke="currentColor" stroke-width="1.2" fill="rgba(210,205,192,0.35)"/>
             </svg>
-            <span class="jade-header-4" data-i18n="p2Head">人物地方</span>
+            <span class="jade-header-4" data-i18n="p2Head">庚辰真本</span>
             <span class="jade-body">
-              <span class="jade-col-side" data-i18n="p2Right">百七十人</span>
-              <span class="jade-col-main" data-i18n="p2Main">參照關係</span>
-              <span class="jade-col-side" data-i18n="p2Left">別稱聯檢</span>
+              <span class="jade-col-side" data-i18n="p2Right">原葉建骨</span>
+              <span class="jade-col-main" data-i18n="p2Main">文獻對讀</span>
+              <span class="jade-col-side" data-i18n="p2Left">雙行脂批</span>
             </span>
           </a>
           <div class="tassel-wrap">
@@ -886,7 +886,7 @@
           </div>
         </div>
 
-        <!-- Plaque 3: Holdings, Historical Geo & Garden Tri-Atlas -->
+        <!-- Plaque 3: Manuscript Holdings & Space Map -->
         <div class="chime-slot" data-chime-idx="2" style="margin-top: 12px;">
           <div class="chime-aura"></div>
           <span class="branch-tie"></span>
@@ -897,10 +897,10 @@
               <path d="M6 14 C12 14, 15 5, 23 5 C26 5, 28 8, 32 8 C36 8, 38 5, 41 5 C49 5, 52 14, 58 14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
               <circle cx="32" cy="8.5" r="2.7" stroke="currentColor" stroke-width="1.2" fill="rgba(210,205,192,0.35)"/>
             </svg>
-            <span class="jade-header-4" data-i18n="p4Head">庋藏輿圖</span>
+            <span class="jade-header-4" data-i18n="p4Head">紅學抄本</span>
             <span class="jade-body">
               <span class="jade-col-side" data-i18n="p4Right">十二公藏</span>
-              <span class="jade-col-main" data-i18n="p4Main">三圖志覽</span>
+              <span class="jade-col-main" data-i18n="p4Main">抄本地圖</span>
               <span class="jade-col-side" data-i18n="p4Left">史地園林</span>
             </span>
           </a>
@@ -954,13 +954,13 @@
       soundOn: '玉音 · 開', soundOff: '玉音 · 靜',
       kicker: '瀟湘竹影 · 清代鈔本數位人文',
       heroTitle: '披圖見真本，<br>展卷對朱墨。',
-      heroDesc: '匯聚甲戌、己卯、庚辰、戚序、舒序、夢稿、鄭藏等清代早期鈔本與原刊影印原葉，以單字像素定位、諸本並觀、人物地方參照關係及庋藏輿圖三圖志，呈顯古鈔本朱墨真跡。',
+      heroDesc: '匯聚甲戌、己卯、庚辰、戚序、舒序、夢稿、鄭藏等清代早期鈔本與原刊影印原葉，提供多版本檢索、TEI 文獻對讀（公開示範第1–3、23–24回）及紅學抄本地圖，呈顯古鈔本朱墨真跡。',
       edAnchor: '十二善本收存情況 ↓',
-      p1Head: '諸本對校', p1Main: '對比系統', p1Right: '單字尋蹤', p1Left: '七本並觀',
-      p2Head: '人物地方', p2Main: '參照關係', p2Right: '百七十人', p2Left: '別稱聯檢',
-      p4Head: '庋藏輿圖', p4Main: '三圖志覽', p4Right: '十二公藏', p4Left: '史地園林',
+      p1Head: '諸本對校', p1Main: '版本檢索', p1Right: '單字尋蹤', p1Left: '七本並觀',
+      p2Head: '庚辰真本', p2Main: '文獻對讀', p2Right: '原葉建骨', p2Left: '雙行脂批',
+      p4Head: '紅學抄本', p4Main: '抄本地圖', p4Right: '十二公藏', p4Left: '史地園林',
       edSecTitle: '早期十二種版本收存情況',
-      edSecSummary: '精選原葉雲端可檢 7 種 · 十二公藏書誌與三圖志全開',
+      edSecSummary: '精選原葉雲端可檢 7 種 · 庚辰 TEI 文獻對讀開放 5 回 · 十二公藏書誌與紅學抄本地圖全開',
       stSearch: '可檢索', stShelf: '影印在架', stPending: '待徵集',
       btnBib: '書誌', btnOpen: '展卷 →',
       footCopy: '《紅樓夢》古籍善本對校 · 清代鈔本與原刊影印數位檔案'
@@ -971,13 +971,13 @@
       soundOn: '玉音・開', soundOff: '玉音・静',
       kicker: '瀟湘竹影 ・ 清代古鈔本デジタルアーカイブ',
       heroTitle: '影印原葉に尋ね、<br>諸本の朱墨を対す。',
-      heroDesc: '甲戌・己卯・庚辰・戚序・舒序・夢稿・鄭蔵など清代早期鈔本と原刊本の影印原葉を集積し、単字座標検索・諸本並観・人物地名参照関係図・所蔵空間三図志により古鈔本の真跡を再現します。',
+      heroDesc: '甲戌・己卯・庚辰・戚序・舒序・夢稿・鄭蔵など清代早期鈔本と原刊本の影印原葉を集積し、多版本検索・無標点TEI文献対読（第1–3・23–24回公開）・紅学鈔本地図により古鈔本の真跡を再現します。',
       edAnchor: '早期十二種版本の収録状況 ↓',
-      p1Head: '諸本対校', p1Main: '対比検索', p1Right: '単字尋蹤', p1Left: '七本並観',
-      p2Head: '人物地名', p2Main: '参照関係', p2Right: '百七十人', p2Left: '別称検索',
-      p4Head: '庋蔵輿図', p4Main: '三図志覧', p4Right: '十二公蔵', p4Left: '史地園林',
+      p1Head: '諸本対校', p1Main: '版本検索', p1Right: '単字尋蹤', p1Left: '七本並観',
+      p2Head: '庚辰真本', p2Main: '文献対読', p2Right: '原葉骨格', p2Left: '双行脂批',
+      p4Head: '紅学鈔本', p4Main: '鈔本地図', p4Right: '十二公蔵', p4Left: '史地園林',
       edSecTitle: '早期十二種版本の収録状況',
-      edSecSummary: '精選原葉クラウド検索可 7種 ・ 十二館書誌・三図志公開',
+      edSecSummary: '精選原葉クラウド検索可 7種 ・ 庚辰 TEI 文献対読 5回公開 ・ 紅学鈔本地図全開',
       stSearch: '検索可', stShelf: '影印収蔵', stPending: '未収集',
       btnBib: '書誌', btnOpen: '開巻 →',
       footCopy: '『紅楼夢』古籍善本対校 ・ 清代古鈔本・原刊本デジタルアーカイブ'
@@ -1286,7 +1286,7 @@
 
   function updatePlaqueLinks() {
     document.getElementById('plaqueSearch').href = workbenchUrl({ tab: 'search' });
-    document.getElementById('plaqueEntity').href = workbenchUrl({ tab: 'search', pane: 'entity' });
+    document.getElementById('plaqueTei').href = workbenchUrl({ tab: 'gengchen' });
     document.getElementById('plaqueMap').href = workbenchUrl({ tab: 'map' });
   }
 

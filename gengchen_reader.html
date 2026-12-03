@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>红楼梦 TEI 文献对读 · 庚辰本（公开示范 5 回）</title>
+<link rel="icon" href="data:," />
+<script src="./vendor/openseadragon.min.js"></script>
+<script src="./entity_mapper.js?v=20261203d"></script>
+<style>
+  :root {
+    --ink: #221e1a;
+    --ink-soft: #574f47;
+    --stone: #8a8075;
+    --paper: #f6f1e7;
+    --paper-pure: #fbf8f1;
+    --panel: #fffdf9;
+    --border: rgba(45, 36, 26, 0.11);
+    --cinnabar: #9e2a22;
+    --cinnabar-soft: rgba(158, 42, 34, 0.10);
+    --gc-brick: #9a4b12;
+    --gc-brick-soft: rgba(154, 75, 18, 0.10);
+    --ref-plum: #6d4c7d;
+    --ref-plum-soft: rgba(109, 76, 125, 0.09);
+    --stage-bg: #161412;
+    --serif: "Source Han Serif TC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", -apple-system, sans-serif;
+    --kai: "LXGW WenKai", "Source Han Serif TC", serif;
+    --read-font: var(--sans);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body, button, input, select, textarea { font-family: var(--sans); }
+  body.font-sans { --read-font: var(--sans); }
+  body.font-serif { --read-font: var(--serif); }
+  body.font-kai { --read-font: var(--kai); }
+  ::-webkit-scrollbar { width: 5px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(45, 36, 26, 0.18); border-radius: 3px; }
+
+  /* ── Calm Header (44px) ───────────────────────────────────── */
+  header {
+    height: 44px; background: #1c1916; color: #efe8dc;
+    padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .h-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .seal {
+    background: var(--cinnabar); color: #fff; font-family: var(--serif); font-weight: 700;
+    font-size: 11px; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .h-title {
+    font-family: var(--serif); font-size: 15px; font-weight: 600;
+    letter-spacing: 0.04em; white-space: nowrap;
+  }
+  .ch-nav { display: flex; align-items: center; gap: 4px; }
+  .ch-nav button {
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #e7dfd4;
+    border-radius: 4px; width: 24px; height: 26px; cursor: pointer; font-size: 13px; line-height: 1;
+  }
+  .ch-nav button:hover:not(:disabled) { background: rgba(255,255,255,0.16); color: #fff; }
+  .ch-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
+  #chSelect {
+    background: #2a2521; color: #f3ece0; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 4px; height: 26px; padding: 0 8px; font-size: 12px; max-width: 240px;
+    cursor: pointer;
+  }
+
+  .h-center { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .mode-seg {
+    display: inline-flex; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 2px; gap: 2px;
+  }
+  .mode-btn, .dir-btn {
+    border: none; background: transparent; color: #c7bdb0;
+    padding: 4px 11px; border-radius: 4px; font-size: 12px; cursor: pointer;
+    transition: background .15s, color .15s; white-space: nowrap;
+  }
+  .mode-btn:hover, .dir-btn:hover { color: #fff; }
+  .mode-btn.on, .dir-btn.on { background: var(--cinnabar); color: #fff; font-weight: 600; }
+
+  .font-seg {
+    display: inline-flex; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 2px; gap: 1px;
+  }
+  .font-btn {
+    border: none; background: transparent; color: #b5aca0;
+    padding: 3px 8px; border-radius: 3px; font-size: 11.5px; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .font-btn:hover { color: #fff; }
+  .font-btn.on { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
+
+  .h-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .h-link {
+    border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #d6ccc0;
+    padding: 4px 9px; border-radius: 4px; font-size: 11.5px; text-decoration: none; white-space: nowrap;
+  }
+  .h-link:hover { color: #fff; border-color: rgba(255,255,255,0.38); }
+
+  body.is-embedded .hide-when-embedded,
+  body.is-embedded .seal,
+  body.is-embedded .h-title { display: none !important; }
+  body.is-resizing-x { user-select: none; cursor: col-resize; }
+  body.is-resizing-y { user-select: none; cursor: row-resize; }
+  body.is-resizing-x .right-pane, body.is-resizing-y .viewer-box { pointer-events: none; }
+
+  /* ── Split Workspace ──────────────────────────────────────── */
+  .main { display: flex; height: calc(100vh - 44px); }
+
+  .left-col {
+    width: 48%; flex: 0 0 auto; min-width: 260px; max-width: 76vw;
+    display: flex; flex-direction: column; background: var(--paper-pure); min-height: 0;
+  }
+
+  /* Critique Category Legend Bar (TEIviewer4EAJ 凡例, visible only in 脂批 mode) */
+  .crit-legend-bar {
+    display: none; height: 34px; padding: 0 14px; flex-shrink: 0;
+    background: #f3ede2; border-bottom: 1px solid var(--border);
+    align-items: center; gap: 7px; overflow-x: auto;
+  }
+  body.mode-crit .crit-legend-bar { display: flex; }
+  .leg-lbl { font-size: 11px; color: var(--stone); margin-right: 2px; white-space: nowrap; }
+  .leg-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid rgba(45, 36, 26, 0.14); background: #fff; color: var(--ink-soft);
+    border-radius: 14px; padding: 2px 9px; font-size: 11.5px; cursor: pointer;
+    white-space: nowrap; transition: all .14s; opacity: 0.58;
+  }
+  .leg-chip:hover { border-color: rgba(45, 36, 26, 0.35); opacity: 0.9; }
+  .leg-chip.on { opacity: 1; font-weight: 600; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .leg-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+  .text-pane { flex: 1; min-height: 0; background: var(--paper-pure); }
+  body.dir-horizontal .text-pane {
+    overflow-y: auto; overflow-x: hidden;
+    padding: 28px 28px 72px;
+  }
+  body.dir-vertical .text-pane {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-feature-settings: "vert" 1;
+    overflow-x: auto; overflow-y: hidden;
+    padding: 26px 34px 26px 34px;
+    background-image: repeating-linear-gradient(
+      to left,
+      transparent 0,
+      transparent 41px,
+      rgba(158, 42, 34, 0.036) 41px,
+      rgba(158, 42, 34, 0.036) 42px
+    );
+  }
+
+  .book-col { max-width: 660px; margin: 0 auto; }
+  body.dir-vertical .book-col { max-width: none; height: 100%; margin: 0; }
+
+  /* ── TEIheader Vertical Colophon (TEIviewer4EAJ 篇首题署) ──── */
+  .tei-colophon {
+    margin-block-end: 20px; padding-block-end: 16px;
+    border-block-end: 1px solid rgba(45, 36, 26, 0.22);
+    color: var(--ink-soft);
+  }
+  body.dir-vertical .tei-colophon {
+    display: flex; flex-direction: column; gap: 4px;
+    padding-inline: 2px;
+  }
+  .colo-title {
+    font-family: var(--read-font); font-size: 16.5px; font-weight: 600;
+    color: #191512; letter-spacing: 0.06em;
+  }
+  .colo-line {
+    font-family: var(--sans); font-size: 12px; color: var(--stone);
+    line-height: 1.7; letter-spacing: 0.04em;
+  }
+
+  /* ── Native TEI P5 Custom Elements ─────────────────────────── */
+  tei-div { display: block; }
+  body.dir-vertical tei-div { height: 100%; }
+
+  tei-head.chapter-head {
+    display: block;
+    font-family: var(--read-font); font-size: 20px; font-weight: 600;
+    margin-block-end: 14px; letter-spacing: 0.05em; color: #191512; line-height: 1.65;
+  }
+  .ed-notes-box {
+    background: #f3ede2; border-inline-start: 2.5px solid var(--stone); border-radius: 3px;
+    padding: 6px 10px; margin-block-end: 16px; font-size: 12px; color: var(--ink-soft); line-height: 1.7;
+  }
+
+  tei-p {
+    display: block;
+    font-family: var(--read-font); font-size: 16.5px; font-weight: 400; line-height: 2.25;
+    margin: 0; margin-block-end: 18px; text-indent: 0; color: #26221e;
+    letter-spacing: 0.03em;
+  }
+  body.dir-vertical tei-p {
+    font-size: 17px; line-height: 2.35; margin-block-end: 14px; letter-spacing: 0.05em;
+    text-indent: 0;
+  }
+
+  tei-lg {
+    display: block;
+    margin-block: 14px; margin-inline-start: 2em;
+    padding-block: 8px; padding-inline-start: 14px;
+    border-inline-start: 2px solid rgba(158, 42, 34, 0.28);
+    background: rgba(242, 236, 224, 0.42);
+    font-family: var(--read-font); font-size: 16px; line-height: 2.25;
+  }
+  tei-head.poem-title { display: block; font-weight: 700; color: var(--cinnabar); margin-block-end: 4px; }
+  tei-l { display: block; padding-inline-start: 0.4em; }
+
+  tei-seg {
+    display: inline; cursor: pointer; border-radius: 2px;
+    transition: background .12s ease;
+  }
+  body.dir-vertical tei-seg { display: block; }
+  body.dir-horizontal tei-seg { display: inline; margin-inline-end: 0.4em; }
+  tei-seg:hover { background: rgba(158, 42, 34, 0.055); }
+  tei-seg.active {
+    background: rgba(158, 42, 34, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(158, 42, 34, 0.34);
+  }
+
+  /* ── Authority Entities (<persName> / <placeName> Boxed Cartouches) ─ */
+  tei-pers, tei-place {
+    display: inline;
+    border-radius: 3px;
+    transition: background .12s, box-shadow .12s, border-color .12s;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  body.show-entities tei-pers {
+    border: 1.3px solid rgba(168, 50, 40, 0.72);
+    background: rgba(168, 50, 40, 0.065);
+    padding: 1px 2px;
+    margin-block: 0.5px;
+  }
+  body.show-entities tei-place {
+    border: 1.3px solid rgba(33, 102, 78, 0.80);
+    background: rgba(33, 102, 78, 0.075);
+    padding: 1px 2px;
+    margin-block: 0.5px;
+  }
+  body.show-entities tei-pers:hover,
+  body.show-entities tei-pers.active,
+  body.show-entities tei-pers.hlm-ent-focus {
+    background: rgba(168, 50, 40, 0.20) !important;
+    border-color: #c93b2f;
+    box-shadow: 0 0 0 2px rgba(201, 59, 47, 0.28);
+  }
+  body.show-entities tei-place:hover,
+  body.show-entities tei-place.active,
+  body.show-entities tei-place.hlm-ent-focus {
+    background: rgba(33, 102, 78, 0.22) !important;
+    border-color: #1f7a58;
+    box-shadow: 0 0 0 2px rgba(31, 122, 88, 0.30);
+  }
+  .ent-card {
+    border: 1px solid var(--border); background: #fcfaf5; border-radius: 5px;
+    padding: 9px 11px; margin-bottom: 8px;
+  }
+  .ent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .ent-title { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13.5px; color: var(--ink); }
+  .ent-badge {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 3px; font-weight: 600;
+  }
+  .ent-badge.person { background: rgba(158,42,34,0.10); color: var(--cinnabar); }
+  .ent-badge.place { background: rgba(63,87,72,0.12); color: #3f5748; }
+  .ent-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .ent-occ-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .ent-occ-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink-soft);
+    border-radius: 3px; padding: 2px 7px; font-size: 11px; cursor: pointer;
+  }
+  .ent-occ-btn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+  .ent-chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ent-chip {
+    border: 1px solid var(--border); background: #fcfaf5; color: var(--ink);
+    border-radius: 4px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ent-chip:hover { border-color: var(--cinnabar); background: #fff7f5; }
+  .ent-chip.is-place:hover { border-color: #3f5748; background: #f2f7f4; }
+  .ent-chip small { color: var(--stone); font-size: 10.5px; }
+
+  /* Page Break Marker <tei-pb> */
+  tei-pb {
+    display: inline-block; text-indent: 0;
+    font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+    color: var(--stone); background: rgba(45, 36, 26, 0.055);
+    border: 1px solid rgba(45, 36, 26, 0.13); border-radius: 3px;
+    padding: 1px 5px; margin-inline: 4px; cursor: pointer;
+    vertical-align: middle; line-height: 1.3; transition: all .14s;
+  }
+  body.dir-vertical tei-pb {
+    padding: 5px 2px; margin-block: 4px; margin-inline: 2px; letter-spacing: 0.02em;
+  }
+  tei-pb:hover {
+    color: var(--cinnabar); border-color: rgba(158, 42, 34, 0.45);
+    background: rgba(158, 42, 34, 0.08);
+  }
+
+  /* ── Classical <tei-note> Critique & True Double-Column Warichu ─ */
+  tei-note { display: none; text-indent: 0; cursor: pointer; }
+  body.mode-crit tei-note.scope-gc { display: inline; }
+  body.mode-crit.show-other tei-note.scope-other { display: inline; }
+
+  body.hide-cat-warichu tei-note[data-cat="warichu"] { display: none !important; }
+  body.hide-cat-side tei-note[data-cat="side"] { display: none !important; }
+  body.hide-cat-margin tei-note[data-cat="margin"] { display: none !important; }
+
+  /* True Two-Column Inline Warichu (双行夹批 / 割書) in vertical-rl */
+  body.dir-vertical.mode-crit tei-note.note-warichu.scope-gc,
+  body.dir-vertical.mode-crit.show-other tei-note.note-warichu.scope-other {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    vertical-align: middle;
+    font-family: var(--read-font);
+    font-size: 0.56em;
+    line-height: 1.24;
+    letter-spacing: 0.02em;
+    color: var(--cinnabar);
+    margin-block: 3px;
+    margin-inline: 2px;
+    padding-block: 3px;
+    padding-inline: 3px;
+    border-block: 1px solid rgba(158, 42, 34, 0.24);
+    border-radius: 2px;
+    background: rgba(158, 42, 34, 0.032);
+    gap: 1px;
+  }
+  body.dir-vertical tei-note.note-warichu.scope-other {
+    color: var(--ref-plum);
+    border-block-color: rgba(109, 76, 125, 0.25);
+    background: rgba(109, 76, 125, 0.038);
+  }
+  body.dir-vertical tei-note.note-warichu .wari-col {
+    display: block; white-space: nowrap;
+  }
+  body.dir-vertical tei-note.note-warichu:hover { background: rgba(158, 42, 34, 0.11); }
+  body.dir-vertical tei-note.note-warichu.active {
+    background: var(--cinnabar); color: #fff; border-block-color: var(--cinnabar);
+  }
+  body.dir-vertical tei-note.note-warichu.scope-other.active {
+    background: var(--ref-plum); color: #fff; border-block-color: var(--ref-plum);
+  }
+
+  /* Horizontal fallback for warichu: crisp inline crimson note */
+  body.dir-horizontal tei-note.note-warichu {
+    font-family: var(--read-font); font-size: 0.76em; color: var(--cinnabar);
+    padding: 0 3px; border-radius: 2px; background: rgba(158, 42, 34, 0.04);
+  }
+  body.dir-horizontal tei-note.note-warichu .wari-r::before { content: "〔"; opacity: 0.72; }
+  body.dir-horizontal tei-note.note-warichu .wari-l::after,
+  body.dir-horizontal tei-note.note-warichu .wari-r:only-child::after { content: "〕"; opacity: 0.72; }
+  body.dir-horizontal tei-note.note-warichu.scope-other {
+    color: var(--ref-plum); background: rgba(109, 76, 125, 0.05);
+  }
+  body.dir-horizontal tei-note.note-warichu.active { background: var(--cinnabar); color: #fff; }
+  body.dir-horizontal tei-note.note-warichu.scope-other.active { background: var(--ref-plum); color: #fff; }
+
+  /* Interlinear Side Note (行侧批) */
+  tei-note.note-side {
+    font-size: 0.72em; font-family: var(--read-font); line-height: 1.45;
+    color: var(--gc-brick); padding: 0 2px; border-radius: 2px;
+  }
+  tei-note.note-side.scope-other { color: var(--ref-plum); }
+  tei-note.note-side:hover { background: rgba(154, 75, 18, 0.11); }
+  tei-note.note-side.active { background: var(--gc-brick); color: #fff; }
+  tei-note.note-side.scope-other.active { background: var(--ref-plum); color: #fff; }
+
+  /* Margin / Bottom / Long Zhipi Badges */
+  tei-note.note-badge {
+    display: none;
+    vertical-align: super; font-family: var(--sans);
+    font-size: 10px; font-weight: 600; line-height: 1;
+    padding: 1.5px 4px; margin-inline: 2px;
+    border-radius: 3px; user-select: none;
+    background: var(--cinnabar-soft); color: var(--cinnabar);
+    border: 1px solid rgba(158, 42, 34, 0.34);
+  }
+  body.mode-crit tei-note.note-badge.scope-gc { display: inline-block; }
+  body.mode-crit.show-other tei-note.note-badge.scope-other { display: inline-block; }
+  body.dir-vertical tei-note.note-badge { vertical-align: baseline; padding: 3px 2px; font-size: 10px; }
+  tei-note.note-badge.scope-other {
+    background: var(--ref-plum-soft); color: var(--ref-plum);
+    border-color: rgba(109, 76, 125, 0.28);
+  }
+  tei-note.note-badge:hover, tei-note.note-badge.active {
+    background: var(--cinnabar); color: #fff; border-color: var(--cinnabar);
+  }
+  tei-note.note-badge.scope-other:hover, tei-note.note-badge.scope-other.active {
+    background: var(--ref-plum); color: #fff; border-color: var(--ref-plum);
+  }
+
+  /* ── Splitters ────────────────────────────────────────────── */
+  .split-handle-x {
+    width: 6px; flex: 0 0 6px; cursor: col-resize; background: #ede7da;
+    border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; transition: background .15s;
+  }
+  .split-handle-x::after { content: ""; width: 2px; height: 30px; border-radius: 2px; background: rgba(45,36,26,0.22); }
+  .split-handle-x:hover, .split-handle-x.active { background: rgba(158,42,34,0.16); }
+  .split-handle-x:hover::after, .split-handle-x.active::after { background: var(--cinnabar); }
+
+  .split-handle-y {
+    height: 6px; flex: 0 0 6px; cursor: row-resize; background: #ede7da;
+    border-top: 1px solid var(--border); border-bottom: 1px solid rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center; transition: background .15s;
+  }
+  .split-handle-y::after { content: ""; height: 2px; width: 32px; border-radius: 2px; background: rgba(45,36,26,0.25); }
+  .split-handle-y:hover, .split-handle-y.active { background: rgba(158,42,34,0.20); }
+  .split-handle-y:hover::after, .split-handle-y.active::after { background: var(--cinnabar); }
+
+  /* ── Right Pane: Top Inspector + Bottom IIIF Viewer ────────── */
+  .right-pane {
+    flex: 1; min-width: 300px; display: flex; flex-direction: column;
+    background: var(--panel); overflow: hidden;
+  }
+  .inspector-wrap {
+    height: 28%; flex: 0 0 auto; min-height: 120px; display: flex; flex-direction: column;
+    background: var(--panel); transition: height 0.16s ease;
+  }
+  body.tab-entity .inspector-wrap:not([data-user-resized="1"]) {
+    height: 46%;
+  }
+  .ins-tabbar {
+    height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+    background: #f4efe6; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .ins-tabs { display: flex; gap: 4px; overflow-x: auto; }
+  .ins-tab {
+    border: 1px solid transparent; background: transparent; color: var(--ink-soft);
+    padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .ins-tab:hover { color: var(--ink); }
+  .ins-tab.active {
+    background: #fff; color: var(--cinnabar); font-weight: 600;
+    border-color: var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .ins-meta { font-size: 11.5px; color: var(--stone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 36%; }
+  .inspector-body { flex: 1; overflow-y: auto; padding: 10px 14px 12px; }
+
+  /* Witness rows */
+  .wit-list { display: flex; flex-direction: column; gap: 5px; }
+  .wit-row {
+    display: grid; grid-template-columns: 74px 1fr auto; align-items: start; gap: 9px;
+    padding: 6px 9px; border-radius: 5px; border: 1px solid rgba(45, 36, 26, 0.09);
+    background: #fcfaf5; cursor: pointer; transition: background .14s, border-color .14s;
+  }
+  .wit-row:hover { background: #f6f1e6; border-color: rgba(158, 42, 34, 0.30); }
+  .wit-row.active {
+    background: #fff7f5; border-color: rgba(158, 42, 34, 0.48);
+    box-shadow: inset 2.5px 0 0 var(--cinnabar);
+  }
+  .wit-tag {
+    display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 3px;
+    background: #ede7dc; color: var(--ink-soft); text-align: center; white-space: nowrap;
+  }
+  .wit-row.active .wit-tag { background: var(--cinnabar); color: #fff; }
+  .wit-body {
+    font-family: var(--read-font); font-size: 13.5px; line-height: 1.65; color: var(--ink);
+    word-break: break-all;
+  }
+  .wit-subtag {
+    display: inline-block; font-family: var(--sans); font-size: 10px; padding: 0 4px;
+    border-radius: 2px; margin-right: 5px; background: rgba(25, 90, 122, 0.10); color: #195a7a;
+  }
+  .wit-pg { font-size: 11px; color: var(--stone); white-space: nowrap; padding-top: 2px; }
+  .wit-loading { font-size: 11.5px; color: var(--stone); padding: 4px 2px; }
+
+  /* Critique cards */
+  .jump-btn {
+    border: 1px solid rgba(158,42,34,0.34); background: #fff; color: var(--cinnabar);
+    border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer; white-space: nowrap;
+  }
+  .jump-btn:hover { background: var(--cinnabar); color: #fff; }
+  .crit-sec-label {
+    font-size: 11px; font-weight: 600; color: var(--stone);
+    margin: 4px 0 6px; letter-spacing: 0.03em;
+  }
+  .crit-card {
+    border: 1px solid rgba(158,42,34,0.22); background: #fff9f8;
+    border-radius: 5px; padding: 7px 10px; margin-bottom: 7px;
+  }
+  .crit-card.is-other { border-color: rgba(109,76,125,0.22); background: #faf8fc; }
+  .crit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .crit-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); }
+  .crit-tag {
+    font-size: 10.5px; padding: 1px 5px; border-radius: 3px;
+    background: rgba(0,0,0,0.055); color: var(--ink-soft); font-weight: 500;
+  }
+  .crit-txt { font-family: var(--read-font); font-size: 13.5px; line-height: 1.75; color: var(--ink); }
+  .empty-tip { font-size: 12.5px; color: var(--stone); padding: 14px 4px; text-align: center; }
+
+  /* TEI Node & Bibliography Panels */
+  .tei-node-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    font-size: 11.5px; color: var(--stone);
+  }
+  .copy-xml-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink-soft);
+    border-radius: 4px; padding: 2px 9px; font-size: 11px; cursor: pointer;
+  }
+  .copy-xml-btn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+  pre.tei-code {
+    margin: 0 0 8px; padding: 8px 10px; border-radius: 5px;
+    background: #1d1916; color: #ece4d8; border: 1px solid rgba(45,36,26,0.16);
+    font-family: "SF Mono", Menlo, monospace; font-size: 11.5px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-all; overflow-x: auto;
+  }
+  .tk-tag { color: #e06c5f; }
+  .tk-attr { color: #d6a456; }
+  .tk-val { color: #8ab888; }
+
+  .bib-grid { display: grid; grid-template-columns: 92px 1fr; gap: 5px 10px; font-size: 12px; line-height: 1.65; }
+  .bib-k { color: var(--stone); font-weight: 600; }
+  .bib-v { color: var(--ink); }
+
+  /* Bottom OpenSeadragon Viewer */
+  .viewer-box {
+    flex: 1; display: flex; flex-direction: column;
+    background: var(--stage-bg); position: relative; min-height: 220px;
+  }
+  .v-bar {
+    height: 36px; background: #211d1a; border-bottom: 1px solid rgba(255,255,255,0.10);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 8px;
+  }
+  .v-left { display: flex; align-items: center; gap: 8px; }
+  .v-kind { font-size: 11.5px; color: #cbc1b4; }
+  .v-hud { display: flex; align-items: center; gap: 5px; color: #ddd2c4; font-size: 12px; flex-shrink: 0; }
+  .v-hud button {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #fff;
+    border-radius: 3px; padding: 0 7px; height: 23px; cursor: pointer; font-size: 11.5px; line-height: 1;
+  }
+  .v-hud button:hover { background: rgba(255,255,255,0.18); }
+  .v-hud input {
+    width: 46px; height: 23px; text-align: center; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.38); color: #fff; font-size: 12px;
+  }
+  #osdCanvas { flex: 1; width: 100%; height: 100%; }
+
+  .box-main {
+    border: 2px solid #f59e0b; background: rgba(245,158,11,0.11);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.45); border-radius: 2px; pointer-events: none;
+  }
+  .box-note {
+    border: 2.5px dashed #ef4444; background: rgba(239,68,68,0.13);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.45); border-radius: 2px; pointer-events: none;
+  }
+</style>
+</head>
+<body class="mode-clean dir-vertical font-sans show-entities">
+<header>
+  <div class="h-brand">
+    <span class="seal">TEI</span>
+    <span class="h-title">TEI 文献对读</span>
+    <div class="ch-nav">
+      <button type="button" id="prevChBtn" title="上一回" onclick="stepChapter(-1)">‹</button>
+      <select id="chSelect" aria-label="选择回目" onchange="loadUnit(this.value)"></select>
+      <button type="button" id="nextChBtn" title="下一回" onclick="stepChapter(1)">›</button>
+    </div>
+  </div>
+  <div class="h-center">
+    <div class="mode-seg" role="group" aria-label="排版方向">
+      <button type="button" class="dir-btn on" data-dir="vertical" onclick="setTextDir('vertical')" title="传统直排">竖排</button>
+      <button type="button" class="dir-btn" data-dir="horizontal" onclick="setTextDir('horizontal')" title="现代横排">横排</button>
+    </div>
+    <div class="mode-seg" role="tablist" aria-label="阅读模式">
+      <button type="button" class="mode-btn on" data-mode="clean" onclick="setMode('clean')">精读</button>
+      <button type="button" class="mode-btn" data-mode="crit" onclick="setMode('crit')">脂批</button>
+    </div>
+    <button type="button" class="leg-chip on" id="entityToggleBtn" onclick="toggleEntities()" title="开启或关闭左文 TEI 人名/地名方框与正文内同指连线（仿照 Nagasaki TEIviewer4EAJ）">专名框线</button>
+    <div class="font-seg" role="group" aria-label="阅读字体">
+      <button type="button" class="font-btn on" data-font="sans" onclick="setReadFont('sans')" title="思源黑体 (Noto Sans SC)">黑</button>
+      <button type="button" class="font-btn" data-font="serif" onclick="setReadFont('serif')" title="思源宋体 (Source Han Serif TC)">宋</button>
+      <button type="button" class="font-btn" data-font="kai" onclick="setReadFont('kai')" title="霞鹜文楷 (LXGW WenKai)">楷</button>
+    </div>
+  </div>
+  <div class="h-links">
+    <span class="h-link" style="cursor:default;opacity:0.78;" title="公开演示站开放庚辰本第1–3、23–24回共59叶原叶对照；其余72存回见本地工作台">公开示范 5 回</span>
+    <a class="h-link" id="dlXmlLink" href="./data/gengchen_tei/hlm_gengchen_ch23.xml" download="hlm_gengchen_ch23.xml">导出 TEI</a>
+    <a class="h-link hide-when-embedded" href="./index.html">返回首页</a>
+  </div>
+</header>
+
+<div class="main" id="mainSplit">
+  <div class="left-col" id="leftCol">
+    <div class="crit-legend-bar" id="critLegendBar">
+      <span class="leg-lbl">批语凡例：</span>
+      <button type="button" class="leg-chip on" data-cat="warichu" onclick="toggleCat('warichu', this)">
+        <i class="leg-dot" style="background:var(--cinnabar)"></i><span id="legWarichuLbl">双行夹批</span>
+      </button>
+      <button type="button" class="leg-chip on" data-cat="side" onclick="toggleCat('side', this)">
+        <i class="leg-dot" style="background:var(--gc-brick)"></i><span id="legSideLbl">行侧批</span>
+      </button>
+      <button type="button" class="leg-chip on" data-cat="margin" onclick="toggleCat('margin', this)">
+        <i class="leg-dot" style="background:#b91c1c"></i><span id="legMarginLbl">眉批 / 总评</span>
+      </button>
+      <button type="button" class="leg-chip" id="otherScopeBtn" onclick="toggleOtherScope()">
+        <i class="leg-dot" style="background:var(--ref-plum)"></i><span id="legOtherLbl">他本参考</span>
+      </button>
+    </div>
+    <section class="text-pane" id="textPane">
+      <div class="book-col">
+        <div id="textBody">加载中…</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="split-handle-x" id="hResizer" title="拖拽调整正文与右栏宽度（双击复位）"></div>
+
+  <section class="right-pane" id="rightPane">
+    <div class="inspector-wrap" id="inspectorWrap">
+      <div class="ins-tabbar">
+        <div class="ins-tabs">
+          <button type="button" class="ins-tab active" data-tab="align" onclick="setTab('align')">诸本对照</button>
+          <button type="button" class="ins-tab" data-tab="crit" onclick="setTab('crit')" id="critTabBtn">本句脂批 (0)</button>
+          <button type="button" class="ins-tab" data-tab="entity" onclick="setTab('entity')" id="entityTabBtn">参照関係 (0)</button>
+          <button type="button" class="ins-tab" data-tab="tei" onclick="setTab('tei')">TEI 节点</button>
+          <button type="button" class="ins-tab" data-tab="bib" onclick="setTab('bib')">文献书志</button>
+        </div>
+        <span class="ins-meta" id="insMeta">点击左文任意句锁定原叶</span>
+      </div>
+      <div class="inspector-body" id="inspectorBox"></div>
+    </div>
+
+    <div class="split-handle-y" id="vResizer" title="拖拽调整对照区与原图高度（双击复位）"></div>
+
+    <div class="viewer-box">
+      <div class="v-bar">
+        <div class="v-left">
+          <span class="v-kind" id="viewerKind">原叶正文</span>
+        </div>
+        <div class="v-hud">
+          <button type="button" title="上一叶" onclick="stepPage(-1)">‹</button>
+          <span>p.</span>
+          <input id="pageInp" type="text" value="257" onkeydown="if(event.key==='Enter') jumpPage(this.value)" />
+          <button type="button" title="下一叶" onclick="stepPage(1)">›</button>
+          <button type="button" title="回到定位框" onclick="refocusBox()">定位</button>
+          <button type="button" title="查看整叶" onclick="if(OSD) OSD.viewport.goHome(false)">全页</button>
+        </div>
+      </div>
+      <div id="osdCanvas"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const TEI_NS = 'http://www.tei-c.org/ns/1.0';
+const XML_SER = new XMLSerializer();
+
+let MANIFEST = null;
+let VALID_UIDS = [];
+let UNIT = null;
+let UNIT_ORIG_MAP = {};
+let HEADER_INFO = {};
+let UNIT_COUNTS = { segs: 0, warichu: 0, side: 0, margin: 0, other: 0, pers: 0, places: 0 };
+let ZONE_MAP = {};
+let SEG_BY_ID = {};
+let CRIT_BY_ID = {};
+let ENTITY_BY_ID = {};
+let AUTH_BY_ID = {};
+let TEI_XML_BY_SID = {};
+
+let CUR_MODE = 'clean';
+let SHOW_ENTITIES = true;
+let CUR_DIR = 'vertical';
+let SHOW_OTHER = false;
+let CUR_TAB = 'align';
+let CUR_SENT_ID = null;
+let CUR_CRIT_ID = null;
+let CUR_ENTITY_ID = null;
+
+let OSD = null;
+let CUR_ED = 'gengchen';
+let CUR_PAGE = 257;
+let FOCUS_BOUNDS = null;
+let WIT_CACHE = {};
+let WIT_REQ_SEQ = 0;
+
+const ED_NAMES = {
+  gengchen: '庚辰本', jiaxu: '甲戌本', jimao: '己卯本', shuxu: '舒序本',
+  zheng: '郑藏本', qixu: '戚序本', menggao: '杨藏·梦稿本'
+};
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function setTextDir(dir) {
+  CUR_DIR = dir === 'horizontal' ? 'horizontal' : 'vertical';
+  document.body.classList.remove('dir-vertical', 'dir-horizontal');
+  document.body.classList.add('dir-' + CUR_DIR);
+  document.querySelectorAll('.dir-btn').forEach(b => b.classList.toggle('on', b.dataset.dir === CUR_DIR));
+  localStorage.setItem('hlm_tei_dir', CUR_DIR);
+  const tp = document.getElementById('textPane');
+  if (tp) { tp.scrollLeft = 0; tp.scrollTop = 0; }
+}
+
+function setMode(mode) {
+  CUR_MODE = mode === 'crit' ? 'crit' : 'clean';
+  document.body.classList.remove('mode-clean', 'mode-crit');
+  document.body.classList.add('mode-' + CUR_MODE);
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('on', b.dataset.mode === CUR_MODE));
+}
+
+function setReadFont(f) {
+  const valid = ['sans', 'serif', 'kai'].includes(f) ? f : 'sans';
+  document.body.classList.remove('font-sans', 'font-serif', 'font-kai');
+  document.body.classList.add('font-' + valid);
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('on', b.dataset.font === valid));
+  localStorage.setItem('hlm_gc_font', valid);
+}
+
+setTextDir(localStorage.getItem('hlm_tei_dir') || 'vertical');
+setReadFont(localStorage.getItem('hlm_gc_font') || 'sans');
+
+function toggleCat(cat, btn) {
+  const hidden = document.body.classList.toggle('hide-cat-' + cat);
+  if (btn) btn.classList.toggle('on', !hidden);
+}
+
+function toggleOtherScope() {
+  SHOW_OTHER = !SHOW_OTHER;
+  document.body.classList.toggle('show-other', SHOW_OTHER);
+  document.getElementById('otherScopeBtn').classList.toggle('on', SHOW_OTHER);
+  if (CUR_MODE === 'clean' && SHOW_OTHER) setMode('crit');
+  updateSentenceHeaderMeta();
+  renderInspector();
+}
+
+function toggleEntities(force) {
+  SHOW_ENTITIES = typeof force === 'boolean' ? force : !SHOW_ENTITIES;
+  document.body.classList.toggle('show-entities', SHOW_ENTITIES);
+  const btn = document.getElementById('entityToggleBtn');
+  if (btn) btn.classList.toggle('on', SHOW_ENTITIES);
+  if (window.HLMEntity) HLMEntity.setLinesEnabled(SHOW_ENTITIES);
+}
+
+function setTab(tab) {
+  CUR_TAB = tab;
+  document.body.classList.toggle('tab-entity', tab === 'entity');
+  document.querySelectorAll('.ins-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderInspector();
+  setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
+}
+
+let OSD_OPEN_SEQ = 0;
+
+function initOSD() {
+  OSD = OpenSeadragon({
+    id: 'osdCanvas',
+    prefixUrl: '',
+    showNavigationControl: false,
+    gestureSettingsMouse: { scrollToZoom: true, clickToZoom: false },
+    maxZoomPixelRatio: 3,
+    minZoomLevel: 0.4,
+    visibilityRatio: 0.7,
+    animationTime: 0.25,
+  });
+}
+
+async function openWitnessPage(edId, pageNo, boxSpec) {
+  CUR_ED = edId || 'gengchen';
+  CUR_PAGE = Number(pageNo) || 1;
+  document.getElementById('pageInp').value = CUR_PAGE;
+  const edName = ED_NAMES[CUR_ED] || CUR_ED;
+  const kindLbl = boxSpec && boxSpec.kind === 'note' ? `${edName} · 原叶批语` : (boxSpec && boxSpec.xywh ? `${edName} · 原叶正文` : `${edName} · 整叶`);
+  document.getElementById('viewerKind').textContent = kindLbl;
+
+  if (CUR_TAB === 'align') {
+    document.querySelectorAll('.wit-row').forEach(r => r.classList.toggle('active', r.dataset.ed === CUR_ED));
+  }
+
+  const seq = ++OSD_OPEN_SEQ;
+  const imgUrl = `./guji/images/${encodeURIComponent(CUR_ED)}/page_${String(CUR_PAGE).padStart(4, '0')}.jpg`;
+  FOCUS_BOUNDS = null;
+  OSD.clearOverlays();
+  OSD.addOnceHandler('open', () => {
+    if (seq !== OSD_OPEN_SEQ) return;
+    if (!boxSpec || !boxSpec.xywh) return;
+    const [x, y, w, h] = boxSpec.xywh;
+    const el = document.createElement('div');
+    el.className = boxSpec.kind === 'note' ? 'box-note' : 'box-main';
+    OSD.addOverlay({ element: el, location: OSD.viewport.imageToViewportRectangle(x, y, w, h) });
+    const item = OSD.world.getItemAt(0);
+    const sz = item ? item.getContentSize() : null;
+    const cw = (sz && sz.x) || 2000, ch = (sz && sz.y) || 2000;
+    const padX = Math.max(220, w * 1.3), padY = Math.max(180, h * 0.6);
+    const fx = Math.max(0, x - padX), fy = Math.max(0, y - padY);
+    const fw = Math.min(cw - fx, w + padX * 2), fh = Math.min(ch - fy, h + padY * 2);
+    FOCUS_BOUNDS = OSD.viewport.imageToViewportRectangle(fx, fy, fw, fh);
+    OSD.viewport.fitBounds(FOCUS_BOUNDS, true);
+  });
+  OSD.addOnceHandler('open-failed', () => {
+    if (seq !== OSD_OPEN_SEQ) return;
+    document.getElementById('viewerKind').textContent = `${edName} p.${CUR_PAGE} · 仅本地完整库收录`;
+  });
+  OSD.open({ type: 'image', url: imgUrl, buildPyramid: false });
+}
+
+function stepPage(delta) { jumpPage(CUR_PAGE + delta); }
+function jumpPage(val) {
+  const n = Math.max(1, parseInt(val || '1', 10));
+  openWitnessPage(CUR_ED, n, null);
+}
+function refocusBox() {
+  if (FOCUS_BOUNDS) OSD.viewport.fitBounds(FOCUS_BOUNDS, false);
+  else if (OSD) OSD.viewport.goHome(false);
+}
+
+function stepChapter(delta) {
+  if (!UNIT) return;
+  const idx = VALID_UIDS.indexOf(UNIT.unit_id);
+  if (idx === -1) return;
+  const next = VALID_UIDS[idx + delta];
+  if (next) loadUnit(next);
+}
+
+function getAttrXmlId(el) {
+  return el.getAttribute('xml:id') || el.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'id') || '';
+}
+
+function parseZoneId(ref) {
+  return String(ref || '').replace(/^#/, '').trim();
+}
+
+function zoneUnionXywh(zoneIds) {
+  const zList = zoneIds.map(id => ZONE_MAP[id]).filter(Boolean);
+  if (!zList.length) return null;
+  const firstPage = zList[0].page_no;
+  const samePage = zList.filter(z => z.page_no === firstPage);
+  const xs = samePage.flatMap(z => [z.ulx, z.lrx]);
+  const ys = samePage.flatMap(z => [z.uly, z.lry]);
+  return {
+    page_no: firstPage,
+    xywh: [Math.min(...xs), Math.min(...ys), Math.max(1, Math.max(...xs) - Math.min(...xs)), Math.max(1, Math.max(...ys) - Math.min(...ys))],
+  };
+}
+
+function cleanXmlString(el) {
+  const raw = XML_SER.serializeToString(el);
+  return raw.replace(/\s+xmlns(?::\w+)?="[^"]*"/g, '');
+}
+
+function highlightXml(raw) {
+  let s = esc(raw);
+  s = s.replace(/(&lt;\/?[a-zA-Z0-9_:-]+)/g, '<span class="tk-tag">$1</span>');
+  s = s.replace(/(\s)([a-zA-Z0-9_:-]+)=(&quot;[^&]*&quot;)/g, '$1<span class="tk-attr">$2</span>=<span class="tk-val">$3</span>');
+  s = s.replace(/(\/?&gt;)/g, '<span class="tk-tag">$1</span>');
+  return s;
+}
+
+function splitWarichuColumns(txt) {
+  const chars = Array.from(txt);
+  if (chars.length <= 3) return [chars.join(''), ''];
+  let mid = Math.ceil(chars.length / 2);
+  const noLead = new Set(['，', '。', '、', '；', '：', '？', '！', '”', '’', '」', '』', '〕', '）', '.', ',']);
+  while (mid < chars.length && noLead.has(chars[mid])) mid++;
+  if (mid >= chars.length) mid = Math.ceil(chars.length / 2);
+  return [chars.slice(0, mid).join(''), chars.slice(mid).join('')];
+}
+
+function buildTeiTreeFromXml(xmlDoc) {
+  ZONE_MAP = {};
+  SEG_BY_ID = {};
+  CRIT_BY_ID = {};
+  ENTITY_BY_ID = {};
+  TEI_XML_BY_SID = {};
+  UNIT_COUNTS = { segs: 0, warichu: 0, side: 0, margin: 0, other: 0, pers: 0, places: 0 };
+
+  const hdr = xmlDoc.getElementsByTagNameNS(TEI_NS, 'teiHeader')[0];
+  if (hdr) {
+    for (const pEl of hdr.getElementsByTagNameNS(TEI_NS, 'person')) {
+      const pid = getAttrXmlId(pEl);
+      if (!pid) continue;
+      const names = Array.from(pEl.getElementsByTagNameNS(TEI_NS, 'persName'));
+      const canon = names.find(n => n.getAttribute('type') === 'canonical')?.textContent?.trim() || pid;
+      const aliases = names.filter(n => n.getAttribute('type') === 'alias').map(n => (n.textContent || '').trim()).filter(Boolean);
+      const auth = AUTH_BY_ID[pid] || {};
+      ENTITY_BY_ID[pid] = {
+        id: pid, kind: 'person', name: canon,
+        aliases: auth.search_aliases || [canon, ...aliases],
+        role: pEl.getAttribute('role') || auth.role || '',
+        family: auth.family || '', garden_site_id: null, occs: [],
+      };
+    }
+    for (const plEl of hdr.getElementsByTagNameNS(TEI_NS, 'place')) {
+      const lid = getAttrXmlId(plEl);
+      if (!lid) continue;
+      const names = Array.from(plEl.getElementsByTagNameNS(TEI_NS, 'placeName'));
+      const canon = names.find(n => n.getAttribute('type') === 'canonical')?.textContent?.trim() || lid;
+      const aliases = names.filter(n => n.getAttribute('type') === 'alias').map(n => (n.textContent || '').trim()).filter(Boolean);
+      const auth = AUTH_BY_ID[lid] || {};
+      ENTITY_BY_ID[lid] = {
+        id: lid, kind: 'place', name: canon,
+        aliases: auth.search_aliases || [canon, ...aliases],
+        type: plEl.getAttribute('type') || auth.type || '',
+        garden_site_id: auth.garden_site_id || null, occs: [],
+      };
+    }
+  }
+  const txtOf = (tag) => {
+    const el = hdr && hdr.getElementsByTagNameNS(TEI_NS, tag)[0];
+    return el ? (el.textContent || '').trim() : '';
+  };
+  const srcDesc = hdr && hdr.getElementsByTagNameNS(TEI_NS, 'sourceDesc')[0];
+  const srcP = srcDesc && Array.from(srcDesc.children).find(c => c.localName === 'p');
+  HEADER_INFO = {
+    title: txtOf('title'),
+    author: txtOf('author') || '曹雪芹',
+    resp: txtOf('resp'),
+    repository: txtOf('repository') || '北京大學圖書館',
+    settlement: [txtOf('country'), txtOf('settlement')].filter(Boolean).join(' · '),
+    idno: txtOf('idno') || '庚辰本（存七十八回）',
+    source: srcP ? (srcP.textContent || '').trim() : '',
+  };
+
+  const surfaces = xmlDoc.getElementsByTagNameNS(TEI_NS, 'surface');
+  let minPage = 999999, maxPage = 0;
+  for (const sf of surfaces) {
+    const pno = parseInt(sf.getAttribute('n') || '0', 10);
+    const sfId = getAttrXmlId(sf);
+    if (pno > 0) {
+      minPage = Math.min(minPage, pno);
+      maxPage = Math.max(maxPage, pno);
+    }
+    const zones = sf.getElementsByTagNameNS(TEI_NS, 'zone');
+    for (const z of zones) {
+      const zid = getAttrXmlId(z);
+      if (!zid) continue;
+      const ulx = parseInt(z.getAttribute('ulx') || '0', 10);
+      const uly = parseInt(z.getAttribute('uly') || '0', 10);
+      const lrx = parseInt(z.getAttribute('lrx') || '0', 10);
+      const lry = parseInt(z.getAttribute('lry') || '0', 10);
+      ZONE_MAP[zid] = {
+        id: zid, surface_id: sfId, page_no: pno,
+        rend: z.getAttribute('rend') || 'main',
+        ulx, uly, lrx, lry,
+        xywh: [ulx, uly, Math.max(1, lrx - ulx), Math.max(1, lry - uly)],
+        raw_xml: cleanXmlString(z),
+      };
+    }
+  }
+  HEADER_INFO.page_span = minPage <= maxPage ? `第 ${minPage}–${maxPage} 叶` : '';
+
+  const divEl = xmlDoc.getElementsByTagNameNS(TEI_NS, 'div')[0];
+  let titleText = (UNIT && UNIT.title) || '';
+  let lastPageNo = 0;
+  const segOrder = [];
+
+  function renderNoteNode(child, sid) {
+    const nid = getAttrXmlId(child) || `n_${Math.random().toString(36).slice(2, 8)}`;
+    const teiType = child.getAttribute('type') || 'zhipi';
+    const subtype = child.getAttribute('subtype') || 'other';
+    const place = child.getAttribute('place') || 'inline';
+    const resp = child.getAttribute('resp') || '';
+    const corresp = parseZoneId(child.getAttribute('corresp') || '');
+    const nText = (child.textContent || '').trim();
+    const isGc = (subtype === 'gengchen' || subtype === 'gengchen_ocr_extra');
+
+    const zNote = corresp ? ZONE_MAP[corresp] : null;
+    const noteObj = {
+      id: nid, sent_id: sid, tei_type: teiType, scope: subtype, is_gc: isGc,
+      place, resp, corresp, text: nText, zone: zNote || null,
+    };
+    CRIT_BY_ID[nid] = noteObj;
+
+    const scopeCls = isGc ? 'scope-gc' : 'scope-other';
+    if (!isGc) UNIT_COUNTS.other++;
+
+    const isWarichu = (teiType === '割書' || place === 'inline') && nText.length <= 64;
+    const isSide = (teiType === '側批' || place === 'right' || place === 'interlinear') && nText.length <= 54;
+
+    if (isWarichu) {
+      if (isGc) UNIT_COUNTS.warichu++;
+      const [rTxt, lTxt] = splitWarichuColumns(nText);
+      const inner = lTxt
+        ? `<span class="wari-col wari-r">${esc(rTxt)}</span><span class="wari-col wari-l">${esc(lTxt)}</span>`
+        : `<span class="wari-col wari-r">${esc(rTxt)}</span>`;
+      return {
+        noteObj,
+        html: `<tei-note class="note-warichu ${scopeCls}" data-cat="warichu" data-cid="${esc(nid)}" data-type="${esc(teiType)}" title="${esc(resp)}（双行夹批）：${esc(nText)}" onclick="event.stopPropagation(); selectCritique('${esc(nid)}')">${inner}</tei-note>`,
+      };
+    }
+    if (isSide) {
+      if (isGc) UNIT_COUNTS.side++;
+      return {
+        noteObj,
+        html: `<tei-note class="note-side ${scopeCls}" data-cat="side" data-cid="${esc(nid)}" data-type="${esc(teiType)}" title="${esc(resp)}（行侧批）：${esc(nText)}" onclick="event.stopPropagation(); selectCritique('${esc(nid)}')">〔${esc(nText)}〕</tei-note>`,
+      };
+    }
+    if (isGc) UNIT_COUNTS.margin++;
+    const shortLbl = (teiType === '眉批' || place === 'top' || place === 'margin-top')
+      ? '眉批'
+      : ((teiType === '總評' || place === 'bottom') ? '總評' : '長批');
+    return {
+      noteObj,
+      html: `<tei-note class="note-badge ${scopeCls}" data-cat="margin" data-cid="${esc(nid)}" data-type="${esc(teiType)}" title="${esc(resp)}（${shortLbl}）：${esc(nText)}" onclick="event.stopPropagation(); selectCritique('${esc(nid)}')">${shortLbl}</tei-note>`,
+    };
+  }
+
+  function renderSegElement(segNode, tagName, extraCls, pendingPbHtml) {
+    const sid = getAttrXmlId(segNode);
+    const facsAttr = segNode.getAttribute('facs') || '';
+    const zIds = facsAttr.split(/\s+/).map(parseZoneId).filter(Boolean);
+    const boxInfo = zoneUnionXywh(zIds);
+    let pageBreakHtml = pendingPbHtml || '';
+    if (!pageBreakHtml && boxInfo && boxInfo.page_no > 0 && boxInfo.page_no !== lastPageNo) {
+      lastPageNo = boxInfo.page_no;
+      pageBreakHtml = `<tei-pb data-page="${lastPageNo}" title="跳至原书第 ${lastPageNo} 叶" onclick="event.stopPropagation(); openWitnessPage('gengchen', ${lastPageNo}, null)">叶 ${lastPageNo}</tei-pb>`;
+    }
+
+    let plainText = '';
+    let innerHtml = '';
+    const notes = [];
+    for (const child of segNode.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const txt = child.nodeValue || '';
+        plainText += txt;
+        innerHtml += esc(txt);
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.localName === 'note') {
+        const res = renderNoteNode(child, sid);
+        notes.push(res.noteObj);
+        innerHtml += res.html;
+      } else if (child.nodeType === Node.ELEMENT_NODE && (child.localName === 'persName' || child.localName === 'placeName')) {
+        const ref = parseZoneId(child.getAttribute('ref') || '');
+        const eTxt = child.textContent || '';
+        plainText += eTxt;
+        const isPlace = child.localName === 'placeName';
+        const tag = isPlace ? 'tei-place' : 'tei-pers';
+        if (ref) {
+          if (!ENTITY_BY_ID[ref]) {
+            const auth = AUTH_BY_ID[ref] || {};
+            ENTITY_BY_ID[ref] = {
+              id: ref, kind: isPlace ? 'place' : 'person', name: auth.name || eTxt,
+              aliases: auth.search_aliases || [eTxt], role: auth.role || '', type: auth.type || '',
+              garden_site_id: auth.garden_site_id || null, occs: [],
+            };
+          }
+          ENTITY_BY_ID[ref].occs.push({ sid, surface: eTxt, page_no: boxInfo ? boxInfo.page_no : (lastPageNo || 1) });
+          if (isPlace) UNIT_COUNTS.places++; else UNIT_COUNTS.pers++;
+        }
+        const entTitle = ENTITY_BY_ID[ref] ? `${ENTITY_BY_ID[ref].name} (${ref}) — 悬停/点击显示专名框线与参照关系` : ref;
+        innerHtml += `<${tag} data-eid="${esc(ref)}" title="${esc(entTitle)}" onclick="event.stopPropagation(); selectEntity('${esc(ref)}', '${esc(sid)}', this)">${esc(eTxt)}</${tag}>`;
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        const subTxt = child.textContent || '';
+        plainText += subTxt;
+        innerHtml += esc(subTxt);
+      }
+    }
+
+    if (sid) {
+      UNIT_COUNTS.segs++;
+      const origTxt = (UNIT_ORIG_MAP[sid] || plainText);
+      const rawXml = cleanXmlString(segNode);
+      TEI_XML_BY_SID[sid] = { segXml: rawXml, zoneIds: zIds };
+      SEG_BY_ID[sid] = {
+        id: sid, text: plainText,
+        page_no: boxInfo ? boxInfo.page_no : (lastPageNo || 1),
+        region_xywh: boxInfo ? boxInfo.xywh : null,
+        ocr_orig_text: origTxt, critiques: notes, zone_ids: zIds,
+      };
+      segOrder.push(sid);
+    }
+
+    const clsAttr = extraCls ? ` class="${extraCls}"` : '';
+    const segTag = `<tei-seg data-sid="${esc(sid)}" onclick="selectSentence('${esc(sid)}')">${innerHtml}</tei-seg>`;
+    if (tagName === 'seg') return pageBreakHtml + segTag;
+    return `${pageBreakHtml}<${tagName}${clsAttr}>${segTag}</${tagName}>`;
+  }
+
+  let chapHtml = '';
+  if (divEl) {
+    for (const ch of divEl.children) {
+      if (ch.localName === 'head' && !getAttrXmlId(ch)) {
+        titleText = (ch.textContent || '').trim() || titleText;
+        continue;
+      }
+      if (ch.localName === 'p') {
+        let pInner = '';
+        let pendingPb = '';
+        for (const sNode of ch.children) {
+          if (sNode.localName === 'pb') {
+            const pno = parseInt(sNode.getAttribute('n') || '0', 10);
+            if (pno > 0) {
+              lastPageNo = pno;
+              pendingPb = `<tei-pb data-page="${pno}" title="跳至原书第 ${pno} 叶" onclick="event.stopPropagation(); openWitnessPage('gengchen', ${pno}, null)">叶 ${pno}</tei-pb>`;
+            }
+          } else if (sNode.localName === 'seg') {
+            pInner += renderSegElement(sNode, 'seg', '', pendingPb);
+            pendingPb = '';
+          }
+        }
+        chapHtml += `<tei-p>${pInner}</tei-p>`;
+      } else if (ch.localName === 'lg') {
+        let lgInner = '';
+        let pendingPb = '';
+        for (const sNode of ch.children) {
+          if (sNode.localName === 'pb') {
+            const pno = parseInt(sNode.getAttribute('n') || '0', 10);
+            if (pno > 0) {
+              lastPageNo = pno;
+              pendingPb = `<tei-pb data-page="${pno}" title="跳至原书第 ${pno} 叶" onclick="event.stopPropagation(); openWitnessPage('gengchen', ${pno}, null)">叶 ${pno}</tei-pb>`;
+            }
+          } else if (sNode.localName === 'head') {
+            lgInner += renderSegElement(sNode, 'tei-head', 'poem-title', pendingPb);
+            pendingPb = '';
+          } else if (sNode.localName === 'l') {
+            lgInner += renderSegElement(sNode, 'tei-l', '', pendingPb);
+            pendingPb = '';
+          }
+        }
+        chapHtml += `<tei-lg>${lgInner}</tei-lg>`;
+      }
+    }
+  }
+
+  document.getElementById('legWarichuLbl').textContent = `双行夹批 (${UNIT_COUNTS.warichu})`;
+  document.getElementById('legSideLbl').textContent = `行侧批 (${UNIT_COUNTS.side})`;
+  document.getElementById('legMarginLbl').textContent = `眉批 / 总评 (${UNIT_COUNTS.margin})`;
+  document.getElementById('legOtherLbl').textContent = `他本参考 (${UNIT_COUNTS.other})`;
+  const entTotal = Object.values(ENTITY_BY_ID).filter(e => e.occs && e.occs.length > 0).length;
+  const entBtn = document.getElementById('entityTabBtn');
+  if (entBtn) entBtn.textContent = `参照関係 (${entTotal})`;
+
+  const edHtml = (UNIT && UNIT.editorial_notes && UNIT.editorial_notes.length)
+    ? `<div class="ed-notes-box">${esc(UNIT.editorial_notes.join('；'))}</div>` : '';
+
+  const colophonHtml = `
+    <div class="tei-colophon">
+      <div class="colo-title">${esc(HEADER_INFO.title || '脂硯齋重評石頭記（庚辰本）')}</div>
+      <div class="colo-line">著錄：${esc(HEADER_INFO.author)} ｜ 藏館：${esc(HEADER_INFO.repository)}</div>
+      <div class="colo-line">${esc(HEADER_INFO.page_span)}${HEADER_INFO.page_span ? ' ｜ ' : ''}原葉OCR建骨 · 無標點 · TEI P5 ｜ 庚辰批 ${UNIT_COUNTS.warichu + UNIT_COUNTS.side + UNIT_COUNTS.margin} 條</div>
+    </div>
+  `;
+
+  const bodyHtml = `
+    <tei-div>
+      ${colophonHtml}
+      <tei-head class="chapter-head">${esc(titleText)}</tei-head>
+      ${edHtml}
+      ${chapHtml}
+    </tei-div>
+  `;
+  return { bodyHtml, segOrder };
+}
+
+function updateActiveMarks() {
+  document.querySelectorAll('tei-seg.active, tei-note.active, tei-pers.active, tei-place.active').forEach(el => el.classList.remove('active'));
+  if (CUR_SENT_ID) {
+    const sel = document.querySelector(`tei-seg[data-sid="${CUR_SENT_ID}"]`);
+    if (sel) sel.classList.add('active');
+  }
+  if (CUR_CRIT_ID) {
+    const cel = document.querySelector(`tei-note[data-cid="${CUR_CRIT_ID}"]`);
+    if (cel) cel.classList.add('active');
+  }
+  if (CUR_ENTITY_ID) {
+    document.querySelectorAll(`[data-eid="${CUR_ENTITY_ID}"]`).forEach(el => el.classList.add('active'));
+  }
+}
+
+function updateSentenceHeaderMeta() {
+  const s = SEG_BY_ID[CUR_SENT_ID];
+  if (!s) return;
+  const crits = s.critiques || [];
+  const gcN = crits.filter(c => c.is_gc).length;
+  const totN = crits.length;
+  document.getElementById('critTabBtn').textContent = SHOW_OTHER ? `本句脂批 (${totN})` : `本句脂批 (${gcN}/${totN})`;
+  const snip = (s.text || '').slice(0, 18) + ((s.text || '').length > 18 ? '…' : '');
+  document.getElementById('insMeta').textContent = snip;
+}
+
+function copyTeiNodeXml() {
+  const rec = TEI_XML_BY_SID[CUR_SENT_ID];
+  if (!rec) return;
+  const zXml = rec.zoneIds.map(id => ZONE_MAP[id] && ZONE_MAP[id].raw_xml).filter(Boolean).join('\n');
+  const full = rec.segXml + (zXml ? '\n<!-- facsimile zones -->\n' + zXml : '');
+  if (navigator.clipboard) navigator.clipboard.writeText(full).catch(() => {});
+  const btn = document.getElementById('copyXmlBtn');
+  if (btn) {
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制 XML'; }, 1200);
+  }
+}
+
+function renderInspector() {
+  const box = document.getElementById('inspectorBox');
+  const s = SEG_BY_ID[CUR_SENT_ID];
+
+  if (CUR_TAB === 'bib') {
+    box.innerHTML = `<div class="bib-grid">
+      <span class="bib-k">文献题名</span><span class="bib-v">${esc(HEADER_INFO.title)}</span>
+      <span class="bib-k">作者署名</span><span class="bib-v">${esc(HEADER_INFO.author)}</span>
+      <span class="bib-k">现藏机构</span><span class="bib-v">${esc(HEADER_INFO.repository)}${HEADER_INFO.settlement ? '（' + esc(HEADER_INFO.settlement) + '）' : ''}</span>
+      <span class="bib-k">版本著录</span><span class="bib-v">${esc(HEADER_INFO.idno)}</span>
+      <span class="bib-k">原书叶码</span><span class="bib-v">${esc(HEADER_INFO.page_span || '—')}</span>
+      <span class="bib-k">结构统计</span><span class="bib-v">${UNIT_COUNTS.segs} 句 ｜ 双行夹批 ${UNIT_COUNTS.warichu} ｜ 行侧批 ${UNIT_COUNTS.side} ｜ 眉批/总评 ${UNIT_COUNTS.margin} ｜ 人名 ${UNIT_COUNTS.pers} ｜ 地名 ${UNIT_COUNTS.places}</span>
+      <span class="bib-k">来源说明</span><span class="bib-v">${esc(HEADER_INFO.source || HEADER_INFO.resp)}</span>
+      <span class="bib-k">关联书目</span><span class="bib-v"><a href="./data/bibframe.jsonld" target="_blank" style="color:var(--cinnabar);text-decoration:none;">BIBFRAME 2.0 JSON-LD ↗</a> · <a href="./data/authority_entities.json" target="_blank" style="color:var(--cinnabar);text-decoration:none;">开放专名权威表 ↗</a></span>
+    </div>`;
+    return;
+  }
+
+  if (CUR_TAB === 'entity') {
+    const ents = Object.values(ENTITY_BY_ID).filter(e => e.occs && e.occs.length > 0)
+      .sort((a, b) => (b.occs.length - a.occs.length) || a.name.localeCompare(b.name, 'zh'));
+    if (!CUR_ENTITY_ID && ents.length) {
+      CUR_ENTITY_ID = ents[0].id;
+    }
+    let html = '';
+    if (CUR_ENTITY_ID && window.HLMEntity && HLMEntity.get(CUR_ENTITY_ID)) {
+      const inChap = ENTITY_BY_ID[CUR_ENTITY_ID];
+      const occs = (inChap && inChap.occs) ? inChap.occs : [];
+      const occHtml = occs.length
+        ? `<div class="crit-sec-label" style="margin-top:6px;">本回原叶定位（共 ${occs.length} 处）</div>
+           <div class="ent-occ-list" style="margin-bottom:6px;">
+             ${occs.slice(0, 18).map((o, idx) => `<button type="button" class="ent-occ-btn" onclick="jumpEntitySentence('${esc(o.sid)}')">${idx + 1}. ${esc(o.surface)} (p.${o.page_no})</button>`).join('')}
+             ${occs.length > 18 ? `<span style="font-size:11px;color:var(--stone);padding:2px 4px">共 ${occs.length} 处</span>` : ''}
+           </div>`
+        : `<div style="font-size:11.5px;color:var(--stone);margin:4px 0;">该关联实体未在本回直接出现，可点击下方按钮跨本检索或空间定位。</div>`;
+      html += HLMEntity.renderCardHtml(CUR_ENTITY_ID, {
+        pivotFn: "selectEntityPivot('__ID__')",
+        hideTeiBtn: true,
+        headerRightHtml: `<button type="button" class="copy-xml-btn" onclick="CUR_ENTITY_ID=null;if(window.HLMEntity)HLMEntity.clearPin();updateActiveMarks();renderInspectorForAllEntities()">收起卡片</button>`,
+        extraHtml: occHtml
+      });
+    } else if (CUR_ENTITY_ID && ENTITY_BY_ID[CUR_ENTITY_ID]) {
+      const sel = ENTITY_BY_ID[CUR_ENTITY_ID];
+      const kLbl = sel.kind === 'place' ? (sel.type || '地点') : (sel.role || '人物');
+      const aliasStr = (sel.aliases || []).join(' · ') || '—';
+      html += `<div class="ent-card">
+        <div class="ent-head">
+          <div class="ent-title">
+            <span>${esc(sel.name)}</span>
+            <span class="ent-badge ${esc(sel.kind)}">${sel.kind === 'place' ? '地名' : '人名'} · ${esc(kLbl)}</span>
+            <code style="font-size:11px;color:var(--stone)">#${esc(sel.id)}</code>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-soft);line-height:1.6;">别称 / 异名：${esc(aliasStr)}</div>
+        <div class="ent-occ-list">
+          ${sel.occs.slice(0, 18).map((o, idx) => `<button type="button" class="ent-occ-btn" onclick="jumpEntitySentence('${esc(o.sid)}')">${idx + 1}. ${esc(o.surface)} (p.${o.page_no})</button>`).join('')}
+        </div>
+      </div>`;
+    }
+    if (!ents.length) {
+      box.innerHTML = html || `<div class="empty-tip">本回未检出权威表专名。</div>`;
+      return;
+    }
+    html += `<div class="crit-sec-label" style="margin-top:8px;">本回人物与地方映射（点击切换参照関係図并定位原叶）</div><div class="ent-chip-list">`;
+    ents.forEach(e => {
+      const actStyle = e.id === CUR_ENTITY_ID ? 'border-color:var(--cinnabar);font-weight:600;background:#fff5f3;' : '';
+      html += `<button type="button" class="ent-chip ${e.kind === 'place' ? 'is-place' : ''}" style="${actStyle}" onclick="selectEntity('${esc(e.id)}', '${esc(e.occs[0].sid)}')">
+        <span>${esc(e.name)}</span><small>${e.occs.length}</small>
+      </button>`;
+    });
+    html += `</div>`;
+    box.innerHTML = html;
+    return;
+  }
+
+  if (!s) {
+    box.innerHTML = `<div class="empty-tip">请点击左侧任意文句查看诸本对照与 TEI 结构。</div>`;
+    return;
+  }
+
+  if (CUR_TAB === 'align') {
+    const cached = WIT_CACHE[s.id];
+    const rows = cached || [{
+      ed_id: 'gengchen', short_name: '庚辰本', page_no: s.page_no,
+      region_xywh: s.region_xywh, orig_text: s.ocr_orig_text || '', hit_type: 'baseline'
+    }];
+    let html = '<div class="wit-list">';
+    rows.forEach(w => {
+      const isAct = (w.ed_id === CUR_ED);
+      const sub = (w.hit_type === 'aligned' || w.hit_type === 'range')
+        ? `<span class="wit-subtag">${w.hit_type === 'range' ? '推算' : '对应页'}</span>`
+        : '';
+      const txt = w.orig_text ? esc(w.orig_text) : '<span style="color:var(--stone)">（该页暂未直配对应文句）</span>';
+      const boxArg = w.region_xywh ? `{kind:"main", xywh:${JSON.stringify(w.region_xywh)}}` : 'null';
+      html += `<div class="wit-row ${isAct ? 'active' : ''}" data-ed="${esc(w.ed_id)}" onclick='openWitnessPage("${esc(w.ed_id)}", ${w.page_no}, ${boxArg})'>
+        <span class="wit-tag">${esc(w.short_name)}</span>
+        <div class="wit-body">${sub}${txt}</div>
+        <span class="wit-pg">p.${w.page_no}</span>
+      </div>`;
+    });
+    if (!cached) html += `<div class="wit-loading">正在自动匹配本回其余抄本…</div>`;
+    html += '</div>';
+    box.innerHTML = html;
+    return;
+  }
+
+  if (CUR_TAB === 'tei') {
+    const rec = TEI_XML_BY_SID[s.id];
+    if (!rec) {
+      box.innerHTML = `<div class="empty-tip">未找到对应 TEI 节点。</div>`;
+      return;
+    }
+    const zLines = rec.zoneIds.map(id => ZONE_MAP[id] && ZONE_MAP[id].raw_xml).filter(Boolean).join('\n');
+    box.innerHTML = `
+      <div class="tei-node-head">
+        <span>TEI P5 正文节点（<code>${esc(s.id)}</code>）</span>
+        <button type="button" class="copy-xml-btn" id="copyXmlBtn" onclick="copyTeiNodeXml()">复制 XML</button>
+      </div>
+      <pre class="tei-code">${highlightXml(rec.segXml)}</pre>
+      ${zLines ? `<div class="tei-node-head"><span>对应图区锚点（<code>&lt;facsimile&gt;</code> · 叶 ${s.page_no}）</span></div><pre class="tei-code">${highlightXml(zLines)}</pre>` : ''}
+    `;
+    return;
+  }
+
+  // CUR_TAB === 'crit'
+  const crits = s.critiques || [];
+  const ordered = CUR_CRIT_ID && crits.some(c => c.id === CUR_CRIT_ID)
+    ? [crits.find(c => c.id === CUR_CRIT_ID), ...crits.filter(c => c.id !== CUR_CRIT_ID)]
+    : crits;
+
+  let gcCards = '';
+  let otherCards = '';
+  const typeLabels = { '割書': '双行夹批', '側批': '行侧批', '眉批': '眉批', '總評': '总评/回后批' };
+
+  ordered.forEach(it => {
+    const zn = it.zone;
+    const jumpBtn = zn
+      ? `<button type="button" class="jump-btn" onclick='openWitnessPage("gengchen", ${zn.page_no}, {kind:"note", xywh:${JSON.stringify(zn.xywh)}})'>定位批语 p.${zn.page_no}</button>`
+      : `<button type="button" class="jump-btn" onclick='openWitnessPage("gengchen", ${s.page_no}, {kind:"main", xywh:${JSON.stringify(s.region_xywh)}})'>核对原叶 p.${s.page_no}</button>`;
+    const kindTxt = typeLabels[it.tei_type] || it.tei_type || it.place;
+    const card = `<div class="crit-card ${it.is_gc ? '' : 'is-other'}">
+      <div class="crit-top">
+        <div class="crit-meta"><span>${esc(it.resp || (it.is_gc ? '庚辰批' : '他本参考'))}</span><span class="crit-tag">${esc(kindTxt)}</span></div>
+        ${jumpBtn}
+      </div>
+      <div class="crit-txt">${esc(it.text)}</div>
+    </div>`;
+    if (it.is_gc) gcCards += card;
+    else otherCards += card;
+  });
+
+  if (!gcCards && !otherCards) {
+    box.innerHTML = `<div class="empty-tip">本句暂无已锚定脂批。</div>`;
+    return;
+  }
+
+  let html = '';
+  if (gcCards) html += `<div class="crit-sec-label">一、庚辰本脂批</div>` + gcCards;
+  else html += `<div class="empty-tip" style="padding:6px 4px">本句暂无庚辰本脂批；下方列出他本参考。</div>`;
+  if (otherCards) {
+    html += `<div class="crit-sec-label">二、他本汇校参考脂批（供比勘）</div>` + otherCards;
+  }
+  box.innerHTML = html;
+}
+
+let STATIC_BUNDLE = null;
+let STATIC_BUNDLE_PROMISE = null;
+let STATIC_CMAP = {};
+let STATIC_PAGES = {};
+let STATIC_PAGE_BY_NO = {};
+const STATIC_PUNCT_RE = /[\s，。、；：？！“”‘’「」『』﹃﹄（）()\[\]【】《》〈〉—…·.,:;?!"'`~\\/\-*&^%$#@+=<>|〇○uoc]/g;
+
+function normStatic(s) {
+  const clean = String(s || '').replace(STATIC_PUNCT_RE, '');
+  let out = '';
+  for (const ch of clean) out += (STATIC_CMAP[ch] || ch);
+  return out;
+}
+
+function getStaticBox(flat, idx) {
+  const b = idx * 4;
+  return [flat[b], flat[b + 1], flat[b + 2], flat[b + 3]];
+}
+
+function staticMatchingBlocks(a, b) {
+  const blocks = [];
+  function rec(alo, ahi, blo, bhi) {
+    let bestI = alo, bestJ = blo, bestSize = 0;
+    for (let i = alo; i < ahi; i++) {
+      for (let j = blo; j < bhi; j++) {
+        let k = 0;
+        while (i + k < ahi && j + k < bhi && a[i + k] === b[j + k]) k++;
+        if (k > bestSize) { bestSize = k; bestI = i; bestJ = j; }
+      }
+    }
+    if (bestSize > 0) {
+      if (alo < bestI && blo < bestJ) rec(alo, bestI, blo, bestJ);
+      blocks.push({ a: bestI, b: bestJ, size: bestSize });
+      if (bestI + bestSize < ahi && bestJ + bestSize < bhi) rec(bestI + bestSize, ahi, bestJ + bestSize, bhi);
+    }
+  }
+  rec(0, a.length, 0, b.length);
+  return blocks;
+}
+
+function staticChapterBounds(edId, ch) {
+  const rows = (STATIC_BUNDLE && STATIC_BUNDLE.chapters && STATIC_BUNDLE.chapters[edId]) || [];
+  for (const r of rows) {
+    if (r[0] === ch) return [r[1], r[3]];
+  }
+  if (ch === 17 || ch === 18) {
+    const alt = ch === 17 ? 18 : 17;
+    for (const r of rows) if (r[0] === alt) return [r[1], r[3]];
+  }
+  return null;
+}
+
+function staticEditionHasChapter(edId, ch) {
+  return !!staticChapterBounds(edId, ch);
+}
+
+async function ensureStaticBundle() {
+  if (STATIC_BUNDLE) return STATIC_BUNDLE;
+  if (!STATIC_BUNDLE_PROMISE) {
+    STATIC_BUNDLE_PROMISE = fetch('./data/showcase_bundle.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return null;
+        STATIC_BUNDLE = data;
+        const pairs = data.cmap_pairs || '';
+        for (let i = 0; i + 1 < pairs.length; i += 2) STATIC_CMAP[pairs[i]] = pairs[i + 1];
+        (data.editions || []).forEach(ed => {
+          const raw = (data.pages && data.pages[ed.ed_id]) || [];
+          STATIC_PAGES[ed.ed_id] = raw.map((r, idx) => {
+            const norm = normStatic(r[4]);
+            const bigrams = new Set();
+            for (let i = 0; i < norm.length - 1; i++) bigrams.add(norm.slice(i, i + 2));
+            const pg = { pno: r[0], w: r[1], h: r[2], norm, orig: r[5], flat: r[6], bigrams };
+            STATIC_PAGE_BY_NO[`${ed.ed_id}:${r[0]}`] = { idx, pg };
+            return pg;
+          });
+        });
+        return STATIC_BUNDLE;
+      })
+      .catch(() => null);
+  }
+  return STATIC_BUNDLE_PROMISE;
+}
+
+function matchWitnessInPages(edId, qNorm, pages) {
+  if (!qNorm || qNorm.length < 2 || !pages.length) return null;
+  const qLen = qNorm.length;
+  if (qLen <= 5) {
+    for (let i = 0; i < pages.length; i++) {
+      const pg = pages[i];
+      const f = pg.norm.indexOf(qNorm);
+      if (f !== -1) {
+        const endI = Math.min(pg.norm.length, f + qLen);
+        const xs = [], ys = [];
+        for (let k = f; k < endI; k++) {
+          const bx = getStaticBox(pg.flat, k);
+          if (bx[2] > 0 && bx[3] > 0) { xs.push(bx[0], bx[0] + bx[2]); ys.push(bx[1], bx[1] + bx[3]); }
+        }
+        return {
+          ed_id: edId, short_name: ED_NAMES[edId] || edId, page_no: pg.pno,
+          region_xywh: xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] : null,
+          orig_text: pg.orig.slice(f, endI), score: 1.0, hit_type: 'direct'
+        };
+      }
+    }
+    return null;
+  }
+
+  const qBgs = new Set();
+  for (let i = 0; i < qLen - 1; i++) qBgs.add(qNorm.slice(i, i + 2));
+  const scored = [];
+  for (const pg of pages) {
+    let cnt = 0;
+    qBgs.forEach(bg => { if (pg.bigrams.has(bg)) cnt++; });
+    if (cnt > 0) scored.push([cnt, pg]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+
+  let bestRatio = 0, bestHit = null;
+  for (const [, pg] of scored.slice(0, 6)) {
+    const nxtEntry = STATIC_PAGE_BY_NO[`${edId}:${pg.pno + 1}`];
+    const nxt = nxtEntry ? nxtEntry.pg : null;
+    const combNorm = pg.norm + (nxt ? nxt.norm.slice(0, 60) : '');
+    const combOrig = pg.orig + (nxt ? nxt.orig.slice(0, 60) : '');
+    const win = Math.min(combNorm.length, Math.max(qLen + 10, Math.floor(qLen * 1.38)));
+    const step = Math.max(1, Math.floor(qLen / 4));
+    let bestW = null, pgBest = 0;
+    for (let s = 0; s < Math.max(1, combNorm.length - Math.floor(qLen / 3)); s += step) {
+      const sub = combNorm.slice(s, s + win);
+      const ms = staticMatchingBlocks(qNorm, sub);
+      if (!ms.length) continue;
+      const matchedQ = ms.reduce((acc, m) => acc + m.size, 0);
+      const spanB = (ms[ms.length - 1].b + ms[ms.length - 1].size) - ms[0].b;
+      const compact = Math.min(1.0, (qLen * 1.35) / Math.max(spanB, qLen));
+      const ratio = (matchedQ / qLen) * compact;
+      if (ratio > pgBest) { pgBest = ratio; bestW = { s, sub, ms }; }
+    }
+    if (bestW && pgBest > bestRatio && pgBest >= 0.45) {
+      const { s, sub, ms } = bestW;
+      const subS = Math.max(0, ms[0].b - ms[0].a);
+      const lastM = ms[ms.length - 1];
+      const subE = Math.min(sub.length, lastM.b + lastM.size + (qLen - (lastM.a + lastM.size)));
+      const absS = s + subS, absE = s + subE;
+      if (absE <= absS) continue;
+      const nP1 = Math.max(0, Math.min(absE, pg.norm.length) - absS);
+      const nP2 = Math.max(0, absE - Math.max(absS, pg.norm.length));
+      const targetPg = (nP1 >= nP2 || !nxt) ? pg : nxt;
+      const xs = [], ys = [];
+      for (let k = absS; k < absE; k++) {
+        let bx = null;
+        if (targetPg.pno === pg.pno && k < pg.norm.length) bx = getStaticBox(pg.flat, k);
+        else if (nxt && targetPg.pno === nxt.pno && k >= pg.norm.length && k - pg.norm.length < nxt.norm.length) bx = getStaticBox(nxt.flat, k - pg.norm.length);
+        if (bx && bx[2] > 0 && bx[3] > 0) { xs.push(bx[0], bx[0] + bx[2]); ys.push(bx[1], bx[1] + bx[3]); }
+      }
+      bestRatio = pgBest;
+      bestHit = {
+        ed_id: edId, short_name: ED_NAMES[edId] || edId, page_no: targetPg.pno,
+        region_xywh: xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] : null,
+        orig_text: combOrig.slice(absS, absE), score: Math.round(pgBest * 100) / 100, hit_type: 'direct'
+      };
+    }
+  }
+  return bestHit;
+}
+
+function inferWitnessByAlignment(gcPage, qNorm, edId, minSp, maxEp) {
+  if (!STATIC_BUNDLE || !STATIC_BUNDLE.segments || !STATIC_BUNDLE.alignments || !gcPage) return null;
+  const gcEntry = STATIC_PAGE_BY_NO[`gengchen:${gcPage}`];
+  if (!gcEntry) return null;
+  const gcNorm = gcEntry.pg.norm;
+  let midChar = Math.floor(gcNorm.length * 0.5);
+  if (qNorm.length >= 2) {
+    const idx = gcNorm.indexOf(qNorm.slice(0, Math.min(6, qNorm.length)));
+    if (idx !== -1) midChar = idx + Math.floor(qNorm.length / 2);
+  }
+  const sgs = (STATIC_BUNDLE.segments.gengchen || {})[String(gcPage)];
+  if (!sgs || !sgs.length) return null;
+  let bestSeg = sgs[0], bestDist = 1e9;
+  for (const sg of sgs) {
+    const d = Math.abs((sg[1] + sg[2]) * 0.5 - midChar);
+    if (d < bestDist) { bestDist = d; bestSeg = sg; }
+  }
+  const ar = STATIC_BUNDLE.alignments[`gengchen:${gcPage}:${bestSeg[0]}:${edId}`];
+  if (!ar || ar[0] < minSp || ar[0] > maxEp) return null;
+  const tEntry = STATIC_PAGE_BY_NO[`${edId}:${ar[0]}`];
+  if (!tEntry) return null;
+  const tPg = tEntry.pg;
+  const sK = Math.max(0, Math.min(tPg.norm.length - 1, ar[3] || 0));
+  const eK = Math.min(tPg.norm.length, sK + Math.max(4, ar[4] || qNorm.length || 8));
+  const xs = [], ys = [];
+  for (let k = sK; k < eK; k++) {
+    const bx = getStaticBox(tPg.flat, k);
+    if (bx[2] > 0 && bx[3] > 0) { xs.push(bx[0], bx[0] + bx[2]); ys.push(bx[1], bx[1] + bx[3]); }
+  }
+  return {
+    ed_id: edId, short_name: ED_NAMES[edId] || edId, page_no: ar[0],
+    region_xywh: xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] : null,
+    orig_text: tPg.orig.slice(sK, eK), score: ar[5] || 0.7, hit_type: 'aligned'
+  };
+}
+
+async function fetchSentenceWitnesses(s) {
+  if (!s || !UNIT || WIT_CACHE[s.id]) return;
+  const seq = ++WIT_REQ_SEQ;
+  const baseline = {
+    ed_id: 'gengchen', short_name: '庚辰本', page_no: s.page_no,
+    region_xywh: s.region_xywh || null, orig_text: s.ocr_orig_text || '',
+    score: 1.0, hit_type: 'baseline'
+  };
+  await ensureStaticBundle();
+  if (!STATIC_BUNDLE) {
+    WIT_CACHE[s.id] = [baseline];
+    if (seq === WIT_REQ_SEQ && CUR_SENT_ID === s.id && CUR_TAB === 'align') renderInspector();
+    return;
+  }
+
+  const chapters = (UNIT.chapters || []).map(Number).filter(n => n > 0);
+  const qNorm = normStatic(s.text || '');
+  const order = ['gengchen', 'jiaxu', 'jimao', 'shuxu', 'zheng', 'qixu', 'menggao'];
+  const witnesses = [];
+  for (const edId of order) {
+    if (edId === 'gengchen') { witnesses.push(baseline); continue; }
+    if (chapters.length && !chapters.some(c => staticEditionHasChapter(edId, c))) continue;
+    const bounds = chapters.map(c => staticChapterBounds(edId, c)).filter(Boolean);
+    if (!bounds.length) continue;
+    const minSp = Math.min(...bounds.map(b => b[0]));
+    const maxEp = Math.max(...bounds.map(b => b[1]));
+    const candPages = (STATIC_PAGES[edId] || []).filter(pg => pg.pno >= minSp && pg.pno <= maxEp);
+    if (!candPages.length) continue;
+
+    let hit = matchWitnessInPages(edId, qNorm, candPages);
+    if (!hit) hit = inferWitnessByAlignment(s.page_no, qNorm, edId, minSp, maxEp);
+    if (!hit) {
+      hit = {
+        ed_id: edId, short_name: ED_NAMES[edId] || edId, page_no: candPages[0].pno,
+        region_xywh: null, orig_text: '', score: 0.0, hit_type: 'range'
+      };
+    }
+    witnesses.push(hit);
+  }
+  WIT_CACHE[s.id] = witnesses;
+  if (seq === WIT_REQ_SEQ && CUR_SENT_ID === s.id && CUR_TAB === 'align') {
+    renderInspector();
+  }
+}
+
+function selectSentence(sid, opts = {}) {
+  const s = SEG_BY_ID[sid];
+  if (!s) return;
+  CUR_SENT_ID = sid;
+  if (!opts.keepCrit) CUR_CRIT_ID = null;
+  if (!opts.keepEntity) {
+    CUR_ENTITY_ID = null;
+    if (window.HLMEntity) HLMEntity.clearPin();
+  }
+  CUR_ED = 'gengchen';
+  updateActiveMarks();
+  updateSentenceHeaderMeta();
+  if (!opts.keepTab && !['tei', 'bib', 'entity'].includes(CUR_TAB)) CUR_TAB = 'align';
+  document.body.classList.toggle('tab-entity', CUR_TAB === 'entity');
+  document.querySelectorAll('.ins-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === CUR_TAB));
+  renderInspector();
+  fetchSentenceWitnesses(s);
+
+  if (!opts.skipJump && s.region_xywh) {
+    openWitnessPage('gengchen', s.page_no, { kind: 'main', xywh: s.region_xywh });
+  }
+}
+
+function selectEntity(eid, sid, anchorEl) {
+  if (!eid) return;
+  CUR_ENTITY_ID = eid;
+  CUR_TAB = 'entity';
+  document.body.classList.add('tab-entity');
+  if (!SHOW_ENTITIES) toggleEntities(true);
+  if (sid && SEG_BY_ID[sid]) {
+    selectSentence(sid, { keepTab: true, keepEntity: true });
+    const el = document.querySelector(`tei-seg[data-sid="${sid}"]`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+  } else {
+    updateActiveMarks();
+    document.querySelectorAll('.ins-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'entity'));
+    renderInspector();
+  }
+  const targetAnchor = anchorEl || document.querySelector(`tei-seg[data-sid="${sid}"] [data-eid="${eid}"]`);
+  if (window.HLMEntity) HLMEntity.pinEntity(eid, targetAnchor);
+  setTimeout(() => {
+    window.dispatchEvent(new Event('resize'));
+    if (window.HLMEntity) HLMEntity.refreshLines();
+  }, 190);
+}
+
+function selectEntityPivot(eid) {
+  if (!eid) return;
+  const inChap = ENTITY_BY_ID[eid];
+  if (inChap && inChap.occs && inChap.occs.length) {
+    selectEntity(eid, inChap.occs[0].sid);
+  } else {
+    CUR_ENTITY_ID = eid;
+    CUR_TAB = 'entity';
+    document.body.classList.add('tab-entity');
+    document.querySelectorAll('.ins-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'entity'));
+    updateActiveMarks();
+    renderInspector();
+    if (window.HLMEntity) HLMEntity.pinEntity(eid, null);
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+      if (window.HLMEntity) HLMEntity.refreshLines();
+    }, 190);
+  }
+}
+
+function renderInspectorForAllEntities() {
+  const box = document.getElementById('inspectorBox');
+  const ents = Object.values(ENTITY_BY_ID).filter(e => e.occs && e.occs.length > 0)
+    .sort((a, b) => (b.occs.length - a.occs.length) || a.name.localeCompare(b.name, 'zh'));
+  if (!ents.length) {
+    box.innerHTML = `<div class="empty-tip">本回未检出权威表专名。</div>`;
+    return;
+  }
+  let html = `<div class="crit-sec-label">本回人物与地方映射（点击查看参照関係図并定位原叶）</div><div class="ent-chip-list">`;
+  ents.forEach(e => {
+    html += `<button type="button" class="ent-chip ${e.kind === 'place' ? 'is-place' : ''}" onclick="selectEntity('${esc(e.id)}', '${esc(e.occs[0].sid)}')">
+      <span>${esc(e.name)}</span><small>${e.occs.length}</small>
+    </button>`;
+  });
+  html += `</div>`;
+  box.innerHTML = html;
+}
+
+function jumpEntitySentence(sid) {
+  if (!sid || !SEG_BY_ID[sid]) return;
+  selectSentence(sid, { keepTab: true, keepEntity: true });
+  const el = document.querySelector(`tei-seg[data-sid="${sid}"]`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+}
+
+function jumpToEntitySearch(q) {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'runEntitySearch', q, expandAliases: true }, '*');
+  } else {
+    window.open(`./index.html?tab=search&q=${encodeURIComponent(q)}&alias=1`, '_blank');
+  }
+}
+
+function jumpToGardenSite(siteId) {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'openGardenPlace', site_id: siteId }, '*');
+  } else {
+    window.open(`./index.html?tab=map&mode=garden&site=${encodeURIComponent(siteId)}`, '_blank');
+  }
+}
+
+function selectCritique(cid) {
+  const cr = CRIT_BY_ID[cid];
+  if (!cr) return;
+  CUR_SENT_ID = cr.sent_id;
+  CUR_CRIT_ID = cid;
+  CUR_TAB = 'crit';
+  updateActiveMarks();
+  updateSentenceHeaderMeta();
+  document.querySelectorAll('.ins-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'crit'));
+  renderInspector();
+
+  if (cr.zone) {
+    openWitnessPage('gengchen', cr.zone.page_no, { kind: 'note', xywh: cr.zone.xywh });
+  } else {
+    const s = SEG_BY_ID[cr.sent_id];
+    if (s && s.region_xywh) openWitnessPage('gengchen', s.page_no, { kind: 'main', xywh: s.region_xywh });
+  }
+}
+
+function normalizePublicUid(ch) {
+  const raw = String(ch || '23').trim();
+  const u = /^\d+$/.test(raw) ? raw.padStart(2, '0') : raw;
+  return VALID_UIDS.includes(u) ? u : (VALID_UIDS.includes('23') ? '23' : (VALID_UIDS[0] || '23'));
+}
+
+async function loadUnit(uid) {
+  uid = VALID_UIDS.length ? normalizePublicUid(uid) : (/^\d+$/.test(String(uid)) ? String(uid).padStart(2, '0') : String(uid));
+  const [xmlRes, jsonRes] = await Promise.all([
+    fetch(`./data/gengchen_tei/hlm_gengchen_ch${encodeURIComponent(uid)}.xml`),
+    fetch(`./data/gengchen_tei/ch_${encodeURIComponent(uid)}.json`)
+  ]);
+  if (!xmlRes.ok) return;
+  const xmlText = await xmlRes.text();
+  UNIT = jsonRes.ok ? await jsonRes.json() : { unit_id: uid, chapters: [parseInt(uid, 10) || 0], sentences: [], editorial_notes: [] };
+  UNIT_ORIG_MAP = {};
+  (UNIT.sentences || []).forEach(s => {
+    if (s.align && s.align.ocr_orig_text) UNIT_ORIG_MAP[s.id] = s.align.ocr_orig_text;
+  });
+  WIT_CACHE = {};
+
+  const xmlDoc = new DOMParser().parseFromString(xmlText, 'application/xml');
+  if (xmlDoc.getElementsByTagName('parsererror').length) {
+    document.getElementById('textBody').textContent = 'TEI XML 解析失败，请检查文件格式。';
+    return;
+  }
+
+  document.getElementById('chSelect').value = uid;
+  const idx = VALID_UIDS.indexOf(uid);
+  document.getElementById('prevChBtn').disabled = (idx <= 0);
+  document.getElementById('nextChBtn').disabled = (idx === -1 || idx >= VALID_UIDS.length - 1);
+  const dl = document.getElementById('dlXmlLink');
+  dl.href = `./data/gengchen_tei/hlm_gengchen_ch${encodeURIComponent(uid)}.xml`;
+  dl.setAttribute('download', `hlm_gengchen_ch${uid}.xml`);
+
+  const url = new URL(location.href);
+  url.searchParams.set('ch', uid);
+  history.replaceState(null, '', url.toString());
+
+  const { bodyHtml, segOrder } = buildTeiTreeFromXml(xmlDoc);
+  document.getElementById('textBody').innerHTML = bodyHtml;
+
+  const tp = document.getElementById('textPane');
+  tp.scrollLeft = 0;
+  tp.scrollTop = 0;
+
+  if (segOrder.length) selectSentence(segOrder[0]);
+}
+
+function setupResizersAndEmbed() {
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embedded');
+  }
+  const tp = document.getElementById('textPane');
+  tp.addEventListener('wheel', (e) => {
+    if (CUR_DIR === 'vertical' && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      tp.scrollLeft -= e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  const mainEl = document.getElementById('mainSplit');
+  const leftCol = document.getElementById('leftCol');
+  const hHandle = document.getElementById('hResizer');
+  const savedX = parseFloat(localStorage.getItem('hlm_gc_left_pct') || '');
+  if (savedX && savedX >= 24 && savedX <= 76) leftCol.style.width = savedX + '%';
+
+  hHandle.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    hHandle.setPointerCapture(e.pointerId);
+    document.body.classList.add('is-resizing-x');
+    hHandle.classList.add('active');
+    const onMove = (ev) => {
+      const rect = mainEl.getBoundingClientRect();
+      const pct = Math.max(24, Math.min(76, ((ev.clientX - rect.left) / Math.max(1, rect.width)) * 100));
+      leftCol.style.width = pct.toFixed(2) + '%';
+    };
+    const onUp = (ev) => {
+      try { hHandle.releasePointerCapture(ev.pointerId); } catch (_) {}
+      document.body.classList.remove('is-resizing-x');
+      hHandle.classList.remove('active');
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      const pct = (leftCol.getBoundingClientRect().width / Math.max(1, mainEl.getBoundingClientRect().width)) * 100;
+      localStorage.setItem('hlm_gc_left_pct', pct.toFixed(2));
+      window.dispatchEvent(new Event('resize'));
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  });
+  hHandle.addEventListener('dblclick', () => {
+    leftCol.style.width = '48%';
+    localStorage.setItem('hlm_gc_left_pct', '48');
+    window.dispatchEvent(new Event('resize'));
+  });
+
+  const rightPane = document.getElementById('rightPane');
+  const insWrap = document.getElementById('inspectorWrap');
+  const vHandle = document.getElementById('vResizer');
+  const savedY = parseFloat(localStorage.getItem('hlm_gc_top_pct') || '');
+  if (savedY && savedY >= 16 && savedY <= 68) {
+    insWrap.style.height = savedY + '%';
+    insWrap.dataset.userResized = '1';
+  }
+
+  vHandle.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    insWrap.dataset.userResized = '1';
+    vHandle.setPointerCapture(e.pointerId);
+    document.body.classList.add('is-resizing-y');
+    vHandle.classList.add('active');
+    const onMove = (ev) => {
+      const rect = rightPane.getBoundingClientRect();
+      const pct = Math.max(16, Math.min(68, ((ev.clientY - rect.top) / Math.max(1, rect.height)) * 100));
+      insWrap.style.height = pct.toFixed(2) + '%';
+    };
+    const onUp = (ev) => {
+      try { vHandle.releasePointerCapture(ev.pointerId); } catch (_) {}
+      document.body.classList.remove('is-resizing-y');
+      vHandle.classList.remove('active');
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      const pct = (insWrap.getBoundingClientRect().height / Math.max(1, rightPane.getBoundingClientRect().height)) * 100;
+      localStorage.setItem('hlm_gc_top_pct', pct.toFixed(2));
+      window.dispatchEvent(new Event('resize'));
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  });
+  vHandle.addEventListener('dblclick', () => {
+    delete insWrap.dataset.userResized;
+    insWrap.style.height = '';
+    localStorage.removeItem('hlm_gc_top_pct');
+    window.dispatchEvent(new Event('resize'));
+  });
+}
+
+setupResizersAndEmbed();
+
+async function boot() {
+  initOSD();
+  if (window.HLMEntity) {
+    HLMEntity.enableTeiTextLines(document.getElementById('textPane'));
+  }
+  try {
+    const ad = window.HLMEntity ? await HLMEntity.init('./data/authority_entities.json') : await (await fetch('./data/authority_entities.json')).json();
+    if (ad) {
+      AUTH_BY_ID = {};
+      (ad.people || []).concat(ad.places || []).forEach(e => { AUTH_BY_ID[e.id] = e; });
+    }
+  } catch (_) {}
+  const res = await fetch('./data/gengchen_tei/manifest.json');
+  MANIFEST = await res.json();
+  VALID_UIDS = MANIFEST.entries.filter(e => !e.missing).map(e => e.unit_id);
+
+  document.getElementById('chSelect').innerHTML = MANIFEST.entries.map(e => {
+    const shortT = e.title.replace(/^第[一二三四五六七八九十]+回[：:]?\s*/, '').slice(0, 14);
+    return `<option value="${esc(e.unit_id)}">${esc(e.label)} · ${esc(shortT)}</option>`;
+  }).join('');
+
+  const qp = new URLSearchParams(location.search).get('ch') || '23';
+  const startUid = normalizePublicUid(qp);
+  await loadUnit(startUid);
+  ensureStaticBundle();
+}
+
+window.addEventListener('message', (ev) => {
+  if (!ev.data) return;
+  if (ev.data.type === 'openTeiChapter' && ev.data.ch) {
+    loadUnit(ev.data.ch);
+  }
+});
+
+boot();
+</script>
+</body>
+</html>

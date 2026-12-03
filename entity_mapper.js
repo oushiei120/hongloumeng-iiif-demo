@@ -4,7 +4,7 @@
  * - Unified disambiguated text span matcher across all workbench modules
  * - Interactive SVG Ego-Network Graph (人物・地方 参照関係図)
  * - Browseable Person (173) & Place (44) directory + universal modal inspector
- * - Cross-module postMessage / URL navigation (对比系统 ↔ 文献对读 ↔ 原貌定本 ↔ 藏书地图)
+ * - Cross-module postMessage / URL navigation (多版本检索 ↔ TEI 文献对读 ↔ 原貌定本 ↔ 红学抄本地图)
  */
 (function (global) {
   'use strict';
@@ -457,11 +457,15 @@
   }
 
   function jumpToTei(ch = '23') {
+    const raw = String(ch || '23').trim();
+    const norm = /^\d+$/.test(raw) ? raw.padStart(2, '0') : raw;
+    const pubValid = ['01', '02', '03', '23', '24'];
+    const target = pubValid.includes(norm) ? norm : '23';
     if (MODAL && MODAL.open) MODAL.close();
     if (window.parent !== window) {
-      window.parent.postMessage({ type: 'switchModule', module: 'search' }, '*');
+      window.parent.postMessage({ type: 'openTeiChapter', ch: target }, '*');
     } else {
-      location.href = `./index.html?tab=search`;
+      location.href = `./index.html?tab=gengchen&ch=${encodeURIComponent(target)}`;
     }
   }
 
@@ -508,7 +512,7 @@
           <button type="button" class="hlm-ref-btn" onclick="HLMEntity.jumpToSearch('${esc(ent.id)}')">诸本含别称检索 ↗</button>
           ${gSiteId && !opts.hideGardenBtn ? `<button type="button" class="hlm-ref-btn is-green" onclick="HLMEntity.jumpToGarden('${esc(gSiteId)}')">大观园空间定位 ↗</button>` : ''}
           ${macroPlaceId && !opts.hideMacroBtn ? `<button type="button" class="hlm-ref-btn is-green" onclick="HLMEntity.jumpToMacroGeo('${esc(macroPlaceId)}')">历史地理 GIS 定位 ↗</button>` : ''}
-          ${opts.hideTeiBtn === false ? `<button type="button" class="hlm-ref-btn" onclick="HLMEntity.jumpToTei('${esc(opts.defaultTeiCh || '23')}')">TEI 文献对读 ↗</button>` : ''}
+          ${!opts.hideTeiBtn ? `<button type="button" class="hlm-ref-btn" onclick="HLMEntity.jumpToTei('${esc(opts.defaultTeiCh || '23')}')">TEI 文献对读 ↗</button>` : ''}
         </div>
       </div>
     `;

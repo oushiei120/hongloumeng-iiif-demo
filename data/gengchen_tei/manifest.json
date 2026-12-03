@@ -1,0 +1,180 @@
+{
+  "edition": "gengchen",
+  "text_source": "gengchen_ocr_skeleton",
+  "title": "脂硯齋重評石頭記（基準庚辰本 · 全 78 存回）",
+  "built_at": "2026-12-02 15:16:23",
+  "public_demo": true,
+  "scope_note": "公开示范 5 回（第 1–3 回、第 23–24 回，共 59 叶原图）；其余 72 存回见本地工作台",
+  "totals": {
+    "units": 5,
+    "sentences": 1072,
+    "spine_chars": 30640
+  },
+  "entries": [
+    {
+      "unit_id": "01",
+      "chapters": [
+        1
+      ],
+      "label": "第 01 回",
+      "title": "第一回：甄士隱夢幻識通靈，賈雨村風塵懷閨秀",
+      "missing": false,
+      "stats": {
+        "sentences": 216,
+        "blocks": 22,
+        "spine_chars": 6166,
+        "page_range": [
+          3,
+          13
+        ],
+        "avg_align_sim": 1.0,
+        "interpolated_segs": 0,
+        "rescued_top10": 208,
+        "rescued_rules": 0,
+        "rescued_iter": 0,
+        "diff_slots_count": 140,
+        "critique_anchors": 165,
+        "gengchen_critiques": 0,
+        "gengchen_ocr_extra": 0,
+        "ocr_boxed_critiques": 0,
+        "other_ref_critiques": 206,
+        "pers_unique": 6,
+        "place_unique": 6,
+        "pers_mentions": 80,
+        "place_mentions": 13
+      }
+    },
+    {
+      "unit_id": "02",
+      "chapters": [
+        2
+      ],
+      "label": "第 02 回",
+      "title": "第二回：賈夫人仙逝揚州城，冷子興演説榮國府",
+      "missing": false,
+      "stats": {
+        "sentences": 186,
+        "blocks": 20,
+        "spine_chars": 5418,
+        "page_range": [
+          14,
+          24
+        ],
+        "avg_align_sim": 1.0,
+        "interpolated_segs": 0,
+        "rescued_top10": 246,
+        "rescued_rules": 2,
+        "rescued_iter": 0,
+        "diff_slots_count": 102,
+        "critique_anchors": 132,
+        "gengchen_critiques": 1,
+        "gengchen_ocr_extra": 1,
+        "ocr_boxed_critiques": 1,
+        "other_ref_critiques": 139,
+        "pers_unique": 23,
+        "place_unique": 5,
+        "pers_mentions": 79,
+        "place_mentions": 20
+      }
+    },
+    {
+      "unit_id": "03",
+      "chapters": [
+        3
+      ],
+      "label": "第 03 回",
+      "title": "第三回：賈雨村夤緣復舊職，林代玉抛父進都京",
+      "missing": false,
+      "stats": {
+        "sentences": 244,
+        "blocks": 26,
+        "spine_chars": 7166,
+        "page_range": [
+          25,
+          38
+        ],
+        "avg_align_sim": 1.0,
+        "interpolated_segs": 0,
+        "rescued_top10": 289,
+        "rescued_rules": 6,
+        "rescued_iter": 0,
+        "diff_slots_count": 229,
+        "critique_anchors": 228,
+        "gengchen_critiques": 0,
+        "gengchen_ocr_extra": 4,
+        "ocr_boxed_critiques": 4,
+        "other_ref_critiques": 278,
+        "pers_unique": 22,
+        "place_unique": 5,
+        "pers_mentions": 232,
+        "place_mentions": 15
+      }
+    },
+    {
+      "unit_id": "23",
+      "chapters": [
+        23
+      ],
+      "label": "第 23 回",
+      "title": "第二十三回：西廂記妙詞通戲語，牡丹亭艷曲警芳心",
+      "missing": false,
+      "stats": {
+        "sentences": 173,
+        "blocks": 17,
+        "spine_chars": 4672,
+        "page_range": [
+          257,
+          265
+        ],
+        "avg_align_sim": 1.0,
+        "interpolated_segs": 0,
+        "rescued_top10": 245,
+        "rescued_rules": 16,
+        "rescued_iter": 0,
+        "diff_slots_count": 123,
+        "critique_anchors": 63,
+        "gengchen_critiques": 50,
+        "gengchen_ocr_extra": 4,
+        "ocr_boxed_critiques": 20,
+        "other_ref_critiques": 22,
+        "pers_unique": 21,
+        "place_unique": 8,
+        "pers_mentions": 156,
+        "place_mentions": 11
+      }
+    },
+    {
+      "unit_id": "24",
+      "chapters": [
+        24
+      ],
+      "label": "第 24 回",
+      "title": "第二十四回：醉金剛輕財尚義俠，痴女兒遺帕惹相思",
+      "missing": false,
+      "stats": {
+        "sentences": 253,
+        "blocks": 27,
+        "spine_chars": 7218,
+        "page_range": [
+          266,
+          279
+        ],
+        "avg_align_sim": 1.0,
+        "interpolated_segs": 0,
+        "rescued_top10": 429,
+        "rescued_rules": 28,
+        "rescued_iter": 0,
+        "diff_slots_count": 230,
+        "critique_anchors": 140,
+        "gengchen_critiques": 114,
+        "gengchen_ocr_extra": 12,
+        "ocr_boxed_critiques": 49,
+        "other_ref_critiques": 22,
+        "pers_unique": 22,
+        "place_unique": 2,
+        "pers_mentions": 218,
+        "place_mentions": 3
+      }
+    }
+  ]
+}

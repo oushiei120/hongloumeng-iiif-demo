@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>红楼梦藏书地图（GIS）· 十二种核心抄本/刻本公藏分布</title>
+<title>红学抄本地图 · 十二种核心抄本/刻本公藏与空间分布</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="./vendor/leaflet.min.css" />
 <script src="./vendor/leaflet.min.js"></script>
-<script src="./entity_mapper.js"></script>
+<script src="./entity_mapper.js?v=20261203d"></script>
 <style>
   :root {
     --ink: #221e1a;
@@ -347,8 +347,8 @@
 <body>
 <header>
   <div class="h-brand">
-    <span class="seal">三图志</span>
-    <span class="h-title">红楼梦空间舆图</span>
+    <span class="seal">地图</span>
+    <span class="h-title">红学抄本地图</span>
   </div>
   <div class="mode-switch" role="tablist" aria-label="空间视图切换">
     <button type="button" class="mode-sw-btn on" id="modeHoldingsBtn" onclick="switchMapMode('holdings')">现藏机构 (12馆)</button>
@@ -824,6 +824,11 @@ async function selectGardenSite(siteId) {
   const aliasStr = (s.aliases || []).join(' · ') || '—';
   const egoSvg = (window.HLMEntity && HLMEntity.allData()) ? HLMEntity.renderEgoGraphSvg(s.place_id, "handleMapEntityPivot('__ID__')") : '';
 
+  const pubTeiCh = (s.hui_anchor || []).find(h => [1, 2, 3, 23, 24].includes(Number(h)));
+  const teiBtnHtml = pubTeiCh
+    ? `<button type="button" class="act-btn" onclick="jumpToTeiChapter('${String(pubTeiCh).padStart(2, '0')}')">在 TEI 文献对读查看 ↗</button>`
+    : '';
+
   const pane = document.getElementById('mapDetailPane');
   pane.innerHTML = `
     <button type="button" class="back-btn" onclick="renderGardenDirectory()">← 返回全部 20 景</button>
@@ -837,6 +842,7 @@ async function selectGardenSite(siteId) {
       ${egoSvg}
       <div class="ed-actions">
         <button type="button" class="act-btn primary" onclick="jumpToGardenSearch('${esc(s.name)}')">在多版本检索并观原叶 ↗</button>
+        ${teiBtnHtml}
       </div>
     </div>
     <div class="grp-label">清代诸抄本精选原叶检索（含匾额别名）</div>
@@ -875,6 +881,14 @@ function jumpToGardenSearch(q) {
     window.parent.postMessage({ type: 'runEntitySearch', q, expandAliases: true }, '*');
   } else {
     location.href = `./index.html?tab=search&q=${encodeURIComponent(q)}&alias=1`;
+  }
+}
+
+function jumpToTeiChapter(ch) {
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'openTeiChapter', ch }, '*');
+  } else {
+    location.href = `./index.html?tab=gengchen&ch=${encodeURIComponent(ch)}`;
   }
 }
 let SELECTED_INST_ID = null;
