@@ -7,6 +7,7 @@
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="./vendor/leaflet.min.css" />
 <script src="./vendor/leaflet.min.js"></script>
+<script src="./entity_mapper.js"></script>
 <style>
   :root {
     --ink: #221e1a;
@@ -131,6 +132,8 @@
     transition: transform .15s ease, background .15s ease;
   }
   .gis-dot.has-ocr { background: var(--cinnabar); }
+  .gis-dot.is-macro { background: #2b5c48; }
+  .gis-dot.cluster.is-macro { background: #2b5c48; }
   .gis-dot.cluster {
     left: -14px; top: -14px; width: 28px; height: 28px;
     background: var(--cinnabar); border-width: 2.5px; font-size: 12px;
@@ -272,27 +275,100 @@
   .act-btn.primary { background: var(--cinnabar); color: #fff; border-color: var(--cinnabar); }
   .act-btn.primary:hover { background: #822019; }
 
+  /* ── Dual Mode: 现藏机构 (GIS) vs 大观园内空间 (SVG) ───────── */
+  .mode-switch {
+    display: inline-flex; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 4px; padding: 2px; gap: 2px;
+  }
+  .mode-sw-btn {
+    border: none; background: transparent; color: #cfc6b9; font-size: 11.5px;
+    padding: 3px 10px; border-radius: 3px; cursor: pointer; white-space: nowrap;
+  }
+  .mode-sw-btn.on { background: var(--cinnabar); color: #fff; font-weight: 600; }
+
+  #gardenStage {
+    display: none; width: 100%; height: 100%; position: relative;
+    background: radial-gradient(circle at 50% 42%, #fbf7ef 0%, #efe7d6 100%);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  body.mode-garden #mapCanvas,
+  body.mode-garden .map-legend,
+  body.mode-garden #gisRegions,
+  body.mode-garden #macroRegions,
+  body.mode-garden #tileSelect { display: none !important; }
+  body.mode-macro #gisRegions { display: none !important; }
+  #macroRegions { display: none; }
+  body.mode-macro #macroRegions { display: flex; }
+  body.mode-garden #gardenStage { display: flex; }
+  #gardenToolbar { display: none; align-items: center; gap: 6px; }
+  body.mode-garden #gardenToolbar { display: flex; }
+
+  #gardenSvg {
+    width: 100%; height: 100%; max-width: 1020px; max-height: 680px;
+    border: 1px solid rgba(90, 70, 50, 0.18); border-radius: 6px;
+    background: rgba(253, 249, 241, 0.92);
+    box-shadow: 0 8px 28px rgba(45, 34, 22, 0.08);
+  }
+  .g-node { cursor: pointer; transition: transform .15s; }
+  .g-node circle {
+    fill: #fffdf9; stroke: #3f5748; stroke-width: 2; transition: all .15s;
+  }
+  .g-node:hover circle { stroke: var(--cinnabar); stroke-width: 2.8; r: 10; }
+  .g-node.active circle { fill: var(--cinnabar); stroke: #fffdf9; stroke-width: 2.5; }
+  .g-node.route-step circle { stroke: #b45309; }
+  .g-node text {
+    font-family: var(--serif); font-size: 12.5px; font-weight: 600; fill: #2a241e;
+    paint-order: stroke; stroke: #fbf8f1; stroke-width: 3.5px; stroke-linejoin: round;
+  }
+  .g-node.active text { fill: var(--cinnabar); font-weight: 700; }
+  .g-route-path {
+    fill: none; stroke: #b45309; stroke-width: 2.2; stroke-dasharray: 6 5; opacity: 0.78;
+    display: none;
+  }
+  body.show-route .g-route-path { display: block; }
+  .g-hit-row {
+    border: 1px solid rgba(45,36,26,0.10); background: #fcfaf5; border-radius: 5px;
+    padding: 7px 9px; margin-bottom: 6px; font-size: 12px; line-height: 1.55;
+  }
+  .g-hit-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+  .g-hit-ed { font-weight: 600; color: var(--cinnabar); }
+  .g-hit-pg { font-size: 11px; color: var(--stone); }
+
   @media (max-width: 768px) {
-    .main { flex-direction: column; }
-    .map-stage { flex: 0 0 50vh; min-width: 0; width: 100%; }
+    header { height: auto; min-height: 44px; flex-wrap: wrap; padding: 6px 10px; gap: 6px; }
+    .main { flex-direction: column; height: calc(100vh - 44px); }
+    .map-stage { flex: 0 0 46vh; min-width: 0; width: 100%; }
     .split-handle-x { display: none; }
     .detail-pane { width: 100% !important; max-width: none; min-width: 0; flex: 1; padding: 14px 14px 32px; }
-    .h-regions { scrollbar-width: none; }
+    .h-regions { scrollbar-width: none; max-width: 100%; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="h-brand">
-    <span class="seal">藏书图</span>
-    <span class="h-title">红楼梦藏书地图（GIS）</span>
+    <span class="seal">三图志</span>
+    <span class="h-title">红楼梦空间舆图</span>
   </div>
-  <div class="h-regions">
+  <div class="mode-switch" role="tablist" aria-label="空间视图切换">
+    <button type="button" class="mode-sw-btn on" id="modeHoldingsBtn" onclick="switchMapMode('holdings')">现藏机构 (12馆)</button>
+    <button type="button" class="mode-sw-btn" id="modeMacroBtn" onclick="switchMapMode('macro')">历史地理 (15地)</button>
+    <button type="button" class="mode-sw-btn" id="modeGardenBtn" onclick="switchMapMode('garden')">大观园空间 (20景)</button>
+  </div>
+  <div class="h-regions" id="gisRegions">
     <button type="button" class="reg-btn on" data-reg="eurasia" onclick="zoomRegion('eurasia')">欧亚</button>
     <button type="button" class="reg-btn" data-reg="china" onclick="zoomRegion('china')">中国</button>
     <button type="button" class="reg-btn" data-reg="beijing" onclick="zoomRegion('beijing')">北京 (7)</button>
     <button type="button" class="reg-btn" data-reg="jiangnan" onclick="zoomRegion('jiangnan')">沪宁 (3)</button>
     <button type="button" class="reg-btn" data-reg="overseas" onclick="zoomRegion('overseas')">海外 (2)</button>
+  </div>
+  <div class="h-regions" id="macroRegions">
+    <button type="button" class="reg-btn on" data-mreg="all" onclick="zoomMacroRegion('all')">南北全览 (15)</button>
+    <button type="button" class="reg-btn" data-mreg="jing" onclick="zoomMacroRegion('jing')">神京畿辅 (9)</button>
+    <button type="button" class="reg-btn" data-mreg="jiangnan" onclick="zoomMacroRegion('jiangnan')">金陵·维扬·姑苏 (6)</button>
+  </div>
+  <div id="gardenToolbar">
+    <button type="button" class="t-toggle" id="routeToggleBtn" onclick="toggleGardenRoute()">第17–18回题额路线</button>
   </div>
   <div class="h-right">
     <select id="tileSelect" onchange="switchBaseLayer(this.value)" title="底图风格">
@@ -301,16 +377,19 @@
       <option value="inkdark">深墨</option>
       <option value="street">街区</option>
     </select>
-    <a class="h-link hide-when-embedded" href="./">返回检索</a>
+    <a class="h-link hide-when-embedded" href="./index.html">返回工作台</a>
   </div>
 </header>
 
 <div class="main" id="mapSplit">
   <div class="map-stage theme-parchment" id="mapStage">
     <div id="mapCanvas"></div>
-    <div class="map-legend">
-      <div class="leg-row"><i class="leg-dot" style="background:var(--cinnabar)"></i><span>精选已入检</span></div>
-      <div class="leg-row"><i class="leg-dot" style="background:#3f3a34"></i><span>馆藏著录</span></div>
+    <div id="gardenStage">
+      <svg id="gardenSvg" viewBox="0 0 1000 660" role="img" aria-label="大观园二十景文本空间分布图"></svg>
+    </div>
+    <div class="map-legend" id="mapLegend">
+      <div class="leg-row"><i class="leg-dot" style="background:var(--cinnabar)"></i><span>已入检索</span></div>
+      <div class="leg-row"><i class="leg-dot" style="background:#3f3a34"></i><span>馆藏收录</span></div>
     </div>
   </div>
   <div class="split-handle-x" id="mapResizer" title="拖拽调整地图与详情栏宽度（双击复位）"></div>
@@ -331,7 +410,7 @@ const INSTITUTIONS = [
     city: '中国 · 北京', region: 'beijing', lat: 39.9929, lng: 116.3109, labelDir: 'left',
     primary_eds: ['gengchen'],
     note_eds: [{ ed_id: 'chengjia', label: '另藏程甲本' }],
-    extra_notes: '徐星署旧藏庚辰本由燕京大学转入北京大学图书馆，现存78回（原缺64、67回），系存世最早且保有完整庚辰题记与脂批系统的核心抄本之一。'
+    extra_notes: '徐星署旧藏庚辰本由燕京大学转入北京大学图书馆，现存78回（原缺64、67回），为「TEI 文献对读」底本来源。'
   },
   {
     id: 'nmc', name: '中国国家博物馆', short: '国家博物馆', sub: '己卯本分藏', en: 'National Museum of China',
@@ -472,7 +551,332 @@ let TILE_LAYER = null;
 let CUR_TILE_KEY = 'parchment';
 let MARKER_LAYER = null;
 let BIB_BY_ED = {};
+let LIVE_ED_MAP = {};
+let AUTHORITY = null;
+let GARDEN_SITES = [];
+let GARDEN_ROUTE = [];
+let MACRO_PLACES = [];
+let CUR_MAP_MODE = 'holdings';
+let SELECTED_SITE_ID = null;
+let SELECTED_MACRO_ID = null;
+let PENDING_OPEN_GARDEN = null;
+let PENDING_OPEN_MACRO = null;
+let GARDEN_SEARCH_CACHE = {};
+
+const MACRO_LABEL_DIRS = {
+  'place-shenjing': 'top',
+  'place-ningrongjie': 'left',
+  'place-rongguofu': 'left',
+  'place-ningguofu': 'right',
+  'place-daguanyuan': 'top',
+  'place-qingxuguan': 'bottom',
+  'place-tiejansi': 'left',
+  'place-shuiyuean': 'bottom',
+  'place-xuanzhenguan': 'right',
+  'place-jinling': 'left',
+  'place-weiyang': 'top',
+  'place-guazhou': 'bottom',
+  'place-gusu': 'right',
+  'place-huqiu': 'left',
+  'place-hulumiao': 'bottom',
+};
+
+function handleMapEntityPivot(eid) {
+  if (!window.HLMEntity) return;
+  const ent = HLMEntity.get(eid);
+  if (!ent) return;
+  if (ent.kind === 'place' && ent.garden_site_id && CUR_MAP_MODE === 'garden') {
+    selectGardenSite(ent.garden_site_id);
+    return;
+  }
+  if (ent.kind === 'place' && ent.geo && CUR_MAP_MODE === 'macro') {
+    selectMacroPlace(ent.id, true);
+    return;
+  }
+  HLMEntity.openModal(ent.id);
+}
+
+function updateMapLegend() {
+  const leg = document.getElementById('mapLegend');
+  if (!leg) return;
+  if (CUR_MAP_MODE === 'macro') {
+    leg.innerHTML = `
+      <div class="leg-row"><i class="leg-dot" style="background:#2b5c48"></i><span>书中历史地理映射</span></div>
+      <div class="leg-row"><i class="leg-dot" style="background:#b45309"></i><span>当前选中地点</span></div>
+    `;
+  } else {
+    leg.innerHTML = `
+      <div class="leg-row"><i class="leg-dot" style="background:var(--cinnabar)"></i><span>已入检索</span></div>
+      <div class="leg-row"><i class="leg-dot" style="background:#3f3a34"></i><span>馆藏收录</span></div>
+    `;
+  }
+}
+
+function switchMapMode(mode) {
+  CUR_MAP_MODE = (mode === 'garden' || mode === 'macro') ? mode : 'holdings';
+  document.body.classList.toggle('mode-garden', CUR_MAP_MODE === 'garden');
+  document.body.classList.toggle('mode-macro', CUR_MAP_MODE === 'macro');
+  document.getElementById('modeHoldingsBtn').classList.toggle('on', CUR_MAP_MODE === 'holdings');
+  const mb = document.getElementById('modeMacroBtn');
+  if (mb) mb.classList.toggle('on', CUR_MAP_MODE === 'macro');
+  document.getElementById('modeGardenBtn').classList.toggle('on', CUR_MAP_MODE === 'garden');
+  updateMapLegend();
+
+  if (CUR_MAP_MODE === 'holdings') {
+    if (MAP) {
+      setTimeout(() => {
+        MAP.invalidateSize();
+        rebuildMarkers();
+        if (!SELECTED_INST_ID) zoomRegion('eurasia');
+      }, 60);
+    }
+    if (SELECTED_INST_ID) selectInstitution(SELECTED_INST_ID, false);
+    else renderDirectory();
+  } else if (CUR_MAP_MODE === 'macro') {
+    if (MAP) {
+      setTimeout(() => {
+        MAP.invalidateSize();
+        rebuildMarkers();
+        if (!SELECTED_MACRO_ID) zoomMacroRegion('all');
+      }, 60);
+    }
+    if (SELECTED_MACRO_ID) selectMacroPlace(SELECTED_MACRO_ID, false);
+    else renderMacroDirectory();
+  } else {
+    renderGardenSvg();
+    if (SELECTED_SITE_ID) selectGardenSite(SELECTED_SITE_ID);
+    else renderGardenDirectory();
+  }
+}
+
+function toggleGardenRoute(force) {
+  const on = typeof force === 'boolean' ? force : !document.body.classList.contains('show-route');
+  document.body.classList.toggle('show-route', on);
+  const btn = document.getElementById('routeToggleBtn');
+  if (btn) btn.classList.toggle('on', on);
+}
+
+function renderGardenSvg() {
+  const svg = document.getElementById('gardenSvg');
+  if (!svg || !GARDEN_SITES.length) return;
+  const siteById = {};
+  GARDEN_SITES.forEach(s => { siteById[s.site_id] = s; });
+
+  const routePts = GARDEN_ROUTE.map(id => siteById[id]).filter(Boolean).map(s => `${s.x},${s.y}`).join(' ');
+  const peopleById = {};
+  ((AUTHORITY && AUTHORITY.people) || []).forEach(p => { peopleById[p.id] = p; });
+
+  let html = `
+    <defs>
+      <radialGradient id="hillGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(116,136,112,0.16)"/>
+        <stop offset="100%" stop-color="rgba(116,136,112,0)"/>
+      </radialGradient>
+    </defs>
+    <!-- 园界与山石水脉底图（示意图，不作实测测绘图） -->
+    <rect x="46" y="42" width="908" height="576" rx="14" fill="none" stroke="rgba(90,70,50,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <ellipse cx="465" cy="118" rx="190" ry="62" fill="url(#hillGrad)"/>
+    <text x="500" y="72" text-anchor="middle" fill="rgba(90,70,50,0.52)" font-size="12" font-family="var(--serif)" letter-spacing="4">北 · 省親正殿主山</text>
+    <text x="500" y="640" text-anchor="middle" fill="rgba(90,70,50,0.52)" font-size="12" font-family="var(--serif)" letter-spacing="4">南 · 寧榮街大觀園正門</text>
+    <!-- 沁芳溪水脉示意 -->
+    <path d="M 278 248 C 250 320, 320 400, 500 442 C 630 468, 650 400, 610 330 C 575 270, 625 220, 635 172" fill="none" stroke="rgba(78, 128, 146, 0.34)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 500 442 C 565 462, 608 492, 638 522" fill="none" stroke="rgba(78, 128, 146, 0.34)" stroke-width="12" stroke-linecap="round"/>
+    <text x="412" y="428" fill="rgba(48, 96, 114, 0.72)" font-size="11.5" font-family="var(--serif)">沁芳溪</text>
+    ${routePts ? `<polyline class="g-route-path" points="${routePts}"/>` : ''}
+  `;
+
+  GARDEN_SITES.forEach(s => {
+    const isAct = s.site_id === SELECTED_SITE_ID;
+    const isRoute = GARDEN_ROUTE.includes(s.site_id);
+    const labelDx = s.x >= 740 ? -13 : (s.x <= 240 ? 13 : 0);
+    const anchor = s.x >= 740 ? 'end' : (s.x <= 240 ? 'start' : 'middle');
+    const labelDy = (labelDx === 0) ? (s.y > 540 ? -14 : 21) : 4;
+    const resNames = (s.residents || []).map(pid => peopleById[pid]?.name).filter(Boolean).slice(0, 2).join('·');
+    html += `<g class="g-node ${isAct ? 'active' : ''} ${isRoute ? 'route-step' : ''}" data-site="${esc(s.site_id)}" onclick="selectGardenSite('${esc(s.site_id)}')">
+      <circle cx="${s.x}" cy="${s.y}" r="${isAct ? 9 : 7}"/>
+      <text x="${s.x + labelDx}" y="${s.y + labelDy}" text-anchor="${anchor}">${esc(s.name)}</text>
+      ${resNames ? `<title>${esc(s.name)}（居：${esc(resNames)}）</title>` : `<title>${esc(s.name)}</title>`}
+    </g>`;
+  });
+  svg.innerHTML = html;
+}
+
+function renderGardenDirectory() {
+  SELECTED_SITE_ID = null;
+  renderGardenSvg();
+  const pane = document.getElementById('mapDetailPane');
+  const peopleById = {};
+  ((AUTHORITY && AUTHORITY.people) || []).forEach(p => { peopleById[p.id] = p; });
+  const cards = GARDEN_SITES.map(s => {
+    const res = (s.residents || []).map(pid => peopleById[pid]?.name).filter(Boolean).join(' · ');
+    const alias = (s.aliases || []).join(' / ');
+    return `<div class="inst-item" onclick="selectGardenSite('${esc(s.site_id)}')">
+      <div class="inst-top">
+        <span class="inst-name">${esc(s.name)}${alias ? ` <small style="color:var(--stone);font-weight:400">(${esc(alias)})</small>` : ''}</span>
+        <span class="inst-city">${esc(s.zone)}</span>
+      </div>
+      <div class="inst-eds">
+        <span class="mini-chip">第${(s.hui_anchor || []).join('·')}回</span>
+        ${res ? `<span class="mini-chip ocr">居：${esc(res)}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  pane.innerHTML = `
+    <h2 class="dir-title">大观园文本内空间（${GARDEN_SITES.length} 景）</h2>
+    <p class="dir-sub">景点方位坐标依据 MIT 开源项目 <code>daguanyuan-3d</code> 整理（不引用其程乙本正文）。点击任一景点，实时检索本库 7 部清代抄本对应原叶，核验第 17–18 回合分回差异与匾额异文。</p>
+    <p class="dir-sub" style="margin-top:-4px;color:var(--stone);font-size:11.5px;">注：空间坐标据开源复原项目作视觉索引示意（非唯一历史测绘定论）。</p>
+    ${cards}
+  `;
+}
+
 let PUBLIC_ED_MAP = {};
+let SHOWCASE_CACHE = null;
+const MAP_PUNCT_RE = /[\s，。、；：？！“”‘’「」『』﹃﹄（）()\[\]【】《》〈〉—…·.,:;?!"'`~\\/\-*&^%$#@+=<>|〇○uoc]/g;
+
+async function ensureShowcaseLoaded() {
+  if (SHOWCASE_CACHE) return SHOWCASE_CACHE;
+  const res = await fetch('./data/showcase_bundle.json');
+  if (!res.ok) return null;
+  const b = await res.json();
+  const cmap = {};
+  const pairs = Array.from(b.cmap_pairs || '');
+  for (let i = 0; i + 1 < pairs.length; i += 2) cmap[pairs[i]] = pairs[i + 1];
+  const norm = (s) => {
+    const clean = String(s || '').replace(MAP_PUNCT_RE, '');
+    let out = '';
+    for (const ch of clean) out += (cmap[ch] || ch);
+    return out;
+  };
+  const pages = {};
+  (b.editions || []).forEach(ed => {
+    pages[ed.ed_id] = (b.pages[ed.ed_id] || []).map(r => ({
+      pno: r[0], norm: norm(r[4]), orig: r[5] || ''
+    }));
+  });
+  SHOWCASE_CACHE = { bundle: b, norm, pages };
+  return SHOWCASE_CACHE;
+}
+
+function getBundleChapter(bundle, edId, pno, pos) {
+  const chs = (bundle.chapters && bundle.chapters[edId]) || [];
+  let best = 0;
+  for (const r of chs) {
+    const [ch, sp, sc, ep, ec] = r;
+    if ((pno > sp || (pno === sp && pos >= sc)) && (pno < ep || (pno === ep && pos <= ec))) {
+      best = ch;
+    }
+  }
+  return best;
+}
+
+async function searchShowcaseBundle(query, expandAliases = true, maxPerEd = 2) {
+  const sc = await ensureShowcaseLoaded();
+  if (!sc) return [];
+  const ent = (window.HLMEntity && HLMEntity.lookupByQuery) ? HLMEntity.lookupByQuery(query) : null;
+  const terms = (expandAliases && ent && ent.search_aliases && ent.search_aliases.length)
+    ? Array.from(new Set([query, ...ent.search_aliases.filter(Boolean)]))
+    : [query];
+  const flat = [];
+  for (const ed of (sc.bundle.editions || [])) {
+    const pgs = sc.pages[ed.ed_id] || [];
+    const edHits = [];
+    const seen = new Set();
+    for (const term of terms) {
+      const qn = sc.norm(term);
+      if (qn.length < 2) continue;
+      for (const pg of pgs) {
+        const idx = pg.norm.indexOf(qn);
+        if (idx === -1) continue;
+        const key = `${pg.pno}:${Math.floor(idx / 30)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        edHits.push({
+          short_name: ed.zh_name.replace(/（.*$/, ''),
+          matched_alias: term !== query ? term : '',
+          page_no: pg.pno,
+          chapter: getBundleChapter(sc.bundle, ed.ed_id, pg.pno, idx),
+          context_left: pg.orig.slice(Math.max(0, idx - 14), idx),
+          matched_text: pg.orig.slice(idx, idx + qn.length),
+          context_right: pg.orig.slice(idx + qn.length, idx + qn.length + 14),
+        });
+        if (edHits.length >= maxPerEd) break;
+      }
+      if (edHits.length >= maxPerEd) break;
+    }
+    flat.push(...edHits);
+  }
+  return flat;
+}
+
+async function selectGardenSite(siteId) {
+  const cleanId = String(siteId || '').replace(/^site-/, '');
+  const s = GARDEN_SITES.find(x => x.site_id === siteId || x.site_id === cleanId || x.place_id === siteId);
+  if (!s) return;
+  SELECTED_SITE_ID = s.site_id;
+  renderGardenSvg();
+
+  const peopleById = {};
+  ((AUTHORITY && AUTHORITY.people) || []).forEach(p => { peopleById[p.id] = p; });
+  const resHtml = (s.residents || []).map(pid => {
+    const p = peopleById[pid];
+    return p ? `<button type="button" class="mini-chip ocr" style="border:1px solid rgba(158,42,34,0.28);cursor:pointer;" onclick="HLMEntity.openModal('${esc(p.id)}')">${esc(p.name)} ↗</button>` : '';
+  }).filter(Boolean).join(' ') || '—';
+  const aliasStr = (s.aliases || []).join(' · ') || '—';
+  const egoSvg = (window.HLMEntity && HLMEntity.allData()) ? HLMEntity.renderEgoGraphSvg(s.place_id, "handleMapEntityPivot('__ID__')") : '';
+
+  const pane = document.getElementById('mapDetailPane');
+  pane.innerHTML = `
+    <button type="button" class="back-btn" onclick="renderGardenDirectory()">← 返回全部 20 景</button>
+    <h2 class="sel-inst-title">${esc(s.name)}</h2>
+    <div class="sel-inst-en">${esc(s.zone)} · 规范 ID：<code>#${esc(s.place_id)}</code></div>
+    <div class="ed-card">
+      <div class="ed-field"><b>匾额 / 别名：</b>${esc(aliasStr)}</div>
+      <div class="ed-field"><b>人物映射（点击查看参照関係）：</b>${resHtml}</div>
+      <div class="ed-field"><b>关键涉猎回目：</b>第 ${(s.hui_anchor || []).join('、')} 回</div>
+      <div class="ed-field"><b>空间提要：</b>${esc(s.brief)}</div>
+      ${egoSvg}
+      <div class="ed-actions">
+        <button type="button" class="act-btn primary" onclick="jumpToGardenSearch('${esc(s.name)}')">在多版本检索并观原叶 ↗</button>
+      </div>
+    </div>
+    <div class="grp-label">清代诸抄本精选原叶检索（含匾额别名）</div>
+    <div id="gardenHitsBox"><div class="dir-sub">正在比对 7 部清代抄本公开原叶…</div></div>
+  `;
+  pane.scrollTop = 0;
+
+  let flat = GARDEN_SEARCH_CACHE[s.place_id];
+  if (!flat) {
+    try {
+      flat = await searchShowcaseBundle(s.name, true, 2);
+      GARDEN_SEARCH_CACHE[s.place_id] = flat;
+    } catch (_) { flat = []; }
+  }
+
+  const hitsBox = document.getElementById('gardenHitsBox');
+  if (!hitsBox || SELECTED_SITE_ID !== s.site_id) return;
+  if (!flat.length) {
+    hitsBox.innerHTML = `<div class="dir-sub">公开示范范围（第1–3、23–24回）内暂未直接检出「${esc(s.name)}」（可前往多版本检索查看更多）。</div>`;
+    return;
+  }
+  const fmtCtx = (txt) => (window.HLMEntity && HLMEntity.allData()) ? HLMEntity.annotatePlainText(txt || '') : esc(txt || '');
+  hitsBox.innerHTML = flat.map(h => `
+    <div class="g-hit-row">
+      <div class="g-hit-head">
+        <span class="g-hit-ed">${esc(h.short_name)}${h.matched_alias ? ` · 别称「${esc(h.matched_alias)}」` : ''}</span>
+        <span class="g-hit-pg">p.${h.page_no}${h.chapter > 0 ? ` · 第${h.chapter}回` : ''}</span>
+      </div>
+      <div style="color:var(--ink-soft)">${fmtCtx(h.context_left || '')}<b style="color:var(--cinnabar)">${esc(h.matched_text || '')}</b>${fmtCtx(h.context_right || '')}</div>
+    </div>
+  `).join('');
+}
+
+function jumpToGardenSearch(q) {
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'runEntitySearch', q, expandAliases: true }, '*');
+  } else {
+    location.href = `./index.html?tab=search&q=${encodeURIComponent(q)}&alias=1`;
+  }
+}
 let SELECTED_INST_ID = null;
 
 function esc(s) {
@@ -534,6 +938,48 @@ function rebuildMarkers() {
   if (!MAP) return;
   MARKER_LAYER.clearLayers();
   const z = MAP.getZoom();
+
+  if (CUR_MAP_MODE === 'macro') {
+    if (z < 7) {
+      const macroClusters = [
+        { title: '神京畿辅 · 9 地', sub: '宁荣二府·大观园·铁槛寺等', count: 9, lat: 39.938, lng: 116.365, dir: 'top', mreg: 'jing' },
+        { title: '江南四城 · 6 地', sub: '金陵·维扬·瓜洲·姑苏·葫芦庙', count: 6, lat: 31.82, lng: 119.82, dir: 'right', mreg: 'jiangnan' }
+      ];
+      macroClusters.forEach(mc => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="gis-marker">
+            <div class="gis-dot cluster is-macro">${mc.count}</div>
+            <div class="gis-tag dir-${mc.dir}">${esc(mc.title)}<small style="color:#2b5c48">${esc(mc.sub)}</small></div>
+          </div>`,
+          iconSize: [0, 0], iconAnchor: [0, 0]
+        });
+        const m = L.marker(displayLatLng(mc.lat, mc.lng), { icon }).addTo(MARKER_LAYER);
+        m.on('click', () => zoomMacroRegion(mc.mreg));
+      });
+      return;
+    }
+    MACRO_PLACES.forEach((pl, idx) => {
+      const g = pl.geo;
+      if (!g) return;
+      const active = SELECTED_MACRO_ID === pl.id;
+      const dir = MACRO_LABEL_DIRS[pl.id] || (idx % 2 === 0 ? 'right' : 'left');
+      const shortModern = (g.modern || '').split('（')[0].replace(/^今/, '');
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="gis-marker ${active ? 'active' : ''}">
+          <div class="gis-dot is-macro">地</div>
+          <div class="gis-tag dir-${dir}">${esc(pl.name)}<small style="color:#2b5c48">${esc(shortModern)}</small></div>
+        </div>`,
+        iconSize: [0, 0], iconAnchor: [0, 0]
+      });
+      const m = L.marker(displayLatLng(g.lat, g.lng), { icon }).addTo(MARKER_LAYER);
+      m.bindTooltip(`${pl.name}（${g.modern}）`, { direction: 'top', offset: [0, -16], className: 'gis-tip' });
+      m.on('click', () => selectMacroPlace(pl.id, false));
+    });
+    return;
+  }
+
   const isDetail = z >= 9;
   const sealEl = document.getElementById('mapModeSeal');
   if (sealEl) {
@@ -704,35 +1150,177 @@ function jumpToSearchShelf(edId) {
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'openShelfEdition', ed_id: edId }, '*');
   } else {
-    location.href = './search.html';
+    location.href = `./index.html?tab=search&ed=${encodeURIComponent(edId)}`;
   }
 }
 
+function zoomMacroRegion(mreg) {
+  document.querySelectorAll('#macroRegions .reg-btn').forEach(b => b.classList.toggle('on', b.dataset.mreg === mreg));
+  if (!MAP || !MACRO_PLACES.length) return;
+  let list = MACRO_PLACES;
+  if (mreg === 'jing') list = MACRO_PLACES.filter(p => p.geo && p.geo.lat > 36);
+  else if (mreg === 'jiangnan') list = MACRO_PLACES.filter(p => p.geo && p.geo.lat <= 36);
+  if (!list.length) return;
+  const pts = list.map(p => displayLatLng(p.geo.lat, p.geo.lng));
+  MAP.fitBounds(pts, { paddingTopLeft: [95, 70], paddingBottomRight: [155, 75], maxZoom: mreg === 'jing' ? 12 : 9 });
+}
+
+function renderMacroDirectory() {
+  SELECTED_MACRO_ID = null;
+  rebuildMarkers();
+  const pane = document.getElementById('mapDetailPane');
+  const peopleById = {};
+  ((AUTHORITY && AUTHORITY.people) || []).forEach(p => { peopleById[p.id] = p; });
+  const jing = MACRO_PLACES.filter(p => p.geo && p.geo.lat > 36);
+  const south = MACRO_PLACES.filter(p => p.geo && p.geo.lat <= 36);
+
+  const renderGrp = (arr) => arr.map(pl => {
+    const pNames = ((pl.geo && pl.geo.people) || pl.residents || []).map(pid => peopleById[pid]?.name).filter(Boolean).slice(0, 4).join(' · ');
+    return `<div class="inst-item" onclick="selectMacroPlace('${esc(pl.id)}', true)">
+      <div class="inst-top">
+        <span class="inst-name">${esc(pl.name)}</span>
+        <span class="inst-city">${esc(pl.type || '历史地理')}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--stone);margin-top:3px;">${esc(pl.geo.modern)}</div>
+      <div class="inst-eds">
+        ${pNames ? `<span class="mini-chip ocr">人物：${esc(pNames)}</span>` : ''}
+        ${pl.garden_site_id ? `<span class="mini-chip">可切大观园内景</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  pane.innerHTML = `
+    <h2 class="dir-head">书中历史地理映射（${MACRO_PLACES.length} 地）</h2>
+    <p class="dir-sub">仿照长崎清典 <code>TEIviewer4EAJ</code> 地方映射与文学地理方法，将《红楼梦》叙事中的「神京—金陵—维扬—瓜洲—姑苏」宏观地理节点与书中人物籍贯、行迹及 7 部清抄本原叶实测检索相连。</p>
+    <div class="grp-label">一、神京畿辅与城郊寺观（${jing.length} 处）</div>
+    ${renderGrp(jing)}
+    <div class="grp-label">二、江南籍贯与运河行旅（${south.length} 处）</div>
+    ${renderGrp(south)}
+  `;
+}
+
+async function selectMacroPlace(placeId, fly = true) {
+  const pl = MACRO_PLACES.find(p => p.id === placeId);
+  if (!pl || !pl.geo) return;
+  SELECTED_MACRO_ID = placeId;
+  if (fly && MAP) {
+    const targetZ = pl.geo.lat > 36 ? 12 : 10;
+    MAP.flyTo(displayLatLng(pl.geo.lat, pl.geo.lng), targetZ, { duration: 0.55 });
+  }
+  rebuildMarkers();
+
+  const pane = document.getElementById('mapDetailPane');
+  const cardHtml = (window.HLMEntity && HLMEntity.allData())
+    ? HLMEntity.renderCardHtml(pl.id, { pivotFn: "handleMapEntityPivot('__ID__')", hideMacroBtn: true })
+    : `<div class="ed-card"><div class="ed-field"><b>${esc(pl.name)}：</b>${esc(pl.summary || '')}</div></div>`;
+
+  pane.innerHTML = `
+    <button type="button" class="back-btn" onclick="renderMacroDirectory()">← 返回全部 ${MACRO_PLACES.length} 处历史地理</button>
+    ${cardHtml}
+    <div class="grp-label">清代诸抄本原叶实测检索（含地名异写）</div>
+    <div id="macroHitsBox"><div class="dir-sub">正在比对 7 部清代抄本原叶…</div></div>
+  `;
+  pane.scrollTop = 0;
+
+  let flat = GARDEN_SEARCH_CACHE[pl.id];
+  if (!flat) {
+    try {
+      flat = await searchShowcaseBundle(pl.name, true, 2);
+      GARDEN_SEARCH_CACHE[pl.id] = flat;
+    } catch (_) { flat = []; }
+  }
+
+  const hitsBox = document.getElementById('macroHitsBox');
+  if (!hitsBox || SELECTED_MACRO_ID !== placeId) return;
+  if (!flat.length) {
+    hitsBox.innerHTML = `<div class="dir-sub">公开示范范围（第1–3、23–24回）内暂未直接检出「${esc(pl.name)}」（可前往多版本检索使用全书别称检索）。</div>`;
+    return;
+  }
+  const fmtCtx = (txt) => (window.HLMEntity && HLMEntity.allData()) ? HLMEntity.annotatePlainText(txt || '') : esc(txt || '');
+  hitsBox.innerHTML = flat.map(h => `
+    <div class="g-hit-row">
+      <div class="g-hit-head">
+        <span class="g-hit-ed">${esc(h.short_name)}${h.matched_alias ? ` · 别称「${esc(h.matched_alias)}」` : ''}</span>
+        <span class="g-hit-pg">p.${h.page_no}${h.chapter > 0 ? ` · 第${h.chapter}回` : ''}</span>
+      </div>
+      <div style="color:var(--ink-soft)">${fmtCtx(h.context_left || '')}<b style="color:var(--cinnabar)">${esc(h.matched_text || '')}</b>${fmtCtx(h.context_right || '')}</div>
+    </div>
+  `).join('');
+}
+
+window.selectMacroPlace = selectMacroPlace;
+window.switchMapMode = switchMapMode;
+window.selectGardenSite = selectGardenSite;
+
 window.addEventListener('message', (ev) => {
-  if (ev.data && ev.data.type === 'portalTabActive' && MAP) {
+  if (!ev.data) return;
+  if (ev.data.type === 'portalTabActive' && (CUR_MAP_MODE === 'holdings' || CUR_MAP_MODE === 'macro') && MAP) {
     setTimeout(() => MAP.invalidateSize(), 60);
+  } else if (ev.data.type === 'openGardenPlace' && ev.data.site_id) {
+    if (!GARDEN_SITES.length) {
+      PENDING_OPEN_GARDEN = ev.data.site_id;
+    } else {
+      switchMapMode('garden');
+      selectGardenSite(ev.data.site_id);
+    }
+  } else if (ev.data.type === 'openMacroPlace' && ev.data.place_id) {
+    if (!MACRO_PLACES.length) {
+      PENDING_OPEN_MACRO = ev.data.place_id;
+    } else {
+      switchMapMode('macro');
+      selectMacroPlace(ev.data.place_id, true);
+    }
   }
 });
 
 async function boot() {
   setupResizerAndEmbed();
-  MAP = L.map('mapCanvas', { zoomControl: true, minZoom: 3 }).setView([40.0, 96.0], 3);
+  MAP = L.map('mapCanvas', { zoomControl: true }).setView([40.0, 96.0], 3);
   MARKER_LAYER = L.layerGroup().addTo(MAP);
   MAP.on('zoomend', () => rebuildMarkers());
 
-  const [bibRes, citeRes] = await Promise.all([
+  const [bibRes, citeRes, authData] = await Promise.all([
     fetch('./data/editions_metadata.json'),
-    fetch('./data/cite_config.json')
+    fetch('./data/cite_config.json'),
+    window.HLMEntity ? HLMEntity.init('./data/authority_entities.json') : Promise.resolve(null),
   ]);
   const bibData = await bibRes.json();
   const citeData = await citeRes.json();
+  if (authData) {
+    AUTHORITY = authData;
+    GARDEN_SITES = AUTHORITY.garden_sites || [];
+    GARDEN_ROUTE = AUTHORITY.garden_route_ch17 || [];
+    MACRO_PLACES = (AUTHORITY.places || []).filter(p => p.geo);
+    const mb = document.getElementById('modeMacroBtn');
+    if (mb && MACRO_PLACES.length) mb.textContent = `历史地理 (${MACRO_PLACES.length}地)`;
+  }
   (bibData.editions || []).forEach(e => { BIB_BY_ED[e.ed_id] = e; });
   PUBLIC_ED_MAP = (citeData && citeData.editions) || {};
 
   switchBaseLayer('parchment');
   zoomRegion(window.innerWidth <= 600 ? 'china' : 'eurasia');
-  renderDirectory();
-  window.addEventListener('resize', () => { if (MAP) MAP.invalidateSize(); });
+  const qs = new URLSearchParams(location.search);
+  if (PENDING_OPEN_GARDEN) {
+    const sid = PENDING_OPEN_GARDEN;
+    PENDING_OPEN_GARDEN = null;
+    switchMapMode('garden');
+    selectGardenSite(sid);
+  } else if (PENDING_OPEN_MACRO) {
+    const pid = PENDING_OPEN_MACRO;
+    PENDING_OPEN_MACRO = null;
+    switchMapMode('macro');
+    selectMacroPlace(pid, true);
+  } else if (qs.get('mode') === 'garden' || qs.get('site') || qs.get('garden')) {
+    switchMapMode('garden');
+    const st = qs.get('site') || qs.get('garden');
+    if (st) selectGardenSite(st);
+  } else if (qs.get('mode') === 'macro' || qs.get('macro')) {
+    switchMapMode('macro');
+    if (qs.get('macro')) selectMacroPlace(qs.get('macro'), true);
+  } else {
+    renderDirectory();
+  }
+  window.addEventListener('resize', () => { if (MAP && (CUR_MAP_MODE === 'holdings' || CUR_MAP_MODE === 'macro')) MAP.invalidateSize(); });
 }
 
 boot();

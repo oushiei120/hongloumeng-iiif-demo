@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>红楼梦古籍善本工作台 · 诸本检索与藏书地图</title>
+<title>红楼梦古籍善本工作台 · 潇湘竹影门户、诸本检索与藏书地图</title>
 <link rel="icon" href="data:," />
 <style>
   :root {
@@ -135,14 +135,21 @@
       <span class="brand-name">红楼梦工作台</span>
     </div>
 
-    <button type="button" class="nav-btn active" data-mod="search" onclick="switchModule('search')" title="多版本检索">
+    <button type="button" class="nav-btn active" data-mod="home" onclick="switchModule('home')" title="门户首页">
+      <span class="nav-ico">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      </span>
+      <span class="nav-lbl">首页</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-mod="search" onclick="switchModule('search')" title="多版本检索">
       <span class="nav-ico">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </span>
       <span class="nav-lbl">多版本检索</span>
     </button>
 
-    <button type="button" class="nav-btn" data-mod="map" onclick="switchModule('map')" title="藏书地图 (GIS)">
+    <button type="button" class="nav-btn" data-mod="map" onclick="switchModule('map')" title="藏书地图（三图志）">
       <span class="nav-ico">
         <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
       </span>
@@ -161,18 +168,24 @@
 </aside>
 
 <main class="stage-shell" id="stageShell">
+  <iframe class="mod-frame active" id="frame-home" title="潇湘竹影门户"></iframe>
   <iframe class="mod-frame" id="frame-search" title="多版本检索"></iframe>
   <iframe class="mod-frame" id="frame-map" title="藏书地图"></iframe>
 </main>
 
 <script>
 const MODULES = {
+  home: './home.html?embed=1',
   search: './search.html?embed=1',
   map: './holdings_map.html?embed=1'
 };
 let LOADED = {};
-let CUR_MOD = 'search';
+let CUR_MOD = 'home';
 let PENDING_SHELF_ED = null;
+let PENDING_ENTITY_SEARCH = null;
+let PENDING_ENTITY_PANE = false;
+let PENDING_GARDEN_SITE = null;
+let PENDING_MACRO_PLACE = null;
 
 function togglePin() {
   const pinned = document.body.classList.toggle('rail-pinned');
@@ -188,11 +201,11 @@ function ensureLoaded(mod) {
   if (LOADED[mod]) return;
   const fr = document.getElementById('frame-' + mod);
   let src = MODULES[mod];
+  const curQs = new URLSearchParams(location.search);
   if (mod === 'search') {
-    const curQs = new URLSearchParams(location.search);
     const pass = new URLSearchParams({ embed: '1' });
     let cleanedParent = false;
-    ['at', 'q', 't2', 'dist', 'lang'].forEach(k => {
+    ['at', 'q', 't2', 'dist', 'lang', 'alias', 'pane', 'ed'].forEach(k => {
       if (!curQs.has(k)) return;
       let val = curQs.get(k);
       if (k === 'q') {
@@ -214,6 +227,12 @@ function ensureLoaded(mod) {
       } catch (e) {}
     }
     src = './search.html?' + pass.toString();
+  } else if (mod === 'map') {
+    const pass = new URLSearchParams({ embed: '1' });
+    ['mode', 'site', 'garden', 'macro'].forEach(k => {
+      if (curQs.has(k)) pass.set(k, curQs.get(k));
+    });
+    src = './holdings_map.html?' + pass.toString();
   }
   fr.src = src;
   fr.addEventListener('load', () => {
@@ -222,13 +241,41 @@ function ensureLoaded(mod) {
       PENDING_SHELF_ED = null;
       fr.contentWindow.postMessage({ type: 'openShelfEdition', ed_id: ed }, '*');
     }
+    if (mod === 'search' && PENDING_ENTITY_SEARCH) {
+      const req = PENDING_ENTITY_SEARCH;
+      PENDING_ENTITY_SEARCH = null;
+      fr.contentWindow.postMessage({ type: 'runEntitySearch', ...req }, '*');
+    }
+    if (mod === 'search' && PENDING_ENTITY_PANE) {
+      PENDING_ENTITY_PANE = false;
+      fr.contentWindow.postMessage({ type: 'openEntityPane' }, '*');
+    }
+    if (mod === 'map' && PENDING_GARDEN_SITE) {
+      const siteId = PENDING_GARDEN_SITE;
+      PENDING_GARDEN_SITE = null;
+      fr.contentWindow.postMessage({ type: 'openGardenPlace', site_id: siteId }, '*');
+    }
+    if (mod === 'map' && PENDING_MACRO_PLACE) {
+      const placeId = PENDING_MACRO_PLACE;
+      PENDING_MACRO_PLACE = null;
+      fr.contentWindow.postMessage({ type: 'openMacroPlace', place_id: placeId }, '*');
+    }
   }, { once: true });
   LOADED[mod] = true;
 }
 
-function switchModule(mod, keepQuery) {
+function switchModule(mod, keepQuery, opts = {}) {
   if (!MODULES[mod]) return;
   CUR_MOD = mod;
+  const wasLoaded = LOADED[mod];
+  if (mod === 'search' && opts.pane === 'entity') {
+    if (wasLoaded) {
+      const sf = document.getElementById('frame-search');
+      if (sf && sf.contentWindow) sf.contentWindow.postMessage({ type: 'openEntityPane' }, '*');
+    } else {
+      PENDING_ENTITY_PANE = true;
+    }
+  }
   ensureLoaded(mod);
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
   document.querySelectorAll('.mod-frame').forEach(f => f.classList.toggle('active', f.id === 'frame-' + mod));
@@ -238,8 +285,11 @@ function switchModule(mod, keepQuery) {
     if (mod === 'map') {
       u.searchParams.delete('at');
       u.searchParams.set('tab', 'map');
+    } else if (mod === 'search') {
+      u.searchParams.set('tab', 'search');
     } else {
       u.searchParams.delete('tab');
+      u.searchParams.delete('at');
     }
     history.replaceState(null, '', u.toString());
   }
@@ -253,7 +303,7 @@ function switchModule(mod, keepQuery) {
 window.addEventListener('message', (ev) => {
   if (!ev.data) return;
   if (ev.data.type === 'switchModule' && MODULES[ev.data.module]) {
-    switchModule(ev.data.module);
+    switchModule(ev.data.module, false, { pane: ev.data.pane });
   } else if (ev.data.type === 'syncSearchUrl') {
     try {
       const u = new URL(location.href);
@@ -278,6 +328,33 @@ window.addEventListener('message', (ev) => {
     } else {
       PENDING_SHELF_ED = ev.data.ed_id;
     }
+  } else if (ev.data.type === 'runEntitySearch' && ev.data.q) {
+    const wasLoaded = LOADED.search;
+    switchModule('search');
+    const sf = document.getElementById('frame-search');
+    if (wasLoaded && sf.contentWindow) {
+      sf.contentWindow.postMessage({ type: 'runEntitySearch', q: ev.data.q, expandAliases: Boolean(ev.data.expandAliases) }, '*');
+    } else {
+      PENDING_ENTITY_SEARCH = { q: ev.data.q, expandAliases: Boolean(ev.data.expandAliases) };
+    }
+  } else if (ev.data.type === 'openGardenPlace' && ev.data.site_id) {
+    const wasLoaded = LOADED.map;
+    switchModule('map');
+    const mf = document.getElementById('frame-map');
+    if (wasLoaded && mf.contentWindow) {
+      mf.contentWindow.postMessage({ type: 'openGardenPlace', site_id: ev.data.site_id }, '*');
+    } else {
+      PENDING_GARDEN_SITE = ev.data.site_id;
+    }
+  } else if (ev.data.type === 'openMacroPlace' && ev.data.place_id) {
+    const wasLoaded = LOADED.map;
+    switchModule('map');
+    const mf = document.getElementById('frame-map');
+    if (wasLoaded && mf.contentWindow) {
+      mf.contentWindow.postMessage({ type: 'openMacroPlace', place_id: ev.data.place_id }, '*');
+    } else {
+      PENDING_MACRO_PLACE = ev.data.place_id;
+    }
   }
 });
 
@@ -287,7 +364,9 @@ window.addEventListener('message', (ev) => {
     document.getElementById('pinLabel').textContent = '自动隐藏';
   }
   const qs = new URLSearchParams(location.search);
-  const startMod = (qs.has('at') || qs.has('q')) ? 'search' : (qs.get('tab') === 'map' ? 'map' : 'search');
+  const startMod = (qs.has('at') || qs.has('q') || qs.has('t2') || qs.get('tab') === 'search')
+    ? 'search'
+    : ((qs.get('tab') === 'map' || qs.has('mode') || qs.has('site') || qs.has('garden') || qs.has('macro')) ? 'map' : 'home');
   switchModule(startMod, true);
 })();
 </script>

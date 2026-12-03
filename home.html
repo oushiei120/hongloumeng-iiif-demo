@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>红楼梦古籍善本对校 · 潇湘竹影门户</title>
+<meta name="description" content="清代《红楼梦》早期钞本与原刻影印多版本对校系统门户。" />
+<link rel="icon" href="data:," />
+<script src="./edition_info.js"></script>
+<script src="./meadow_bamboo.js"></script>
+<style>
+  :root {
+    --paper: #f6f2e8;
+    --paper-pure: #fbf9f4;
+    --ink: #1a1715;
+    --ink-2: #4a433b;
+    --ink-3: #786e62;
+    --cinnabar: #a6342a;
+    --celadon: #2b5444;
+    --gold: #9a6b21;
+    --rule: rgba(38, 32, 25, 0.12);
+    --serif: "Source Han Serif TC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "Hiragino Mincho ProN", Georgia, serif;
+    --kai: "Kaiti SC", "STKaiti", "BiauKai", "Yu Mincho", var(--serif);
+    --sans: "Noto Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Hiragino Sans", "PingFang SC", -apple-system, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); }
+  body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(166, 52, 42, 0.16); color: var(--ink); }
+  button { font: inherit; cursor: pointer; }
+  a { color: inherit; }
+
+  /* ==================== SCREEN 1: POETIC COURTYARD & JADE CHIMES ==================== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #ebe5d5;
+    border-bottom: 1px solid var(--rule);
+    --h-ink: #181512;
+    --h-ink-2: #3e3830;
+    --h-ink-3: #665d52;
+    --h-glass: rgba(250, 247, 239, 0.68);
+    --h-glass-border: rgba(38, 32, 25, 0.13);
+    /* Jade Plaque Tokens (莹润如酥 · 灿若明霞) */
+    --jade-top: rgba(252, 250, 243, 0.90);
+    --jade-btm: rgba(226, 235, 224, 0.86);
+    --jade-edge: rgba(126, 146, 128, 0.48);
+    --jade-inner: rgba(166, 52, 42, 0.24);
+    --jade-text: #1f1b17;
+    --jade-sub: #574e43;
+    --jade-seal: #9e2f25;
+    --cord-color: #982d24;
+    transition: color 0.35s var(--ease);
+  }
+
+  .hero[data-mood="night"] {
+    background: #101922;
+    --h-ink: #f2ede3;
+    --h-ink-2: #cbd5da;
+    --h-ink-3: #95a7b0;
+    --h-glass: rgba(15, 25, 34, 0.62);
+    --h-glass-border: rgba(220, 235, 242, 0.16);
+    --jade-top: rgba(235, 242, 238, 0.90);
+    --jade-btm: rgba(198, 216, 210, 0.86);
+    --jade-edge: rgba(210, 230, 224, 0.52);
+    --jade-inner: rgba(166, 52, 42, 0.28);
+    --jade-text: #162024;
+    --jade-sub: #3e4e52;
+    --jade-seal: #9b2c23;
+    --cord-color: #b84339;
+  }
+
+  .scene-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .scene-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Minimalist Top Bar */
+  .top-nav {
+    position: relative;
+    z-index: 4;
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--h-ink);
+  }
+  .seal-stamp {
+    width: 26px; height: 26px;
+    border-radius: 2px;
+    background: var(--cinnabar);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+  }
+  .brand-cn {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-bar {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--h-glass);
+    border: 1px solid var(--h-glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .pill-btn {
+    border: none;
+    background: transparent;
+    color: var(--h-ink-2);
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    transition: all 0.18s;
+  }
+  .pill-btn:hover { color: var(--h-ink); }
+  .pill-btn.active {
+    background: var(--h-ink);
+    color: var(--paper-pure);
+    font-weight: 500;
+  }
+  .hero[data-mood="night"] .pill-btn.active {
+    background: #e9e2d4;
+    color: #121c24;
+  }
+
+  .chime-audio-btn {
+    border: 1px solid var(--h-glass-border);
+    background: var(--h-glass);
+    color: var(--h-ink-2);
+    font-size: 11.5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    letter-spacing: 0.04em;
+    transition: all 0.18s;
+  }
+  .chime-audio-btn:hover { color: var(--h-ink); }
+  .chime-audio-btn.muted { opacity: 0.58; }
+
+  /* Center Stage: Left Minimalist Intro + Right/Center Hanging Jade Chimes */
+  .hero-stage {
+    position: relative;
+    z-index: 3;
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px 36px 24px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(280px, 410px) 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .hero-intro {
+    padding: 16px 0;
+  }
+  .intro-kicker {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--cinnabar);
+    margin-bottom: 14px;
+  }
+  .hero[data-mood="night"] .intro-kicker { color: #e8847a; }
+
+  .hero-title {
+    margin: 0 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+    font-weight: 700;
+    line-height: 1.26;
+    letter-spacing: 0.10em;
+    color: var(--h-ink);
+  }
+  .hero-desc {
+    margin: 0 0 26px;
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 2.0;
+    letter-spacing: 0.05em;
+    color: var(--h-ink-2);
+    max-width: 370px;
+  }
+  .editions-anchor {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.10em;
+    color: var(--h-ink-2);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--h-glass-border);
+    transition: color 0.18s, border-color 0.18s;
+  }
+  .editions-anchor:hover {
+    color: var(--cinnabar);
+    border-color: var(--cinnabar);
+  }
+  .hero[data-mood="night"] .editions-anchor:hover {
+    color: #f0b884;
+    border-color: #f0b884;
+  }
+
+  /* ==================== HANGING TONGLING BAOYU JADE CHIMES ==================== */
+  .chime-rack-wrap {
+    position: relative;
+    height: 520px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    user-select: none;
+  }
+
+  /* Overhanging slender Xiaoxiang bamboo branch from which the jade plaques hang */
+  .eave-branch-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .chime-rack {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 12px;
+  }
+
+  .chime-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0px;
+    will-change: transform;
+  }
+
+  /* Silk tie loop wrapped around the bamboo branch */
+  .branch-tie {
+    width: 6px;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--cord-color);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    margin-bottom: -1px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  /* Ripple ring on touch ("灿若明霞" aura) */
+  .chime-aura {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 130px;
+    height: 190px;
+    transform: translate(-50%, -50%) scale(0.85);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242, 168, 138, 0.36) 0%, rgba(242, 168, 138, 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.45s ease;
+  }
+  .chime-slot.ringing .chime-aura {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+
+  /* Braided Silk Cord (五色/绛红丝绦) */
+  .silk-cord {
+    width: 1.8px;
+    background: linear-gradient(180deg, rgba(120, 40, 32, 0.55) 0%, var(--cord-color) 100%);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .silk-knot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #df685a, #8d2219);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    margin-bottom: -2px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  /* Tongling Baoyu Plaque (通灵宝玉图式子冈玉牌) */
+  .jade-plaque {
+    position: relative;
+    width: 122px;
+    padding: 15px 11px 14px;
+    text-decoration: none;
+    color: var(--jade-text);
+    background: linear-gradient(165deg, var(--jade-top) 0%, var(--jade-btm) 100%);
+    border: 1.2px solid var(--jade-edge);
+    /* Classic Qing Zigang / Ruyi-lobed jade plaque silhouette */
+    border-radius: 20px 20px 13px 13px;
+    box-shadow:
+      0 12px 30px rgba(18, 26, 20, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -4px 12px rgba(150, 175, 156, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.28s var(--ease), border-color 0.28s;
+  }
+
+  /* Primary #1 Plaque (诸本对校 · 对比系统) subtly warmer明霞玉色 & slightly taller */
+  .chime-slot.is-primary .jade-plaque {
+    width: 130px;
+    padding: 17px 12px 16px;
+    background: linear-gradient(165deg, rgba(254, 250, 242, 0.94) 0%, rgba(238, 232, 216, 0.90) 100%);
+    border-color: rgba(166, 52, 42, 0.42);
+    box-shadow:
+      0 14px 34px rgba(24, 22, 16, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -4px 14px rgba(198, 152, 126, 0.18);
+  }
+
+  .jade-plaque:hover,
+  .chime-slot.ringing .jade-plaque {
+    border-color: rgba(166, 52, 42, 0.65);
+    box-shadow:
+      0 16px 38px rgba(166, 52, 42, 0.18),
+      inset 0 1px 2px rgba(255, 255, 255, 0.95),
+      inset 0 0 18px rgba(244, 188, 162, 0.26);
+  }
+
+  /* Inner incised hairline frame (仿玉牌阴刻内框) */
+  .jade-plaque::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--jade-inner);
+    border-radius: 15px 15px 9px 9px;
+    pointer-events: none;
+  }
+
+  /* Top Ruyi cloud crown & perforation eyelet (如意云头穿孔) */
+  .jade-crown {
+    width: 58px;
+    height: 14px;
+    margin-bottom: 5px;
+    color: var(--jade-seal);
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+
+  /* Top 4-character seal header (仿第8回「玉寶靈通」四字横额，右起或古雅题额) */
+  .jade-header-4 {
+    font-family: var(--serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    color: var(--jade-seal);
+    border-bottom: 1px solid rgba(166, 52, 42, 0.20);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    width: 88%;
+    text-align: center;
+  }
+
+  /* Center body: Main vertical title + Flanking 2-column 4-char inscriptions (仿「莫失莫忘 · 仙壽恆昌」) */
+  .jade-body {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 126px;
+  }
+  .jade-col-side {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--kai);
+    font-size: 11px;
+    letter-spacing: 0.20em;
+    color: var(--jade-sub);
+    line-height: 1.2;
+  }
+  .jade-col-main {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--jade-text);
+    line-height: 1.2;
+    padding: 2px 3px;
+  }
+  .chime-slot.is-primary .jade-col-main {
+    font-size: 19.5px;
+    color: #892219;
+  }
+
+  /* Bottom Silk Tassel (垂穗流苏，带二阶物理摆角) */
+  .tassel-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0%;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .tassel-bead {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cord-color);
+    margin-top: -1px;
+  }
+  .tassel-threads {
+    width: 8px;
+    height: 44px;
+    background: linear-gradient(180deg, var(--cord-color) 0%, rgba(166, 52, 42, 0.68) 72%, rgba(166, 52, 42, 0) 100%);
+    clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* ==================== PAINTING INSCRIPTION (画上竖排原典题诗) ==================== */
+  .hero-bottom-bar {
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 4px 36px 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .painting-colophon {
+    position: absolute;
+    left: 29.8%;
+    top: 15.2%;
+    z-index: 3;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 2px;
+    background: transparent;
+    border: none;
+    color: var(--h-ink);
+    cursor: pointer;
+    opacity: 0.88;
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .painting-colophon:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  .painting-colophon.switching {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  .colophon-verses {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--kai);
+    font-size: 15.5px;
+    line-height: 1.48;
+    letter-spacing: 0.20em;
+    color: var(--h-ink);
+    text-shadow: 0 1px 10px rgba(246, 242, 232, 0.72);
+  }
+  .hero[data-mood="night"] .colophon-verses {
+    text-shadow: 0 1px 12px rgba(10, 18, 26, 0.88);
+  }
+  .colophon-sign {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--h-ink-2);
+    text-shadow: 0 1px 8px rgba(246, 242, 232, 0.65);
+  }
+  .hero[data-mood="night"] .colophon-sign {
+    text-shadow: 0 1px 10px rgba(10, 18, 26, 0.85);
+  }
+  .colophon-seal {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 27px;
+    border: 1.1px solid var(--cinnabar);
+    border-radius: 2px;
+    color: var(--cinnabar);
+    font-family: var(--serif);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1px;
+    padding-top: 1px;
+    background: rgba(166, 52, 42, 0.06);
+  }
+  .hero[data-mood="night"] .colophon-seal {
+    border-color: #df6458;
+    color: #f08277;
+  }
+
+  /* ==================== SCREEN 2: MINIMALIST TWELVE EDITIONS LEDGER ==================== */
+  .editions-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 68px 36px 76px;
+  }
+  .ed-sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 8px;
+  }
+  .ed-sec-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .ed-sec-summary {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+
+  .ed-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+  }
+  .ed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 4px;
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .ed-row-main {
+    min-width: 0;
+    flex: 1;
+  }
+  .ed-row-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .ed-idx {
+    font-family: var(--serif);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .ed-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+  .ed-dot {
+    font-size: 10.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .ed-dot.searchable {
+    color: var(--celadon);
+    background: rgba(43, 84, 68, 0.09);
+    border: 1px solid rgba(43, 84, 68, 0.22);
+  }
+  .ed-dot.shelf {
+    color: var(--gold);
+    background: rgba(154, 107, 33, 0.09);
+    border: 1px solid rgba(154, 107, 33, 0.22);
+  }
+  .ed-dot.pending {
+    color: var(--ink-3);
+    background: rgba(120, 110, 98, 0.09);
+    border: 1px solid rgba(120, 110, 98, 0.20);
+  }
+  .ed-meta {
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ed-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    font-size: 12.5px;
+  }
+  .ed-act-bib {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ed-act-bib:hover { color: var(--cinnabar); }
+  .ed-act-open {
+    font-family: var(--serif);
+    font-weight: 600;
+    color: var(--cinnabar);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .ed-act-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .minimal-foot {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 36px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .minimal-foot a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .minimal-foot a:hover { color: var(--cinnabar); }
+
+  @media (max-width: 1120px) {
+    .painting-colophon {
+      position: relative;
+      left: auto;
+      top: auto;
+      writing-mode: horizontal-tb;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--h-glass);
+      border: 1px solid var(--h-glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .colophon-verses { flex-direction: row; flex-wrap: wrap; gap: 8px; font-size: 13.5px; letter-spacing: 0.08em; text-shadow: none; }
+    .colophon-sign { margin-top: 0; text-shadow: none; }
+    .colophon-seal { writing-mode: horizontal-tb; width: auto; height: auto; padding: 1px 4px; }
+  }
+
+  @media (max-width: 1024px) {
+    .hero-stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .chime-rack-wrap { height: 430px; }
+    .ed-list { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 720px) {
+    .top-nav { padding: 14px 18px; flex-wrap: wrap; gap: 8px; }
+    .hero-stage { padding: 6px 14px 16px; }
+    .hero-desc { font-size: 14px; line-height: 1.85; margin-bottom: 14px; }
+    .chime-rack-wrap { height: 360px; }
+    .chime-rack { padding: 0 2px; gap: 4px; }
+    .jade-plaque, .chime-slot.is-primary .jade-plaque {
+      width: 80px;
+      padding: 11px 5px 10px;
+      border-radius: 14px 14px 9px 9px;
+    }
+    .jade-crown { width: 42px; height: 11px; margin-bottom: 4px; }
+    .jade-header-4 { font-size: 8.5px; letter-spacing: 0.08em; padding-left: 0.08em; margin-bottom: 7px; }
+    .jade-body { min-height: 98px; gap: 3px; }
+    .jade-col-main, .chime-slot.is-primary .jade-col-main { font-size: 14.5px; letter-spacing: 0.14em; }
+    .jade-col-side { font-size: 9px; letter-spacing: 0.10em; }
+    .hero-bottom-bar { padding: 6px 14px 16px; }
+    .editions-section { padding: 48px 18px 52px; }
+    .minimal-foot { padding: 0 18px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SCREEN 1: XIAOXIANG BAMBOO + HANGING JADE CHIMES ==================== -->
+<section class="hero" id="heroSection" data-mood="dawn">
+  <div class="scene-wrap" aria-hidden="true">
+    <canvas class="scene-canvas" id="xiaoxiangCanvas"></canvas>
+  </div>
+
+  <header class="top-nav">
+    <a class="brand-lockup" href="#heroSection">
+      <span class="seal-stamp">石頭</span>
+      <span class="brand-cn" data-i18n="brandTitle">紅樓夢古籍善本對校</span>
+    </a>
+
+    <div class="nav-controls">
+      <div class="pill-bar" role="group" aria-label="四时天光">
+        <button type="button" class="pill-btn active" data-mood-btn="dawn" onclick="switchMood('dawn')" data-i18n="moodDawn">曉霧</button>
+        <button type="button" class="pill-btn" data-mood-btn="day" onclick="switchMood('day')" data-i18n="moodDay">晴晝</button>
+        <button type="button" class="pill-btn" data-mood-btn="dusk" onclick="switchMood('dusk')" data-i18n="moodDusk">暮靄</button>
+        <button type="button" class="pill-btn" data-mood-btn="night" onclick="switchMood('night')" data-i18n="moodNight">夜闌</button>
+      </div>
+
+      <button type="button" class="chime-audio-btn" id="audioToggleBtn" onclick="toggleChimeSound()" title="开关玉佩轻响" data-i18n="soundOn">玉音 · 開</button>
+
+      <div class="pill-bar" role="group" aria-label="语言">
+        <button type="button" class="pill-btn active" id="langZhBtn" onclick="setPortalLang('zh')">中文</button>
+        <button type="button" class="pill-btn" id="langJaBtn" onclick="setPortalLang('ja')">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero-stage">
+    <!-- Left: Minimalist Main Introduction -->
+    <div class="hero-intro" data-keep-out="hero">
+      <div class="intro-kicker" data-i18n="kicker">瀟湘竹影 · 清代鈔本數位人文</div>
+      <h1 class="hero-title" data-i18n-html="heroTitle">披圖見真本，<br>展卷對朱墨。</h1>
+      <p class="hero-desc" data-i18n-html="heroDesc">
+        匯聚甲戌、己卯、庚辰、戚序、舒序、夢稿、鄭藏等清代早期鈔本與原刊影印原葉，以單字像素定位、諸本並觀、人物地方參照關係及庋藏輿圖三圖志，呈顯古鈔本朱墨真跡。
+      </p>
+      <a class="editions-anchor" href="#editionsSection" data-i18n="edAnchor">十二善本收存情況 ↓</a>
+    </div>
+
+    <!-- Right/Center: Hanging Tongling Baoyu Jade Plaques on Leafy Xiaoxiang Bamboo Branch -->
+    <div class="chime-rack-wrap" id="chimeRackWrap" aria-label="功能区通灵玉牌">
+      <!-- Slender overhanging Xiaoxiang bamboo branch with double-ring nodes & 个-shaped leaf clusters -->
+      <svg class="eave-branch-svg" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Main tapering green bamboo branch -->
+        <path d="M 825,7 Q 540,15 315,24 Q 135,31 12,44" fill="none" stroke="rgba(36,64,48,0.82)" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M 825,5.5 Q 540,13.5 315,22.5 Q 135,29.5 12,42.5" fill="none" stroke="rgba(138,176,144,0.38)" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- Fine side bamboo twigs -->
+        <path d="M 468,17 Q 422,7 382,4" fill="none" stroke="rgba(42,70,54,0.62)" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M 162,33 Q 112,24 72,22" fill="none" stroke="rgba(42,70,54,0.56)" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Authentic double-ring bamboo joints (双钩竹节) -->
+        <g stroke="rgba(22,40,30,0.82)" stroke-width="1.8" stroke-linecap="round">
+          <line x1="654" y1="7" x2="655" y2="15"/><line x1="658" y1="7" x2="659" y2="15"/>
+          <line x1="468" y1="13" x2="469" y2="21"/><line x1="472" y1="13" x2="473" y2="21"/>
+          <line x1="286" y1="21" x2="287" y2="29"/><line x1="290" y1="21" x2="291" y2="29"/>
+          <line x1="160" y1="29" x2="161" y2="36"/>
+        </g>
+        <!-- Painterly 个-shaped bamboo leaf clusters along the branch -->
+        <g fill="rgba(44,78,58,0.78)">
+          <!-- Left tip cluster -->
+          <path d="M 18,43 Q -4,52 -20,66 Q -2,57 18,43 Z"/>
+          <path d="M 18,43 Q 6,58 -2,75 Q 12,60 18,43 Z"/>
+          <path d="M 22,42 Q 24,57 22,72 Q 29,56 22,42 Z"/>
+          <!-- Twig cluster 1 (x~72) -->
+          <path d="M 74,22 Q 52,28 38,40 Q 58,33 74,22 Z"/>
+          <path d="M 74,22 Q 66,36 62,50 Q 73,37 74,22 Z"/>
+          <!-- Twig cluster 2 (x~382) -->
+          <path d="M 384,4 Q 360,10 344,21 Q 366,14 384,4 Z"/>
+          <path d="M 384,4 Q 375,18 372,32 Q 383,19 384,4 Z"/>
+          <path d="M 388,5 Q 395,18 402,29 Q 398,15 388,5 Z"/>
+        </g>
+      </svg>
+
+      <nav class="chime-rack" id="chimeRack">
+        <!-- Plaque 1: Multi-Edition Comparison System (Primary) -->
+        <div class="chime-slot is-primary" data-chime-idx="0" style="margin-top: 33px;">
+          <div class="chime-aura"></div>
+          <span class="branch-tie"></span>
+          <div class="silk-cord" style="height: 52px;"></div>
+          <div class="silk-knot"></div>
+          <a class="jade-plaque" id="plaqueSearch" href="./index.html?tab=search" onclick="return navModule(event, 'search')">
+            <svg class="jade-crown" viewBox="0 0 64 16" fill="none" aria-hidden="true">
+              <path d="M6 14 C12 14, 15 5, 23 5 C26 5, 28 8, 32 8 C36 8, 38 5, 41 5 C49 5, 52 14, 58 14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+              <circle cx="32" cy="8.5" r="2.7" stroke="currentColor" stroke-width="1.2" fill="rgba(210,205,192,0.35)"/>
+            </svg>
+            <span class="jade-header-4" data-i18n="p1Head">諸本對校</span>
+            <span class="jade-body">
+              <span class="jade-col-side" data-i18n="p1Right">單字尋蹤</span>
+              <span class="jade-col-main" data-i18n="p1Main">對比系統</span>
+              <span class="jade-col-side" data-i18n="p1Left">七本並觀</span>
+            </span>
+          </a>
+          <div class="tassel-wrap">
+            <span class="tassel-bead"></span>
+            <span class="tassel-threads"></span>
+          </div>
+        </div>
+
+        <!-- Plaque 2: Entity & Place Reference Directory -->
+        <div class="chime-slot" data-chime-idx="1" style="margin-top: 22px;">
+          <div class="chime-aura"></div>
+          <span class="branch-tie"></span>
+          <div class="silk-cord" style="height: 84px;"></div>
+          <div class="silk-knot"></div>
+          <a class="jade-plaque" id="plaqueEntity" href="./index.html?tab=search&pane=entity" onclick="return navModule(event, 'search', { pane: 'entity' })">
+            <svg class="jade-crown" viewBox="0 0 64 16" fill="none" aria-hidden="true">
+              <path d="M6 14 C12 14, 15 5, 23 5 C26 5, 28 8, 32 8 C36 8, 38 5, 41 5 C49 5, 52 14, 58 14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+              <circle cx="32" cy="8.5" r="2.7" stroke="currentColor" stroke-width="1.2" fill="rgba(210,205,192,0.35)"/>
+            </svg>
+            <span class="jade-header-4" data-i18n="p2Head">人物地方</span>
+            <span class="jade-body">
+              <span class="jade-col-side" data-i18n="p2Right">百七十人</span>
+              <span class="jade-col-main" data-i18n="p2Main">參照關係</span>
+              <span class="jade-col-side" data-i18n="p2Left">別稱聯檢</span>
+            </span>
+          </a>
+          <div class="tassel-wrap">
+            <span class="tassel-bead"></span>
+            <span class="tassel-threads"></span>
+          </div>
+        </div>
+
+        <!-- Plaque 3: Holdings, Historical Geo & Garden Tri-Atlas -->
+        <div class="chime-slot" data-chime-idx="2" style="margin-top: 12px;">
+          <div class="chime-aura"></div>
+          <span class="branch-tie"></span>
+          <div class="silk-cord" style="height: 64px;"></div>
+          <div class="silk-knot"></div>
+          <a class="jade-plaque" id="plaqueMap" href="./index.html?tab=map" onclick="return navModule(event, 'map')">
+            <svg class="jade-crown" viewBox="0 0 64 16" fill="none" aria-hidden="true">
+              <path d="M6 14 C12 14, 15 5, 23 5 C26 5, 28 8, 32 8 C36 8, 38 5, 41 5 C49 5, 52 14, 58 14" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+              <circle cx="32" cy="8.5" r="2.7" stroke="currentColor" stroke-width="1.2" fill="rgba(210,205,192,0.35)"/>
+            </svg>
+            <span class="jade-header-4" data-i18n="p4Head">庋藏輿圖</span>
+            <span class="jade-body">
+              <span class="jade-col-side" data-i18n="p4Right">十二公藏</span>
+              <span class="jade-col-main" data-i18n="p4Main">三圖志覽</span>
+              <span class="jade-col-side" data-i18n="p4Left">史地園林</span>
+            </span>
+          </a>
+          <div class="tassel-wrap">
+            <span class="tassel-bead"></span>
+            <span class="tassel-threads"></span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Bottom: Classical Original Red Chamber Verse Inscription -->
+  <div class="hero-bottom-bar">
+    <button type="button" class="painting-colophon" id="paintingColophon" onclick="jumpColophonVerse()" title="点击在清代钞本原叶中检阅此句">
+      <span class="colophon-verses" id="colophonVerses">
+        <span>寶鼎茶閒煙尚綠</span>
+        <span>幽窗棋罷指猶涼</span>
+      </span>
+      <span class="colophon-sign">
+        <span id="colophonCite">第十七回 · 瀟湘館聯</span>
+        <span class="colophon-seal" id="colophonSeal">瀟湘</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 2: MINIMALIST TWELVE EDITIONS ==================== -->
+<section class="editions-section" id="editionsSection">
+  <div class="ed-sec-head">
+    <h2 class="ed-sec-title" data-i18n="edSecTitle">早期十二種版本收存情況</h2>
+    <div class="ed-sec-summary" data-i18n="edSecSummary">全文單字可檢 7 種 · 館藏影印在架 4 種 · 原刊待徵集 1 種</div>
+  </div>
+  <div class="ed-list" id="editionsList"></div>
+</section>
+
+<footer class="minimal-foot">
+  <span data-i18n="footCopy">《紅樓夢》古籍善本對校 · 清代鈔本與原刊影印數位檔案</span>
+  <span>
+    <a href="https://hlm-iiif-1305419260.cos.ap-shanghai.myqcloud.com/iiif/3/collection.json" target="_blank" rel="noopener">IIIF v3 Collection</a>
+    &nbsp;·&nbsp;
+    <a href="./data/bibframe.jsonld" target="_blank" rel="noopener">BIBFRAME 2.0</a>
+  </span>
+</footer>
+
+<script>
+  const I18N = {
+    zh: {
+      brandTitle: '紅樓夢古籍善本對校',
+      moodDawn: '曉霧', moodDay: '晴晝', moodDusk: '暮靄', moodNight: '夜闌',
+      soundOn: '玉音 · 開', soundOff: '玉音 · 靜',
+      kicker: '瀟湘竹影 · 清代鈔本數位人文',
+      heroTitle: '披圖見真本，<br>展卷對朱墨。',
+      heroDesc: '匯聚甲戌、己卯、庚辰、戚序、舒序、夢稿、鄭藏等清代早期鈔本與原刊影印原葉，以單字像素定位、諸本並觀、人物地方參照關係及庋藏輿圖三圖志，呈顯古鈔本朱墨真跡。',
+      edAnchor: '十二善本收存情況 ↓',
+      p1Head: '諸本對校', p1Main: '對比系統', p1Right: '單字尋蹤', p1Left: '七本並觀',
+      p2Head: '人物地方', p2Main: '參照關係', p2Right: '百七十人', p2Left: '別稱聯檢',
+      p4Head: '庋藏輿圖', p4Main: '三圖志覽', p4Right: '十二公藏', p4Left: '史地園林',
+      edSecTitle: '早期十二種版本收存情況',
+      edSecSummary: '精選原葉雲端可檢 7 種 · 十二公藏書誌與三圖志全開',
+      stSearch: '可檢索', stShelf: '影印在架', stPending: '待徵集',
+      btnBib: '書誌', btnOpen: '展卷 →',
+      footCopy: '《紅樓夢》古籍善本對校 · 清代鈔本與原刊影印數位檔案'
+    },
+    ja: {
+      brandTitle: '紅楼夢古籍善本対校',
+      moodDawn: '暁霧', moodDay: '晴昼', moodDusk: '暮靄', moodNight: '夜闌',
+      soundOn: '玉音・開', soundOff: '玉音・静',
+      kicker: '瀟湘竹影 ・ 清代古鈔本デジタルアーカイブ',
+      heroTitle: '影印原葉に尋ね、<br>諸本の朱墨を対す。',
+      heroDesc: '甲戌・己卯・庚辰・戚序・舒序・夢稿・鄭蔵など清代早期鈔本と原刊本の影印原葉を集積し、単字座標検索・諸本並観・人物地名参照関係図・所蔵空間三図志により古鈔本の真跡を再現します。',
+      edAnchor: '早期十二種版本の収録状況 ↓',
+      p1Head: '諸本対校', p1Main: '対比検索', p1Right: '単字尋蹤', p1Left: '七本並観',
+      p2Head: '人物地名', p2Main: '参照関係', p2Right: '百七十人', p2Left: '別称検索',
+      p4Head: '庋蔵輿図', p4Main: '三図志覧', p4Right: '十二公蔵', p4Left: '史地園林',
+      edSecTitle: '早期十二種版本の収録状況',
+      edSecSummary: '精選原葉クラウド検索可 7種 ・ 十二館書誌・三図志公開',
+      stSearch: '検索可', stShelf: '影印収蔵', stPending: '未収集',
+      btnBib: '書誌', btnOpen: '開巻 →',
+      footCopy: '『紅楼夢』古籍善本対校 ・ 清代古鈔本・原刊本デジタルアーカイブ'
+    }
+  };
+
+  const MOOD_POEMS = {
+    dawn: {
+      lines: ['寶鼎茶閒煙尚綠', '幽窗棋罷指猶涼'],
+      cite_zh: '第十七回 · 瀟湘館聯',
+      cite_ja: '第十七回・瀟湘館聯',
+      seal: '瀟湘',
+      query: '宝鼎茶闲烟尚绿，幽窗棋罢指犹凉',
+      tip_zh: '點擊在清代鈔本原葉中檢閱此聯',
+      tip_ja: 'クリックして清代古鈔本原葉でこの対聯を検索'
+    },
+    day: {
+      lines: ['竿竿青欲滴', '個個綠生涼', '莫搖清碎影', '好夢晝初長'],
+      cite_zh: '第十八回 · 有鳳來儀',
+      cite_ja: '第十八回・有鳳来儀',
+      seal: '有鳳',
+      query: '竿竿青欲滴，个个绿生凉',
+      tip_zh: '點擊在清代鈔本原葉中檢閱此詩',
+      tip_ja: 'クリックして清代古鈔本原葉でこの詩を検索'
+    },
+    dusk: {
+      lines: ['閑苔院落門空掩', '斜日欄杆人自憑'],
+      cite_zh: '第七十回 · 桃花行',
+      cite_ja: '第七十回・桃花行',
+      seal: '瀟湘',
+      query: '闲苔院落门空掩，斜日栏杆人自凭',
+      tip_zh: '點擊在清代鈔本原葉中檢閱此句',
+      tip_ja: 'クリックして清代古鈔本原葉でこの詩句を検索'
+    },
+    night: {
+      lines: ['露濃苔更滑', '霜重竹難捫'],
+      cite_zh: '第七十六回 · 中秋夜聯句',
+      cite_ja: '第七十六回・中秋夜聯句',
+      seal: '冷月',
+      query: '露浓苔更滑，霜重竹难扪',
+      tip_zh: '點擊在清代鈔本原葉中檢閱此句',
+      tip_ja: 'クリックして清代古鈔本原葉でこの聯句を検索'
+    }
+  };
+
+  const SEARCHABLE_SET = new Set(['jiaxu', 'jimao', 'gengchen', 'qixu', 'shuxu', 'menggao', 'zheng']);
+  const IS_STATIC_DEMO = location.hostname.endsWith('github.io') || location.pathname.includes('05_');
+  let LANG = localStorage.getItem('hlm_portal_lang') || ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'zh');
+  let CUR_MOOD = 'dawn';
+  let SOUND_ON = localStorage.getItem('hlm_jade_sound') !== '0';
+  let ED_LIST = [];
+  let sceneCtrl = null;
+  let colophonTimer = 0;
+
+  function workbenchUrl(params = {}) {
+    const qs = new URLSearchParams();
+    if (LANG === 'ja') qs.set('lang', 'ja');
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== '') qs.set(k, v);
+    });
+    const s = qs.toString();
+    return s ? `./index.html?${s}` : './index.html';
+  }
+
+  function navModule(ev, module, extra = {}) {
+    if (window.parent && window.parent !== window) {
+      if (ev) ev.preventDefault();
+      window.parent.postMessage({ type: 'switchModule', module, ...extra }, '*');
+      return false;
+    }
+    return true;
+  }
+
+  function openEditionShelf(ev, edId) {
+    if (window.parent && window.parent !== window) {
+      if (ev) ev.preventDefault();
+      window.parent.postMessage({ type: 'openShelfEdition', ed_id: edId }, '*');
+      return false;
+    }
+    return true;
+  }
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+  }
+
+  /* ==================== WEB AUDIO SYNTHESIZED JADE CHIME ("琳琅玉音") ==================== */
+  let audioCtx = null;
+  let lastRingAt = [0, 0, 0, 0];
+  // Pentatonic-celadon jade harmonic frequencies (Gong-Shang-Jue-Zhi high clear register)
+  const JADE_NOTES = [1046.5, 1174.7, 1318.5, 1568.0];
+
+  function unlockAudio() {
+    if (!SOUND_ON) return;
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+  window.addEventListener('pointerdown', unlockAudio, { passive: true });
+
+  function playJadeClink(idx, intensity = 0.5) {
+    if (!SOUND_ON) return;
+    const nowMs = performance.now();
+    if (nowMs - lastRingAt[idx] < 150) return;
+    lastRingAt[idx] = nowMs;
+
+    if (!audioCtx) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      } catch (e) { return; }
+    }
+    if (!audioCtx || audioCtx.state !== 'running') return;
+
+    const t0 = audioCtx.currentTime;
+    const f0 = JADE_NOTES[idx % JADE_NOTES.length] * (0.992 + Math.random() * 0.016);
+    const vol = Math.min(0.085, Math.max(0.015, intensity * 0.065));
+
+    // Jade strike = pure fundamental + clear 2.72x lithophone overtone, crisp exponential decay
+    [
+      { mult: 1.0, gain: vol, dur: 1.35 },
+      { mult: 2.72, gain: vol * 0.36, dur: 0.48 }
+    ].forEach(part => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f0 * part.mult, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(part.gain, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + part.dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + part.dur + 0.02);
+    });
+  }
+
+  function toggleChimeSound() {
+    SOUND_ON = !SOUND_ON;
+    localStorage.setItem('hlm_jade_sound', SOUND_ON ? '1' : '0');
+    if (SOUND_ON) unlockAudio();
+    updateSoundBtn();
+    if (SOUND_ON) playJadeClink(0, 0.55);
+  }
+
+  function updateSoundBtn() {
+    const btn = document.getElementById('audioToggleBtn');
+    if (!btn) return;
+    const t = I18N[LANG];
+    btn.textContent = SOUND_ON ? t.soundOn : t.soundOff;
+    btn.classList.toggle('muted', !SOUND_ON);
+  }
+
+  /* ==================== WEIGHTY, CRITICALLY-DAMPED JADE PLAQUE PHYSICS (沉稳温润，轻触微应) ==================== */
+  function initJadeChimePhysics() {
+    const slots = Array.from(document.querySelectorAll('.chime-slot'));
+    if (!slots.length) return;
+
+    const states = slots.map((el) => ({
+      el,
+      tassel: el.querySelector('.tassel-wrap'),
+      angle: 0,      // radians, 100% still at rest!
+      vel: 0,        // rad/s
+      tAngle: 0,
+      tVel: 0,
+      inside: false,
+      ringTimer: 0
+    }));
+
+    let prevMouse = { x: 0, t: 0, ready: false };
+    let moving = false;
+    let rafId = 0;
+    let lastT = 0;
+
+    function triggerGlow(st) {
+      st.el.classList.add('ringing');
+      clearTimeout(st.ringTimer);
+      st.ringTimer = setTimeout(() => st.el.classList.remove('ringing'), 560);
+    }
+
+    function ensureAnimating() {
+      if (!rafId) {
+        moving = true;
+        lastT = 0;
+        rafId = requestAnimationFrame(stepChimes);
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      let vx = 0;
+      if (prevMouse.ready && now - prevMouse.t < 90) {
+        vx = (e.clientX - prevMouse.x) / Math.max(8, now - prevMouse.t);
+      }
+      prevMouse = { x: e.clientX, t: now, ready: true };
+
+      states.forEach((st, i) => {
+        const plaque = st.el.querySelector('.jade-plaque');
+        const r = plaque.getBoundingClientRect();
+        const hit = e.clientX >= r.left - 4 && e.clientX <= r.right + 4 &&
+                    e.clientY >= r.top - 4 && e.clientY <= r.bottom + 8;
+        if (hit && !st.inside) {
+          st.inside = true;
+          // Gentle, weighty jade touch: max ~2.2 degrees smooth nod, zero violent rocking!
+          const dir = Math.abs(vx) > 0.08 ? -Math.sign(vx) : (e.clientX < (r.left + r.right) / 2 ? -1 : 1);
+          const impulse = Math.min(0.32, Math.max(0.14, Math.abs(vx) * 0.12));
+          st.vel += dir * impulse;
+          st.tVel -= dir * impulse * 1.35;
+          triggerGlow(st);
+          playJadeClink(i, 0.45);
+          ensureAnimating();
+        } else if (!hit) {
+          st.inside = false;
+        }
+      });
+    }, { passive: true });
+
+    slots.forEach((el) => {
+      el.addEventListener('pointerenter', () => unlockAudio(), { passive: true });
+    });
+
+    function stepChimes(ts) {
+      rafId = 0;
+      if (!lastT) lastT = ts;
+      const dt = Math.min(0.035, (ts - lastT) * 0.001) || 0.016;
+      lastT = ts;
+
+      let totalEnergy = 0;
+      const decay = Math.exp(-dt * 5.8); // smooth high damping: settles gracefully in ~0.8s
+      const tDecay = Math.exp(-dt * 4.8);
+
+      for (let i = 0; i < states.length; i++) {
+        const s = states[i];
+        const acc = -24.0 * s.angle;
+        s.vel = (s.vel + acc * dt) * decay;
+        s.angle = Math.max(-0.048, Math.min(0.048, s.angle + s.vel * dt)); // capped at ±2.75°
+
+        const tAcc = (-s.angle * 1.4 - s.tAngle) * 28.0;
+        s.tVel = (s.tVel + tAcc * dt) * tDecay;
+        s.tAngle = Math.max(-0.09, Math.min(0.09, s.tAngle + s.tVel * dt));
+
+        totalEnergy += Math.abs(s.angle) + Math.abs(s.vel) + Math.abs(s.tAngle);
+
+        const deg = (s.angle * 180 / Math.PI).toFixed(2);
+        const tDeg = (s.tAngle * 180 / Math.PI).toFixed(2);
+        s.el.style.transform = Math.abs(s.angle) < 0.0004 ? '' : `rotate(${deg}deg)`;
+        if (s.tassel) s.tassel.style.transform = Math.abs(s.tAngle) < 0.0004 ? '' : `rotate(${tDeg}deg)`;
+      }
+
+      if (totalEnergy > 0.0012 && !document.hidden) {
+        rafId = requestAnimationFrame(stepChimes);
+      } else {
+        moving = false;
+      }
+    }
+  }
+
+  /* ==================== COLOPHON & EDITIONS ==================== */
+  function renderColophon(mood, animate = false) {
+    const p = MOOD_POEMS[mood] || MOOD_POEMS.dawn;
+    const btn = document.getElementById('paintingColophon');
+    const versesEl = document.getElementById('colophonVerses');
+    const citeEl = document.getElementById('colophonCite');
+    const sealEl = document.getElementById('colophonSeal');
+    if (!btn || !versesEl) return;
+
+    const apply = () => {
+      versesEl.innerHTML = p.lines.map(l => `<span>${escHtml(l)}</span>`).join('');
+      citeEl.textContent = LANG === 'ja' ? p.cite_ja : p.cite_zh;
+      sealEl.textContent = p.seal;
+      btn.title = LANG === 'ja' ? p.tip_ja : p.tip_zh;
+    };
+
+    if (!animate) { apply(); return; }
+    clearTimeout(colophonTimer);
+    btn.classList.add('switching');
+    colophonTimer = setTimeout(() => {
+      apply();
+      btn.classList.remove('switching');
+    }, 160);
+  }
+
+  function jumpColophonVerse() {
+    const p = MOOD_POEMS[CUR_MOOD] || MOOD_POEMS.dawn;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'runEntitySearch', q: p.query, expandAliases: false }, '*');
+    } else {
+      location.href = workbenchUrl({ tab: 'search', q: p.query });
+    }
+  }
+
+  function switchMood(mood) {
+    CUR_MOOD = mood;
+    document.querySelectorAll('[data-mood-btn]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mood-btn') === mood);
+    });
+    document.getElementById('heroSection').dataset.mood = mood;
+    if (sceneCtrl) sceneCtrl.setMood(mood);
+    renderColophon(mood, true);
+    localStorage.setItem('hlm_portal_mood', mood);
+  }
+
+  function updatePlaqueLinks() {
+    document.getElementById('plaqueSearch').href = workbenchUrl({ tab: 'search' });
+    document.getElementById('plaqueEntity').href = workbenchUrl({ tab: 'search', pane: 'entity' });
+    document.getElementById('plaqueMap').href = workbenchUrl({ tab: 'map' });
+  }
+
+  function renderEditionsList() {
+    const listEl = document.getElementById('editionsList');
+    if (!listEl || !ED_LIST.length) return;
+    const t = I18N[LANG];
+    const isJa = LANG === 'ja';
+
+    listEl.innerHTML = ED_LIST.map(ed => {
+      const isSearch = SEARCHABLE_SET.has(ed.ed_id);
+      const cls = isSearch ? 'searchable' : (ed.in_local_shelf ? 'shelf' : 'pending');
+      const stTxt = isSearch ? t.stSearch : (ed.in_local_shelf ? t.stShelf : t.stPending);
+      const name = isJa ? (ed.short_name_ja || ed.short_name_zh) : ed.short_name_zh;
+      const repo = isJa ? (ed.repo_short_ja || ed.repository_ja || ed.repo_short_zh) : (ed.repo_short_zh || ed.repository_zh);
+      const date = isJa ? (ed.date_short_ja || ed.date_short_zh) : ed.date_short_zh;
+      const openBtn = isSearch
+        ? `<a class="ed-act-open" href="${escHtml(workbenchUrl({ tab: 'search', ed: ed.ed_id }))}" onclick="return openEditionShelf(event, '${escHtml(ed.ed_id)}')">${escHtml(t.btnOpen)}</a>`
+        : '';
+
+      return `<div class="ed-row">
+        <div class="ed-row-main">
+          <div class="ed-row-top">
+            <span class="ed-idx">${escHtml(ed.id)}</span>
+            <span class="ed-title">${escHtml(name)}</span>
+            <span class="ed-dot ${cls}">${escHtml(stTxt)}</span>
+          </div>
+          <div class="ed-meta">${escHtml(repo)} · ${escHtml(date)} · ${escHtml(isJa ? (ed.lineage_short_ja || ed.lineage_short_zh) : ed.lineage_short_zh)}</div>
+        </div>
+        <div class="ed-row-actions">
+          <button type="button" class="ed-act-bib" onclick="window.HLMEditionInfo && HLMEditionInfo.open('${escHtml(ed.ed_id)}', LANG)">${escHtml(t.btnBib)}</button>
+          ${openBtn}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function setPortalLang(lang) {
+    LANG = lang === 'ja' ? 'ja' : 'zh';
+    localStorage.setItem('hlm_portal_lang', LANG);
+    document.documentElement.lang = LANG === 'ja' ? 'ja' : 'zh-CN';
+    document.getElementById('langZhBtn').classList.toggle('active', LANG === 'zh');
+    document.getElementById('langJaBtn').classList.toggle('active', LANG === 'ja');
+
+    const dict = I18N[LANG];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+
+    updateSoundBtn();
+    updatePlaqueLinks();
+    renderColophon(CUR_MOOD, false);
+    renderEditionsList();
+    if (window.HLMEditionInfo) HLMEditionInfo.setLang(LANG);
+    if (sceneCtrl) setTimeout(() => sceneCtrl.refreshLayout(), 30);
+  }
+
+  async function boot() {
+    const savedMood = localStorage.getItem('hlm_portal_mood');
+    CUR_MOOD = (savedMood && ['dawn', 'day', 'dusk', 'night'].includes(savedMood)) ? savedMood : 'dawn';
+    document.getElementById('heroSection').dataset.mood = CUR_MOOD;
+    document.querySelectorAll('[data-mood-btn]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mood-btn') === CUR_MOOD);
+    });
+
+    if (window.HLMXiaoxiangScene) {
+      sceneCtrl = HLMXiaoxiangScene.mount(document.getElementById('xiaoxiangCanvas'), {
+        host: document.getElementById('heroSection'),
+        mood: CUR_MOOD
+      });
+    }
+
+    initJadeChimePhysics();
+    setPortalLang(LANG);
+
+    try {
+      if (window.HLMEditionInfo) {
+        const d = await HLMEditionInfo.init('./data/editions_metadata.json');
+        if (d && Array.isArray(d.editions) && d.editions.length) {
+          ED_LIST = d.editions;
+        }
+      }
+    } catch (e) {}
+    renderEditionsList();
+  }
+
+  boot();
+</script>
+</body>
+</html>

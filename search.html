@@ -8,6 +8,7 @@
 <script src="./cite.js"></script>
 <script src="./changelog.js"></script>
 <script src="./edition_info.js"></script>
+<script src="./entity_mapper.js"></script>
 <style>
   :root {
     --washi: #f7f4ee;
@@ -439,6 +440,7 @@
   <aside class="drawer" id="leftDrawer">
     <div class="drawer-tabs">
       <button class="dtab active" id="tabSearchBtn" onclick="switchDrawer('search')" data-tx="tabSearch"></button>
+      <button class="dtab" id="tabEntityBtn" onclick="switchDrawer('entity')" data-tx="tabEntity"></button>
       <button class="dtab" id="tabShelfBtn" onclick="switchDrawer('shelf')" data-tx="tabShelf"></button>
     </div>
 
@@ -448,6 +450,7 @@
         <label class="field-label" for="queryInput" data-tx="composerLabel"></label>
         <div class="search-line">
           <input type="text" id="queryInput" spellcheck="false" value="细看形容与众各别，两弯似蹙非蹙罥烟眉" onkeydown="if(event.key==='Enter') executeBatchSearch()" />
+          <button type="button" id="aliasToggleBtn" class="prox-toggle" onclick="toggleAliasMode()" data-tx="aliasToggle"></button>
           <button type="button" id="proxToggleBtn" class="prox-toggle" onclick="toggleProxMode()" data-tx="proxToggle"></button>
         </div>
         <div class="prox-bar" id="proxBar" hidden>
@@ -471,6 +474,8 @@
       </div>
       <div class="apparatus-scroll" id="apparatusList" aria-live="polite"></div>
     </div>
+
+    <div class="pane" id="pane-entity"></div>
 
     <div class="pane" id="pane-shelf">
       <div class="catalog-list" id="catalogList"></div>
@@ -523,7 +528,11 @@ const I18N = {
     pilot: "先行公开示范版",
     help: "使用说明",
     tabSearch: "查句对校",
+    tabEntity: "人物·地方",
     tabShelf: "底本书架（7 种）",
+    aliasToggle: "别称",
+    refBtn: (nm) => `参照関係 · ${nm}`,
+    aliasExpanded: (al) => `已扩展别称同检：${al.join(' · ')}`,
     colAuto: "诸本并观", col2: "双窗对读", col1: "单页细读",
     colAutoTip: "所有命中的底本并排显示",
     col2Tip: "每行两种底本",
@@ -606,7 +615,11 @@ const I18N = {
     pilot: "先行公開パイロット版",
     help: "使い方",
     tabSearch: "本文検索・対校",
+    tabEntity: "人物・地名",
     tabShelf: "底本一覧（7種）",
+    aliasToggle: "別称",
+    refBtn: (nm) => `参照関係 · ${nm}`,
+    aliasExpanded: (al) => `別称展開検索：${al.join(' · ')}`,
     colAuto: "諸本並列", col2: "二窓対照", col1: "一葉精覧",
     colAutoTip: "ヒットした全ての底本を並べて表示",
     col2Tip: "一行に二種ずつ表示",
@@ -698,6 +711,7 @@ let LANG = ['zh', 'ja'].includes(URL_LANG) ? URL_LANG
   : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'zh');
 let BUNDLE = null;
 let PROX_MODE = false;
+let ALIAS_MODE = false;
 let CMAP = {};
 let PAGES_INDEX = {};
 let PAGE_BY_NO = {};
@@ -1470,6 +1484,12 @@ function toggleProxMode(force) {
   }
 }
 
+function toggleAliasMode(force) {
+  ALIAS_MODE = typeof force === 'boolean' ? force : !ALIAS_MODE;
+  const btn = document.getElementById('aliasToggleBtn');
+  if (btn) btn.classList.toggle('on', ALIAS_MODE);
+}
+
 function loadPreset(i) {
   const p = PRESET_QUERIES[i];
   if (!p) return;
@@ -1486,6 +1506,8 @@ function loadPreset(i) {
 
 function switchDrawer(mode) {
   document.getElementById('tabSearchBtn').classList.toggle('active', mode === 'search');
+  const te = document.getElementById('tabEntityBtn');
+  if (te) te.classList.toggle('active', mode === 'entity');
   document.getElementById('tabShelfBtn').classList.toggle('active', mode === 'shelf');
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.getElementById('pane-' + mode).classList.add('active');
@@ -1527,6 +1549,16 @@ document.addEventListener('keydown', (e) => {
 });
 
 let PENDING_SHELF_ED = null;
+let PENDING_ENTITY_SEARCH = null;
+let PENDING_ENTITY_PANE = false;
+
+window.runEntitySearchDirect = function(q, expand) {
+  switchDrawer('search');
+  document.getElementById('queryInput').value = q;
+  toggleProxMode(false);
+  toggleAliasMode(Boolean(expand));
+  if (BUNDLE) executeBatchSearch();
+};
 
 function setupEmbeddedAndResizer() {
   if (new URLSearchParams(location.search).get('embed') === '1') {
@@ -1569,12 +1601,26 @@ function setupEmbeddedAndResizer() {
 setupEmbeddedAndResizer();
 
 window.addEventListener('message', (ev) => {
-  if (!ev.data || ev.data.type !== 'openShelfEdition' || !ev.data.ed_id) return;
-  if (BUNDLE) {
-    const ed = BUNDLE.editions.find(e => e.ed_id === ev.data.ed_id);
-    if (ed) { switchDrawer('shelf'); openBookLeaf(ed.ed_id, ed.first_leaf); }
-  } else {
-    PENDING_SHELF_ED = ev.data.ed_id;
+  if (!ev.data) return;
+  if (ev.data.type === 'openShelfEdition' && ev.data.ed_id) {
+    if (BUNDLE) {
+      const ed = BUNDLE.editions.find(e => e.ed_id === ev.data.ed_id);
+      if (ed) { switchDrawer('shelf'); openBookLeaf(ed.ed_id, ed.first_leaf); }
+    } else {
+      PENDING_SHELF_ED = ev.data.ed_id;
+    }
+  } else if (ev.data.type === 'runEntitySearch' && ev.data.q) {
+    if (BUNDLE) {
+      window.runEntitySearchDirect(ev.data.q, Boolean(ev.data.expandAliases));
+    } else {
+      PENDING_ENTITY_SEARCH = { q: ev.data.q, expandAliases: Boolean(ev.data.expandAliases) };
+    }
+  } else if (ev.data.type === 'openEntityPane') {
+    if (BUNDLE) {
+      switchDrawer('entity');
+    } else {
+      PENDING_ENTITY_PANE = true;
+    }
   }
 });
 
@@ -1590,15 +1636,19 @@ async function boot() {
   applyLangUI();
   applyCols();
   const bibReady = window.HLMEditionInfo ? HLMEditionInfo.init('./data/editions_metadata.json') : Promise.resolve(null);
+  const entReady = window.HLMEntity ? HLMEntity.init('./data/authority_entities.json') : Promise.resolve(null);
   try {
     const res = await fetch('./data/showcase_bundle.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     BUNDLE = await res.json();
-    await bibReady;
+    await Promise.all([bibReady, entReady]);
   } catch (e) {
     LOAD_FAILED = true;
     showLoadError();
     return;
+  }
+  if (window.HLMEntity) {
+    HLMEntity.mountDirectory(document.getElementById('pane-entity'));
   }
 
   const pairs = Array.from(BUNDLE.cmap_pairs || '');  // 按 Unicode 码点切分，避免扩展区汉字代理对错位
@@ -1624,6 +1674,7 @@ async function boot() {
   const q0 = (rawQ0 || '').split(/[\r\n]+/).map(s => s.trim()).find(Boolean) || '';
   const t2_0 = qs.get('t2');
   if (q0) document.getElementById('queryInput').value = q0;
+  if (qs.get('alias') === '1') toggleAliasMode(true);
   if (t2_0) {
     toggleProxMode(true);
     document.getElementById('proxTermInput').value = t2_0;
@@ -1638,8 +1689,21 @@ async function boot() {
   if (window.HLMChangelog) {
     HLMChangelog.init({ url: './data/releases.json', badgeEl: document.getElementById('verBtn'), lang: LANG, isDeepLink: !!at || document.body.classList.contains('is-embedded') });
   }
-  if (PENDING_SHELF_ED) {
-    const ed = BUNDLE.editions.find(e => e.ed_id === PENDING_SHELF_ED);
+  const initPane = qs.get('pane');
+  const initEd = qs.get('ed');
+  if (initPane === 'entity' || PENDING_ENTITY_PANE) {
+    PENDING_ENTITY_PANE = false;
+    switchDrawer('entity');
+  }
+  if (PENDING_ENTITY_SEARCH) {
+    const req = PENDING_ENTITY_SEARCH;
+    PENDING_ENTITY_SEARCH = null;
+    window.runEntitySearchDirect(req.q, req.expandAliases);
+    return;
+  }
+  if (PENDING_SHELF_ED || initEd) {
+    const edKey = PENDING_SHELF_ED || initEd;
+    const ed = BUNDLE.editions.find(e => e.ed_id === edKey);
     PENDING_SHELF_ED = null;
     if (ed) { switchDrawer('shelf'); openBookLeaf(ed.ed_id, ed.first_leaf); return; }
   }
@@ -1730,82 +1794,124 @@ function executeBatchSearch(initial) {
     results.push({ query: `${q1} …(≤${dist}字)… ${t2}`, target_chapter: null, total_hits: total, by_edition: byEd });
   } else {
     const q = q1;
+    const matchedEnt = window.HLMEntity ? HLMEntity.lookupByQuery(q) : null;
+    const expandedTerms = (ALIAS_MODE && matchedEnt && matchedEnt.search_aliases && matchedEnt.search_aliases.length)
+      ? Array.from(new Set([q, ...matchedEnt.search_aliases.filter(Boolean)]))
+      : [q];
+    const isAliasExpanded = expandedTerms.length > 1;
     const byEd = {};
     let anchors = [];
     const qLen = normStr(q).length;
     const fetchMax = qLen >= 5 ? 4 : 3;
-    for (const ed of BUNDLE.editions) {
-      if (!SELECTED_EDS.has(ed.ed_id)) continue;
-      const hs = searchInEdition(ed.ed_id, q, fetchMax);
-      byEd[ed.ed_id] = hs;
-      if (hs.length) anchors.push(...hs);
-    }
 
-    let targetCh = null;
-    if (qLen >= 5 && anchors.length) {
-      const votes = {};
+    if (isAliasExpanded) {
       for (const ed of BUNDLE.editions) {
-        const hs = (byEd[ed.ed_id] || []).filter(h => (h.chapter || 0) > 0 && h.score >= 0.65);
-        if (!hs.length) continue;
-        const topH = hs.reduce((a, b) => b.score > a.score ? b : a);
-        const ck = (topH.chapter === 17 || topH.chapter === 18) ? 17 : topH.chapter;
-        (votes[ck] ||= []).push(topH.score);
+        if (!SELECTED_EDS.has(ed.ed_id)) continue;
+        const rawHits = [];
+        for (const term of expandedTerms) {
+          if (normStr(term).length < 2) continue;
+          const hs = searchInEdition(ed.ed_id, term, fetchMax);
+          hs.forEach(h => {
+            if (term !== q) h.matched_alias = term;
+            rawHits.push(h);
+          });
+        }
+        rawHits.sort((a, b) => (b.score - a.score) || ((a.matched_alias ? 1 : 0) - (b.matched_alias ? 1 : 0)));
+        const dedup = [];
+        const seenPos = new Set();
+        for (const h of rawHits) {
+          const pk = `${h.page_no}:${Math.round((h.region_xywh ? h.region_xywh[1] : 0) / 40)}`;
+          if (seenPos.has(pk)) continue;
+          seenPos.add(pk);
+          dedup.push(h);
+          if (dedup.length >= 3) break;
+        }
+        byEd[ed.ed_id] = dedup;
       }
-      const ranked = Object.entries(votes).sort((a, b) => {
-        const sa = a[1].reduce((x, y) => x + y, 0), sb = b[1].reduce((x, y) => x + y, 0);
-        return (sb - sa) || (b[1].length - a[1].length) || (Math.max(...b[1]) - Math.max(...a[1]));
+      let total = 0;
+      Object.values(byEd).forEach(arr => { total += arr.length; });
+      results.push({
+        query: q,
+        entity_id: matchedEnt ? matchedEnt.id : null,
+        expanded_aliases: expandedTerms,
+        target_chapter: null,
+        total_hits: total,
+        by_edition: byEd
       });
-      if (ranked.length) {
-        const [bestCkStr, bestScores] = ranked[0];
-        const totW = Object.values(votes).flat().reduce((x, y) => x + y, 0);
-        const sumBest = bestScores.reduce((x, y) => x + y, 0);
-        const hiCnt = bestScores.filter(s => s >= 0.75).length;
-        if ((bestScores.length >= 2 && (sumBest >= totW * 0.5 || hiCnt >= 2)) || (ranked.length === 1 && Math.max(...bestScores) >= 0.8)) {
-          targetCh = Number(bestCkStr);
-        }
-      }
-    }
-
-    if (targetCh !== null) {
-      const filteredAnchors = [];
-      for (const ed of BUNDLE.editions) {
-        if (!byEd[ed.ed_id]) continue;
-        const cur = byEd[ed.ed_id];
-        let kept;
-        if (!editionHasChapter(ed.ed_id, targetCh)) {
-          kept = cur.filter(h => h.score >= 0.92).slice(0, 3);
-        } else {
-          const sameCh = cur.filter(h => chaptersCompatible(h.chapter || 0, targetCh));
-          kept = sameCh.length ? sameCh.slice(0, 3) : cur.filter(h => h.score >= 0.92).slice(0, 3);
-        }
-        byEd[ed.ed_id] = kept;
-        filteredAnchors.push(...kept.filter(h => (h.chapter || 0) > 0 && chaptersCompatible(h.chapter || 0, targetCh)));
-      }
-      anchors = filteredAnchors;
     } else {
       for (const ed of BUNDLE.editions) {
-        if (byEd[ed.ed_id]) byEd[ed.ed_id] = byEd[ed.ed_id].slice(0, 3);
+        if (!SELECTED_EDS.has(ed.ed_id)) continue;
+        const hs = searchInEdition(ed.ed_id, q, fetchMax);
+        byEd[ed.ed_id] = hs;
+        if (hs.length) anchors.push(...hs);
       }
-    }
 
-    if (anchors.length && BUNDLE.alignments) {
-      anchors.sort((a, b) => b.score - a.score);
-      for (const ed of BUNDLE.editions) {
-        if (!SELECTED_EDS.has(ed.ed_id) || (byEd[ed.ed_id] && byEd[ed.ed_id].length)) continue;
-        let bestInf = null;
-        for (const anc of anchors) {
-          const inf = inferAlignedHit(anc, ed.ed_id, qLen, targetCh);
-          if (inf && (!bestInf || inf._rank > bestInf._rank)) bestInf = inf;
+      let targetCh = null;
+      if (qLen >= 5 && anchors.length) {
+        const votes = {};
+        for (const ed of BUNDLE.editions) {
+          const hs = (byEd[ed.ed_id] || []).filter(h => (h.chapter || 0) > 0 && h.score >= 0.65);
+          if (!hs.length) continue;
+          const topH = hs.reduce((a, b) => b.score > a.score ? b : a);
+          const ck = (topH.chapter === 17 || topH.chapter === 18) ? 17 : topH.chapter;
+          (votes[ck] ||= []).push(topH.score);
         }
-        if (bestInf) {
-          delete bestInf._rank;
-          byEd[ed.ed_id] = [bestInf];
+        const ranked = Object.entries(votes).sort((a, b) => {
+          const sa = a[1].reduce((x, y) => x + y, 0), sb = b[1].reduce((x, y) => x + y, 0);
+          return (sb - sa) || (b[1].length - a[1].length) || (Math.max(...b[1]) - Math.max(...a[1]));
+        });
+        if (ranked.length) {
+          const [bestCkStr, bestScores] = ranked[0];
+          const totW = Object.values(votes).flat().reduce((x, y) => x + y, 0);
+          const sumBest = bestScores.reduce((x, y) => x + y, 0);
+          const hiCnt = bestScores.filter(s => s >= 0.75).length;
+          if ((bestScores.length >= 2 && (sumBest >= totW * 0.5 || hiCnt >= 2)) || (ranked.length === 1 && Math.max(...bestScores) >= 0.8)) {
+            targetCh = Number(bestCkStr);
+          }
         }
       }
+
+      if (targetCh !== null) {
+        const filteredAnchors = [];
+        for (const ed of BUNDLE.editions) {
+          if (!byEd[ed.ed_id]) continue;
+          const cur = byEd[ed.ed_id];
+          let kept;
+          if (!editionHasChapter(ed.ed_id, targetCh)) {
+            kept = cur.filter(h => h.score >= 0.92).slice(0, 3);
+          } else {
+            const sameCh = cur.filter(h => chaptersCompatible(h.chapter || 0, targetCh));
+            kept = sameCh.length ? sameCh.slice(0, 3) : cur.filter(h => h.score >= 0.92).slice(0, 3);
+          }
+          byEd[ed.ed_id] = kept;
+          filteredAnchors.push(...kept.filter(h => (h.chapter || 0) > 0 && chaptersCompatible(h.chapter || 0, targetCh)));
+        }
+        anchors = filteredAnchors;
+      } else {
+        for (const ed of BUNDLE.editions) {
+          if (byEd[ed.ed_id]) byEd[ed.ed_id] = byEd[ed.ed_id].slice(0, 3);
+        }
+      }
+
+      if (anchors.length && BUNDLE.alignments) {
+        anchors.sort((a, b) => b.score - a.score);
+        for (const ed of BUNDLE.editions) {
+          if (!SELECTED_EDS.has(ed.ed_id) || (byEd[ed.ed_id] && byEd[ed.ed_id].length)) continue;
+          let bestInf = null;
+          for (const anc of anchors) {
+            const inf = inferAlignedHit(anc, ed.ed_id, qLen, targetCh);
+            if (inf && (!bestInf || inf._rank > bestInf._rank)) bestInf = inf;
+          }
+          if (bestInf) {
+            delete bestInf._rank;
+            byEd[ed.ed_id] = [bestInf];
+          }
+        }
+      }
+      let total = 0;
+      Object.values(byEd).forEach(arr => { total += arr.length; });
+      results.push({ query: q, entity_id: matchedEnt ? matchedEnt.id : null, target_chapter: targetCh, total_hits: total, by_edition: byEd });
     }
-    let total = 0;
-    Object.values(byEd).forEach(arr => { total += arr.length; });
-    results.push({ query: q, target_chapter: targetCh, total_hits: total, by_edition: byEd });
   }
   const elapsed = (performance.now() - t0).toFixed(1);
   LAST_RESULTS = { query_count: results.length, elapsed_ms: elapsed, results };
@@ -1833,10 +1939,19 @@ function renderApparatus(data) {
       <button class="link-btn" onclick="exportWebAnnotation()" title="${esc(t.exportAnnoTip)}">JSON-LD</button></span>` : '';
   let html = `<div class="meta-strip"><span>${esc(t.statFmt(data.query_count, directCnt, alignedCnt))}</span>${exportHtml}</div>`;
 
+  const fmtCtx = (s) => (window.HLMEntity && HLMEntity.allData()) ? HLMEntity.annotatePlainText(s || '') : esc(s || '');
+
   data.results.forEach((item, qi) => {
     const eds = BUNDLE.editions.filter(ed => item.by_edition[ed.ed_id]);
     const nHitEd = eds.filter(ed => item.by_edition[ed.ed_id].length).length;
     const idxStr = String(qi + 1).padStart(2, '0');
+    const matchedEnt = window.HLMEntity ? (HLMEntity.get(item.entity_id) || HLMEntity.lookupByQuery(item.query)) : null;
+    const entBtn = matchedEnt
+      ? `<button type="button" class="btn-parallel" style="background:#fcfaf5;color:#9e2a22;border:1px solid rgba(168,50,40,0.36);margin-right:6px;" onclick="HLMEntity.openModal('${esc(matchedEnt.id)}')">${esc(t.refBtn(matchedEnt.name))}</button>`
+      : '';
+    const aliasNote = (item.expanded_aliases && item.expanded_aliases.length > 1)
+      ? `<div style="padding:5px 14px;font-size:11.5px;color:var(--cinnabar);background:rgba(168,50,40,0.05);border-bottom:1px solid rgba(42,35,29,0.08);">${esc(t.aliasExpanded(item.expanded_aliases))}</div>`
+      : '';
 
     html += `<div class="app-entry" id="entry-${qi}">
       <div class="app-head">
@@ -1844,8 +1959,8 @@ function renderApparatus(data) {
           <span class="app-idx">${idxStr}</span>
           <span class="app-qtext" title="${esc(item.query)}">${esc(item.query)}</span>
         </div>
-        ${nHitEd ? `<button class="btn-parallel" onclick="openParallel(${qi})">${esc(t.parallelBtn(nHitEd))}</button>` : ''}
-      </div>`;
+        <div style="display:flex;align-items:center;">${entBtn}${nHitEd ? `<button class="btn-parallel" onclick="openParallel(${qi})">${esc(t.parallelBtn(nHitEd))}</button>` : ''}</div>
+      </div>${aliasNote}`;
 
     if (!nHitEd) {
       html += `<div class="notice" style="padding:11px 14px">${esc(t.noHit)}</div>`;
@@ -1887,7 +2002,8 @@ function renderApparatus(data) {
                 badgeText = t.alignBadge(viaName, h.via_page);
               }
             }
-            badgeHtml = badgeText ? `<span class="rdg-align-badge">${esc(badgeText)}</span>` : '';
+            badgeHtml = (h.matched_alias ? `<span class="rdg-align-badge" style="border-color:rgba(168,50,40,0.42);color:var(--cinnabar);background:rgba(168,50,40,0.06);">別称「${esc(h.matched_alias)}」</span>` : '')
+              + (badgeText ? `<span class="rdg-align-badge">${esc(badgeText)}</span>` : '');
             midHtml = h.char_boxes.map(cb =>
               (isAl || cb.a) ? `<span class="ch-aligned">${esc(cb.c)}</span>`
                 : (cb.v ? `<span class="ch-diff">${esc(cb.c)}</span>` : `<span>${esc(cb.c)}</span>`)
@@ -1904,7 +2020,7 @@ function renderApparatus(data) {
               <span class="wit-folio">${esc(t.folioFmt(h.page_no) + chTag)}</span>
             </td>
             <td class="rdg-text">
-              ${badgeHtml}<span class="ctx">${esc(h.context_left)}</span>${midHtml}<span class="ctx">${esc(h.context_right)}</span>${bxHtml}
+              ${badgeHtml}<span class="ctx">${fmtCtx(h.context_left)}</span>${midHtml}<span class="ctx">${fmtCtx(h.context_right)}</span>${bxHtml}
             </td>
           </tr>`;
         });

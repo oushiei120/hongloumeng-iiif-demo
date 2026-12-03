@@ -1,0 +1,966 @@
+{
+  "@context": {
+    "bf": "http://id.loc.gov/ontologies/bibframe/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "generated_by": "04_古籍IIIF检索台/scripts/export_bibframe.py",
+  "updated": "2026-11-28",
+  "@graph": [
+    {
+      "@id": "urn:hlm:work:hongloumeng",
+      "@type": "bf:Work",
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "紅樓夢",
+        "bf:variantTitle": [
+          "石頭記",
+          "脂硯齋重評石頭記",
+          "情僧錄",
+          "風月寶鑑",
+          "金陵十二釵"
+        ]
+      },
+      "bf:contribution": {
+        "@type": "bf:Contribution",
+        "bf:agent": {
+          "@id": "urn:hlm:agent:caoxueqin",
+          "@type": "bf:Person",
+          "rdfs:label": "曹雪芹"
+        },
+        "bf:role": "author"
+      },
+      "bf:language": {
+        "@id": "http://id.loc.gov/vocabulary/languages/chi"
+      },
+      "dcterms:description": "各版先著录原抄本/原刻本本体书志，再单列本库所据数字化影印底本及本地实际收页；学界存在分歧处并列共识与异说，未查实细目诚实标明待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:jiaxu",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM044"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "jiaxu"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "脂砚斋重评石头记（甲戌抄阅再评本）",
+        "bf:subtitle": "甲戌本"
+      },
+      "rdfs:label": {
+        "zh": "甲戌本",
+        "ja": "甲戌本",
+        "en": "Jiaxu manuscript"
+      },
+      "bf:provisionActivityStatement": "题记甲戌（乾隆十九年，1754）；现存为乾隆年间过录本，过录落年待核实",
+      "bf:extent": "16回：第1–8、13–16、25–28回，装四册",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "早期脂本，现存最古残本之一；与己卯、庚辰同属早期脂本群，具体分支亲疏待异文对勘"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "乾隆竹纸；朱墨两色；双行夹批、眉批、侧批、回前/回后总批，卷首《凡例》；确切行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "现存各回非后人配补；叶次内有无钞补换叶待核实"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/jiaxu/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:jiaxu",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 519 pages; 11–499（纯清代原叶 489 叶）",
+        "rdfs:comment": "本库采用黑白二值全本影印（519 页，含 16 回全）；已剔除 p.1–10 现代扉页/缘起及 p.500–519 胡适现代跋文与尾页，留纯清代原叶 489 叶，全本已建看典 v2 单字索引（公开示范版收第 1–3 回）。注意区分网盘另存之 1961 胡适彩色影印仅存下册本。"
+      },
+      "bf:otherEdition": [
+        "1961 台北商务印书馆（胡适藏本）",
+        "1975 上海人民出版社",
+        "2005 沈阳出版社",
+        "上博藏本近年仿真影印（版次待核实）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:jiaxu",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:jiaxu"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:jiaxu",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "上海博物馆",
+          "ja": "上海博物館（2005年購入収蔵）",
+          "en": "Shanghai Museum"
+        }
+      },
+      "bf:immediateAcquisition": "清代刘铨福旧藏；民国间胡适购藏并携往海外；曾寄存美国康乃尔大学图书馆；2005年购藏入上海博物馆。"
+    },
+    {
+      "@id": "urn:hlm:instance:jimao",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM045"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "jimao"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "脂砚斋重评石头记（己卯冬月定本）",
+        "bf:subtitle": "己卯本"
+      },
+      "rdfs:label": {
+        "zh": "己卯本",
+        "ja": "己卯本",
+        "en": "Jimao manuscript"
+      },
+      "bf:provisionActivityStatement": "题记己卯（乾隆二十四年，1759）；现存过录本抄成于乾隆中期前后，落年有争议",
+      "bf:extent": "41回又两个半回",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "早期脂本，与庚辰本亲缘最近，共享大量双行夹批与同系异文"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "乾隆竹纸楷书；双行墨笔小字夹批为主，间有朱、蓝笔校改；确切行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "残缺回次有陶洙据他本补抄校录；原抄与补配逐回起止、第67回配补性质待笔迹对勘核定"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/jimao/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:jimao",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 1013 pages; 17–1012（纯清代及陶氏补配原叶 996 叶）",
+        "rdfs:comment": "本库采用 1,013 页整本影印（41 回又两个半回，含后人配补第 64、67 回）；已剔除 p.1–16 现代版权页、冯其庸序及整理凡例与 p.1013 尾页，留 996 叶建成单字索引（公开示范版收护官符及第 1–3 回）。"
+      },
+      "bf:otherEdition": [
+        "人民文学出版社线装影印本（年份册次待核实）",
+        "国家图书馆出版社《石头记古抄本汇编》本"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:jimao",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:jimao"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:jimao",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "国家图书馆；中国国家博物馆（分藏）",
+          "ja": "中国国家図書館・中国国家博物館（分蔵）",
+          "en": "National Library of China; National Museum of China (split holdings)"
+        }
+      },
+      "bf:immediateAcquisition": "董康旧藏；陶洙递藏并校录补抄、朱蓝笔批注；其后分藏国家图书馆与中国国家博物馆；入藏时间与经手人待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:gengchen",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM001"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "gengchen"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "脂砚斋重评石头记（庚辰秋月定本）",
+        "bf:subtitle": "庚辰本"
+      },
+      "rdfs:label": {
+        "zh": "庚辰本",
+        "ja": "庚辰本",
+        "en": "Gengchen manuscript"
+      },
+      "bf:provisionActivityStatement": "题记庚辰（乾隆二十五年，1760）；现存过录本抄成于乾隆中叶以后，落年待核实",
+      "bf:extent": "78回：第1–63、65–66、68–80回；原缺第64、67回",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "早期脂本，现存回数较多、批语详密；1982人文社新校注本前八十回底本；与己卯本同出一源"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "通行著录半叶10行、行约30字；双行夹批、眉批、侧批、回前回后批，朱墨套色；册数开本待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "本体原缺64、67回；1955影印本移用己卯本补足（属影印层面配补，非本体原抄）"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/gengchen/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:gengchen",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 956 pages; 2–956（双叶展开原叶 955 叶，含第 1–80 回内缺 64、67 回）",
+        "rdfs:comment": "本库采用北京大学图书馆藏本《再造善本》高清双叶影印（956 页），保持本体原欠第 64、67 回原貌（非 1955/1975 年移用己卯本补足版）；已剔除 p.1 民国廿二年胡适题记，留 955 双叶并通过 52 页单半叶裁切补识（D16）建立完整单字索引。"
+      },
+      "bf:otherEdition": [
+        "1955 文学古籍刊行社缩印（精装二册/线装一函八册，缺64、67回以己卯本补入；1962重印）",
+        "1975 人民文学出版社线装再版",
+        "北大藏本高清仿真影印（版次待核实）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:gengchen",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:gengchen"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:gengchen",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "北京大学图书馆",
+          "ja": "北京大学図書館",
+          "en": "Peking University Library"
+        }
+      },
+      "bf:immediateAcquisition": "徐星署旧藏；后归燕京大学图书馆，院系调整后入北京大学图书馆；早期收藏链条细节待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:qixu",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM047"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "qixu"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "戚蓼生序本石头记（戚宁本/戚沪本；有正大字本/小字本）",
+        "bf:subtitle": "戚序本（有正本）"
+      },
+      "rdfs:label": {
+        "zh": "戚序本（有正本）",
+        "ja": "戚蓼生序本",
+        "en": "Qi-preface version"
+      },
+      "bf:provisionActivityStatement": "钞本约乾隆末至嘉庆（序未系年，落年待核实）；大字石印1911–1912，小字石印1927前后",
+      "bf:extent": "戚宁本80回；戚沪本残存40回",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "晚期脂本蒙戚支系；文字经整理润饰，与蒙府本接近；连接早期脂本与程本整理本"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "钞本楷书工整，双行夹批；有正本删去眉批、侧批；确切行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "石印本排印过程中删节调整正文与批语，属印本层面改动，非钞本本体配补"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/qixu/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:qixu",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 1604 pages; 9–1603（清代序目与八十回影印原叶 1,595 叶）",
+        "rdfs:comment": "本库采用 1975 年人民文学出版社据有正书局大字本影印本（1,604 页，全 80 回）；已剔除 p.1–8 现代封面/版权页/1975出版说明及 p.1604 尾页，留 p.9 戚蓼生原序起 1,595 叶建全本索引（公开示范版收序目及第 1–3、23–24 回 109 叶）。注意其属石印派生系统（已删眉批、侧批），与南图戚宁钞本本体有别。"
+      },
+      "bf:otherEdition": [
+        "1911–1912 上海有正书局大字石印",
+        "1927前后 有正书局小字石印",
+        "1975 人民文学出版社据有正本影印",
+        "2011 人民文学出版社影印戚宁本"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:qixu",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:qixu"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:qixu",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "南京图书馆（戚宁本80回钞本）；上海图书馆（戚沪本残存40回）；有正大字、小字本为石印派生印本",
+          "ja": "南京図書館（戚寧本80回鈔本）；上海図書館（戚滬本残40回）；有正大字本・小字本は民国期の石印派生本",
+          "en": "Nanjing Library (Qi-Ning manuscript); Shanghai Library (Qi-Hu fragment); Youzheng lithograph copies are derivative prints"
+        }
+      },
+      "bf:immediateAcquisition": "戚蓼生作序后钞本流转；戚宁本藏南京图书馆，戚沪本藏上海图书馆；有正石印本为民国派生印本；各支系藏家与入藏时间待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:mengfu",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM046"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "mengfu"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "蒙古王府本石头记",
+        "bf:subtitle": "蒙府本"
+      },
+      "rdfs:label": {
+        "zh": "蒙府本",
+        "ja": "蒙古王府本",
+        "en": "Mengfu manuscript"
+      },
+      "bf:provisionActivityStatement": "前80回钞本约清中期；后40回配补不早于程甲本（1791）之后",
+      "bf:extent": "120回（现帙）",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "蒙戚支系脂本 + 程本配补的混合本；较戚序本少经删改，部分文字近原本"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "朱丝栏纸、黄绫装面；独有行间侧批约704条、回前回后总评约194条（条数待复核）；朱墨双色；本体册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "后40回为后人据程甲本系统配补；前80回内含钞配回次，逐回原抄/配补性质与所据底本待异文对勘核定，配补叶次待核实"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/mengfu/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:mengfu",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 4160 pages; None",
+        "rdfs:comment": "本库已收录单册合本影印 PDF（4,160 页，全 120 回），可直接在本地善本书架展开 IIIF 原图阅览；逐页 OCR 与原叶范围核定待排期（另于网盘登记有 7 册分拆高清版备查）。"
+      },
+      "bf:otherEdition": [
+        "2010 人民文学出版社影印",
+        "2013 国家图书馆出版社《石头记古抄本汇编》四函三十二册朱墨套印"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:mengfu",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:mengfu"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:mengfu",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "国家图书馆（1961年入藏北京图书馆）",
+          "ja": "中国国家図書館（1961年北京図書館収蔵）",
+          "en": "National Library of China"
+        }
+      },
+      "bf:immediateAcquisition": "出自蒙古旗王府后人，流出后归北京图书馆；王府名号与递藏经手人待核实；发现与正式入藏年份（1960/1961）待复核。"
+    },
+    {
+      "@id": "urn:hlm:instance:liecang",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM048"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "liecang"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "石头记（列宁格勒/圣彼得堡藏本，俄藏本）",
+        "bf:subtitle": "列藏本"
+      },
+      "rdfs:label": {
+        "zh": "列藏本",
+        "ja": "レニングラード蔵本",
+        "en": "St. Petersburg manuscript"
+      },
+      "bf:provisionActivityStatement": "约乾嘉年间；无题记纪年，断代存争议",
+      "bf:extent": "78回，缺第5、6回；原书无题签、无回目总表",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "晚期脂本；与舒序本、郑藏本亲缘较近，属流传分支系统"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "眉批、侧批、双行夹批共300余条（条数待复核）；行款册数开本待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "有无后人钞配、换叶待逐叶对勘核实"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/liecang/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:liecang",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 3548 pages; None",
+        "rdfs:comment": "本库已收录新版影印 PDF（3,548 页，存 78 回、缺第 5–6 回），可在本地善本书架通过 IIIF 浏览全卷原图；逐页单字 OCR 识别待安排。"
+      },
+      "bf:otherEdition": [
+        "1986 中华书局中苏合作影印《石头记》列藏本"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:liecang",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:liecang"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:liecang",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "俄罗斯科学院东方文献研究所（圣彼得堡）",
+          "ja": "ロシア科学アカデミー東洋文献研究所（サンクトペテルブルク）",
+          "en": "Institute of Oriental Manuscripts, Russian Academy of Sciences, St. Petersburg"
+        }
+      },
+      "bf:immediateAcquisition": "清代由俄方传教士/汉学家携归（携归人与年代待核实）；1962年李福清等重新发现介绍。"
+    },
+    {
+      "@id": "urn:hlm:instance:shuxu",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM049"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "shuxu"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "舒元炜序本红楼梦（己酉本）",
+        "bf:subtitle": "舒序本（己酉本）"
+      },
+      "rdfs:label": {
+        "zh": "舒序本（己酉本）",
+        "ja": "舒元煒序本",
+        "en": "Shu-preface manuscript"
+      },
+      "bf:provisionActivityStatement": "序署乾隆五十四年己酉（1789）",
+      "bf:extent": "40回：第1–40回",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "晚期脂本，与列藏本亲缘较近"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "批语残存较少（条数待核实）；行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "现存40回内有无配补换叶待核实"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/shuxu/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:shuxu",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 1246 pages; 4–1245（乾隆己酉原序与前 40 回原叶 1,242 叶）",
+        "rdfs:comment": "本库采用中华书局《古本小说丛刊》影印本（1,246 页，存第 1–40 回）；已剔除 p.1–3 现代封面扉页与 p.1246 尾页，留 p.4 舒元炜原序起 1,242 叶建成全本索引（公开示范版收序目及第 1–3、23–24 回 178 叶）。注意区分网盘另存首都图书馆单拍高清本。"
+      },
+      "bf:otherEdition": [
+        "书目文献出版社/国家图书馆出版社仿真影印本（版次年份待核实）",
+        "朱南铣影钞本（派生影钞，另藏国图）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:shuxu",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:shuxu"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:shuxu",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "首都图书馆（吴晓铃旧藏）；朱南铣影钞本藏国家图书馆",
+          "ja": "首都図書館（呉暁鈴旧蔵）；朱南銑影鈔本は中国国家図書館蔵",
+          "en": "Capital Library (formerly Wu Xiaoling collection); Zhu Nanxian facsimile copy at National Library of China"
+        }
+      },
+      "bf:immediateAcquisition": "舒元炜作序后流传，近代归吴晓铃，后入首都图书馆；朱南铣影钞本另藏国图；中间藏家链条待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:menggao",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM050"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "menggao"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "红楼梦稿（杨继振藏本，题“兰墅阅过”）",
+        "bf:subtitle": "杨藏本（梦稿本）"
+      },
+      "rdfs:label": {
+        "zh": "杨藏本（梦稿本）",
+        "ja": "楊蔵本（夢稿本）",
+        "en": "Yang / Menggao manuscript"
+      },
+      "bf:provisionActivityStatement": "抄成年代争议大：乾隆末嘉庆初或嘉道年间；待核实",
+      "bf:extent": "120回全",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "脂本与程乙本混合稿本；前80回留脂本异文，后40回反映程乙本前期删订形态"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "正文大字墨抄，旁有朱、墨笔增删勾乙，呈稿本形态；行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "前80回脂本系统过录；后40回为程乙本系统删节本；前80回后期改订回次与改笔所据何本待逐回对勘"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/menggao/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:menggao",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 1370 pages; 3–1366（原书总目与百廿回原叶 1,364 叶）",
+        "rdfs:comment": "本库采用单册影印 PDF（1,370 页，全 120 回）；已剔除 p.1–2 封面黑页与 p.1367–1370 现代跋文及尾页，留 1,364 叶建全本索引与 120/120 回境界（公开示范版收总目及第 1–3、23–24 回 70 叶）。网盘另存 4 册 DJVU 分册页序不同。"
+      },
+      "bf:otherEdition": [
+        "1963 中华书局影印《红楼梦稿》",
+        "国家图书馆出版社后续系列影印（版次待核实）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:menggao",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:menggao"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:menggao",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "中国社会科学院图书馆",
+          "ja": "中国社会科学院図書館",
+          "en": "Library of Chinese Academy of Social Sciences"
+        }
+      },
+      "bf:immediateAcquisition": "杨继振（一作杨继震）旧藏；1959年发现公诸学界；入藏时间与经手人待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:jiachen",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM051"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "jiachen"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "梦觉主人序本红楼梦（甲辰本）",
+        "bf:subtitle": "甲辰本（梦觉本）"
+      },
+      "rdfs:label": {
+        "zh": "甲辰本（梦觉本）",
+        "ja": "夢覚主人序本",
+        "en": "Mengjue / Jiachen manuscript"
+      },
+      "bf:provisionActivityStatement": "序署乾隆四十九年甲辰（1784）菊月；过录落年待核实",
+      "bf:extent": "80回",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "晚期脂本，由脂本向程高刻本过渡的关键环节"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "脂批多已删削，仅存少量双行夹批；行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "残叶、配补情况待核实"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/jiachen/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:jiachen",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 2696 pages; None",
+        "rdfs:comment": "本库采用黑白二值清抄本影印（2,696 页，全 80 回），可在本地善本书架直接翻阅 IIIF 原图（计划下一批跑完看典 v2 全本单字 OCR）。网盘另有 532 MB 清朱格抄本灰度胶片版备查。"
+      },
+      "bf:otherEdition": [
+        "1980年代后书目文献出版社/国家图书馆出版社影印本（版次年份待核实）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:jiachen",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:jiachen"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:jiachen",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "国家图书馆（1953年发现于山西）",
+          "ja": "中国国家図書館（1953年山西にて発見）",
+          "en": "National Library of China"
+        }
+      },
+      "bf:immediateAcquisition": "山西民间流转，1953年发现后入藏北京图书馆；原藏家与发现经手人待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:zheng",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM052"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "zheng"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "郑振铎旧藏残抄本石头记（存第23–24回）",
+        "bf:subtitle": "郑藏本"
+      },
+      "rdfs:label": {
+        "zh": "郑藏本",
+        "ja": "鄭振鐸旧蔵残本",
+        "en": "Zheng fragment manuscript"
+      },
+      "bf:provisionActivityStatement": "无纪年题记；约清中期，断代待核实",
+      "bf:extent": "2回：第23、24回",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "晚期脂本残册；亲缘近列藏、舒序一系"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "批语少（条数待核实）；行款册数待核实"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "其余散佚，非后人配补"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/zheng/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:zheng",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 73 pages; 11–72（清代乌丝栏原叶 62 叶，第 23–24 回全）",
+        "rdfs:comment": "本库采用国家图书馆藏本影印（73 页）；已剔除 p.1–10 版权页/俞平伯代序与 p.73 尾页，留 p.11 起全本 62 叶建成单字索引并全数接入公开示范站。"
+      },
+      "bf:otherEdition": [
+        "随早期抄本汇编影印；单行仿真本版次待核实"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:zheng",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:zheng"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:zheng",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "国家图书馆（郑振铎旧藏）",
+          "ja": "中国国家図書館（鄭振鐸旧蔵）",
+          "en": "National Library of China (Zheng Zhenduo bequest)"
+        }
+      },
+      "bf:immediateAcquisition": "郑振铎旧藏，后随郑氏藏书入藏公库；入藏批次与馆藏号待核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:chengjia",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM053"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "chengjia"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "新镌全部绣像红楼梦（萃文书屋辛亥木活字本）",
+        "bf:subtitle": "程甲本"
+      },
+      "rdfs:label": {
+        "zh": "程甲本",
+        "ja": "程甲本",
+        "en": "Cheng A edition"
+      },
+      "bf:provisionActivityStatement": "乾隆五十六年辛亥（1791）",
+      "bf:extent": "120回全；卷首木刻图像24幅（24叶，前图后赞）",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "程高刻本系统祖本；较程乙本少一轮润改，部分文字近早期抄本；后世《增评补图石头记》《金玉缘》等翻刻系统之祖本"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "木活字摆印；通行著录半叶10行、行约24字（待复核）；卷首绣像24幅；无脂砚斋式批语"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "存世各部配叶、补版差异待逐部著录核实"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/chengjia/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:chengjia",
+        "@type": "bf:Electronic",
+        "bf:extent": "total None pages; None",
+        "rdfs:comment": "原刻影印待收集（网盘既有中华书局/北师大版经核为现代排印校注本，按本库规范严禁冒充原刻影印底本；仅作书志总谱与研究参考登记）。"
+      },
+      "bf:otherEdition": [
+        "2000 吉林文史出版社/中国社会科学院文学研究所据文学所藏纯原刊本仿真影印",
+        "国家图书馆出版社《程甲本红楼梦》系列影印（底本版次待核实）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:chengjia",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:chengjia"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:chengjia",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "中国社会科学院文学研究所图书馆（公认较纯正原刊本代表）；国家图书馆、北京大学图书馆等有藏（含配本，待核实）",
+          "ja": "中国社会科学院文学研究所図書館（純正初刊本の代表）；中国国家図書館・北京大学図書館等にも所蔵（配本有無は要精査）",
+          "en": "Library of Institute of Literature, CASS (representative genuine first edition); National Library of China; Peking University Library"
+        }
+      },
+      "bf:immediateAcquisition": "程伟元搜罗残稿、与高鹗整理，1791年北京萃文书屋木活字排印；后世翻刻、混合本甚多；国图、北大藏本多为早年私人捐赠，配叶情况待逐部核实。"
+    },
+    {
+      "@id": "urn:hlm:instance:chengyi",
+      "@type": "bf:Instance",
+      "bf:instanceOf": {
+        "@id": "urn:hlm:work:hongloumeng"
+      },
+      "bf:identifiedBy": [
+        {
+          "@type": "bf:Local",
+          "rdf:value": "HLM054"
+        },
+        {
+          "@type": "bf:Identifier",
+          "rdf:value": "chengyi"
+        }
+      ],
+      "bf:title": {
+        "@type": "bf:Title",
+        "bf:mainTitle": "新镌全部绣像红楼梦（萃文书屋壬子木活字本；仓石武四郎旧藏本）",
+        "bf:subtitle": "程乙本（仓石本）"
+      },
+      "rdfs:label": {
+        "zh": "程乙本（仓石本）",
+        "ja": "程乙本（倉石本）",
+        "en": "Cheng B edition / Kuraishi copy"
+      },
+      "bf:provisionActivityStatement": "乾隆五十七年壬子（1792）",
+      "bf:extent": "120回全；卷首绣像24幅，与程甲本同版",
+      "bf:note": [
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "lineage",
+          "rdfs:label": "程高刻本系统修订本；经亚东本与人文社旧整理本成为20世纪流传最广文本系统"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "physical",
+          "rdfs:label": "木活字摆印，行款近程甲本（待复核）；绣像同程甲本；无脂批"
+        },
+        {
+          "@type": "bf:Note",
+          "bf:noteType": "interpolation",
+          "rdfs:label": "部分存世本混入程甲本或抄/刻本叶页；纯版鉴别须逐叶对勘"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "/iiif/3/chengyi/manifest.json",
+        "dcterms:format": "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""
+      },
+      "bf:hasReproduction": {
+        "@id": "urn:hlm:facsimile:chengyi",
+        "@type": "bf:Electronic",
+        "bf:extent": "total 3240 pages; None",
+        "rdfs:comment": "本库已收录清代原刻木活字影印 PDF（3,240 页，全 120 回；经原页核查含 p.6 程伟元行书引言及 p.36 木版绣像，确属清代原刻而非亚东/人文现代排印本），可在本地善本书架 IIIF 浏览。"
+      },
+      "bf:otherEdition": [
+        "2014 日本汲古书院《东京大学东洋文化研究所藏 红楼梦程乙本》（大木康监修，仓石文库本）",
+        "北京师范大学图书馆藏本高清仿真影印（出版社年份待核实）"
+      ]
+    },
+    {
+      "@id": "urn:hlm:item:chengyi",
+      "@type": "bf:Item",
+      "bf:itemOf": {
+        "@id": "urn:hlm:instance:chengyi"
+      },
+      "bf:heldBy": {
+        "@id": "urn:hlm:org:chengyi",
+        "@type": "bf:Organization",
+        "rdfs:label": {
+          "zh": "东京大学东洋文化研究所（仓石文库，仓石武四郎旧藏）；北京师范大学图书馆另藏公认较完好纯正初刊本",
+          "ja": "東京大学東洋文化研究所（倉石文庫・倉石武四郎旧蔵本＝「倉石本」）；北京師範大学図書館にも良質の初刊本を所蔵",
+          "en": "Institute for Advanced Studies on Asia, University of Tokyo (Kuraishi Library); Beijing Normal University Library"
+        }
+      },
+      "bf:immediateAcquisition": "1792年萃文书屋排印；一部经仓石武四郎购藏入其文库，后归东大东洋文化研究所；北师大藏本递藏链条待核实。"
+    }
+  ]
+}
