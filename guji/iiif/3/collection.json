@@ -94,6 +94,18 @@
           "楊蔵本・夢稿本（百廿回鈔本）"
         ]
       }
+    },
+    {
+      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/jiachen/manifest.json",
+      "type": "Manifest",
+      "label": {
+        "zh-CN": [
+          "甲辰本"
+        ],
+        "ja": [
+          "甲辰本（夢覚主人序本）"
+        ]
+      }
     }
   ]
 }
