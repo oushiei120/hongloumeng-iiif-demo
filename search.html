@@ -7,7 +7,7 @@
 <script src="./vendor/openseadragon.min.js"></script>
 <script src="./cite.js"></script>
 <script src="./clip.js?v=20261223a"></script>
-<script src="./changelog.js"></script>
+<script src="./changelog.js?v=20261223b"></script>
 <script src="./edition_info.js"></script>
 <script src="./entity_mapper.js?v=20261203d"></script>
 <style>
@@ -1643,7 +1643,7 @@ async function boot() {
   const bibReady = window.HLMEditionInfo ? HLMEditionInfo.init('./data/editions_metadata.json') : Promise.resolve(null);
   const entReady = window.HLMEntity ? HLMEntity.init('./data/authority_entities.json') : Promise.resolve(null);
   try {
-    const res = await fetch('./data/showcase_bundle.json');
+    const res = await fetch('./data/showcase_bundle.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     BUNDLE = await res.json();
     await Promise.all([bibReady, entReady]);
@@ -1692,7 +1692,7 @@ async function boot() {
   applyLangUI();
   const at = HLMCite.parseAt(location.search);     // 引用链接：直接打开所引的页并框出位置
   if (window.HLMChangelog) {
-    HLMChangelog.init({ url: './data/releases.json', badgeEl: document.getElementById('verBtn'), lang: LANG, isDeepLink: !!at || document.body.classList.contains('is-embedded') });
+    HLMChangelog.init({ url: './data/releases.json?v=20261223b', badgeEl: document.getElementById('verBtn'), lang: LANG, isDeepLink: !!at || document.body.classList.contains('is-embedded') });
   }
   const initPane = qs.get('pane');
   const initEd = qs.get('ed');

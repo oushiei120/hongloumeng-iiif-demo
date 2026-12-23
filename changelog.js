@@ -253,7 +253,7 @@
     BADGE = o.badgeEl || null;
     ensureStyle();
     try {
-      const res = await fetch(o.url || './data/releases.json');
+      const res = await fetch(o.url || './data/releases.json', { cache: 'no-cache' });
       if (!res.ok) return;
       DATA = await res.json();
     } catch (e) {
