@@ -182,7 +182,7 @@
 </main>
 
 <script>
-const BUILD_VER = '20261203d';
+const BUILD_VER = '20261224a';
 const MODULES = {
   home: `./home.html?embed=1&v=${BUILD_VER}`,
   search: `./search.html?embed=1&v=${BUILD_VER}`,
@@ -216,7 +216,7 @@ function ensureLoaded(mod) {
   if (mod === 'search') {
     const pass = new URLSearchParams({ embed: '1' });
     let cleanedParent = false;
-    ['at', 'q', 't2', 'dist', 'lang', 'alias', 'pane', 'ed'].forEach(k => {
+    ['at', 'q', 'eds', 't2', 'dist', 'lang', 'alias', 'pane', 'ed'].forEach(k => {
       if (!curQs.has(k)) return;
       let val = curQs.get(k);
       if (k === 'q') {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>红楼梦诸本对校 · 善本原页检索</title>
 <script src="./vendor/openseadragon.min.js"></script>
-<script src="./cite.js"></script>
+<script src="./cite.js?v=20261224a"></script>
 <script src="./clip.js?v=20261223a"></script>
 <script src="./changelog.js?v=20261223b"></script>
 <script src="./edition_info.js"></script>
@@ -1661,8 +1661,16 @@ async function boot() {
     CMAP[pairs[i]] = pairs[i + 1];
   }
 
+  const qs = new URLSearchParams(location.search);
+  const edsParam = (qs.get('eds') || '').split(',').map(s => s.trim()).filter(Boolean);
+  const validEds = edsParam.filter(id => BUNDLE.editions.some(e => e.ed_id === id));
+
   BUNDLE.editions.forEach(ed => {
-    SELECTED_EDS.add(ed.ed_id);
+    if (validEds.length) {
+      if (validEds.includes(ed.ed_id)) SELECTED_EDS.add(ed.ed_id);
+    } else {
+      SELECTED_EDS.add(ed.ed_id);
+    }
     const rawPages = BUNDLE.pages[ed.ed_id] || [];
     PAGES_INDEX[ed.ed_id] = rawPages.map((r, idx) => {
       const norm = normStr(r[4]);
@@ -1674,7 +1682,6 @@ async function boot() {
     });
   });
 
-  const qs = new URLSearchParams(location.search);
   const rawQ0 = qs.get('q');
   const q0 = (rawQ0 || '').split(/[\r\n]+/).map(s => s.trim()).find(Boolean) || '';
   const t2_0 = qs.get('t2');
@@ -1690,7 +1697,8 @@ async function boot() {
 
   HLMCite.init('./data/cite_config.json');
   applyLangUI();
-  const at = HLMCite.parseAt(location.search);     // 引用链接：直接打开所引的页并框出位置
+  const atList = HLMCite.parseAtList ? HLMCite.parseAtList(location.search) : [];
+  const at = atList[0] || HLMCite.parseAt(location.search);     // 引用链接：支持单本或多本 (?at=ed:p:xywh;...)
   if (window.HLMChangelog) {
     HLMChangelog.init({ url: './data/releases.json?v=20261223b', badgeEl: document.getElementById('verBtn'), lang: LANG, isDeepLink: !!at || document.body.classList.contains('is-embedded') });
   }
@@ -1719,7 +1727,8 @@ async function boot() {
   } else {
     executeBatchSearch(true);
   }
-  if (at) openCitedLeaf(at);
+  if (atList.length) openCitedLeaf(atList);
+  else if (at) openCitedLeaf(at);
 }
 
 function renderWitnessPills() {
@@ -2226,22 +2235,31 @@ function citeResults() {
   });
 }
 
-function openCitedLeaf(at) {
-  const ed = BUNDLE.editions.find(e => e.ed_id === at.ed);
-  if (!ed || !(ed.showcase_pnos || []).includes(at.page)) return;
-  const pg = (PAGE_BY_NO[`${at.ed}:${at.page}`] || { pg: {} }).pg;
+function openCitedLeaf(atOrList) {
+  const list = (Array.isArray(atOrList) ? atOrList : [atOrList]).filter(Boolean);
+  const picks = [];
+  list.forEach(item => {
+    const ed = BUNDLE.editions.find(e => e.ed_id === item.ed);
+    if (!ed || !(ed.showcase_pnos || []).includes(item.page)) return;
+    const pg = (PAGE_BY_NO[`${item.ed}:${item.page}`] || { pg: {} }).pg;
+    const hit = {
+      ed_id: ed.ed_id, zh_name: ed.zh_name, page_no: item.page, banxin: pg.banxin || '',
+      canvas_w: pg.w || ed.sample_w, canvas_h: pg.h || ed.sample_h,
+      img_url: `${BUNDLE.cos_base}/images/${ed.ed_id}/page_${String(item.page).padStart(4, '0')}.jpg`,
+      manifest_url: ed.manifest_url,
+      char_boxes: [{ c: '', xywh: item.xywh, v: false }], region_xywh: item.xywh
+    };
+    picks.push({ edId: item.ed, hi: 0, hit });
+  });
+  if (!picks.length) return;
   destroyViewers();
   markActiveEntry(-1, null);
-  const hit = {
-    ed_id: ed.ed_id, zh_name: ed.zh_name, page_no: at.page, banxin: pg.banxin || '',
-    canvas_w: pg.w || ed.sample_w, canvas_h: pg.h || ed.sample_h,
-    img_url: `${BUNDLE.cos_base}/images/${ed.ed_id}/page_${String(at.page).padStart(4, '0')}.jpg`,
-    manifest_url: ed.manifest_url,
-    char_boxes: [{ c: '', xywh: at.xywh, v: false }], region_xywh: at.xywh
-  };
-  CUR = { qi: -1, picks: [{ edId: at.ed, hi: 0, hit }], activeEd: at.ed, focusKey: null };
-  CUR.picks[0].viewerId = mountWin(document.getElementById('windowsGrid'), hit, 0);
-  setActiveWin(at.ed, false);
+  const grid = document.getElementById('windowsGrid');
+  CUR = { qi: -1, picks, activeEd: picks[0].edId, focusKey: null };
+  picks.forEach((p, idx) => {
+    p.viewerId = mountWin(grid, p.hit, idx);
+  });
+  setActiveWin(picks[0].edId, false);
   if (isMobile()) setMobileView('stage');
 }
 
