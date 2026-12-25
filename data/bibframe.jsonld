@@ -45,7 +45,7 @@
       "bf:contribution": {
         "@type": "bf:Contribution",
         "bf:agent": {
-          "@id": "https://www.wikidata.org/entity/Q101645",
+          "@id": "https://www.wikidata.org/entity/Q182874",
           "@type": "bf:Person",
           "rdfs:label": [
             {
