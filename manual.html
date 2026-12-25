@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>使用手册 · 红楼梦诸本对校（IIIF 善本原页检索）</title>
+<title>使用手册 · 数字红楼梦（诸本原页检索）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Source+Han+Serif+SC:wght@400;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet" />
@@ -133,9 +133,9 @@
     margin: 16px 0 18px; padding: 12px; border-radius: 8px;
     background: var(--paper-deep); border: 1px solid var(--hairline);
   }
-  figure.fig img {
+  figure.fig img, figure.fig video {
     display: block; width: 100%; height: auto; border-radius: 4px;
-    border: 1px solid rgba(42,35,29,0.14); background: #fff;
+    border: 1px solid rgba(42,35,29,0.14); background: #141210;
   }
   figure.fig figcaption {
     margin-top: 9px; font-size: 13px; line-height: 1.55; color: var(--stone);
@@ -245,11 +245,11 @@
 <script>
 const DOCS = {
   zh: {
-    pageTitle: '使用手册 · 红楼梦诸本对校（IIIF 善本原页检索）',
-    topTitle: '使用手册 · 红楼梦诸本对校',
+    pageTitle: '使用手册 · 数字红楼梦（诸本原页检索）',
+    topTitle: '使用手册 · 数字红楼梦',
     backBtn: '← 返回检索台',
     tocTitle: '手册目录',
-    heroTitle: '《红楼梦》古籍多版本 IIIF 影印检索与引证系统 · 使用手册（ver1.0）',
+    heroTitle: '“数字红楼梦”多版本影印检索与引证系统 · 使用手册（ver1.0）',
     heroLead: '本手册说明如何使用 hongloumeng-collation 跨版本检索清代抄本与原刻本影印原页、理解三层防漏检定位框、生成可复核的合并引用链接与带题签切片，以及切换简体、繁体、日语、英文四语种界面。',
     pills: ['<strong>核心原则</strong> OCR 只负责带路，终判请看原图', '<strong>标准协议</strong> IIIF Presentation v3', '<strong>四语界面</strong> 简 / 繁 / 日 / 英', '<strong>开源许可</strong> 代码 MIT · 文档 CC BY-SA 4.0'],
     toc: [
@@ -277,8 +277,8 @@ const DOCS = {
           <a class="try-btn" href="${lnk('宝玉 NEAR/15 袭人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">试试临近检索：宝玉 NEAR/15 袭人 ↗</a>
         </div>
         <figure class="fig">
-          <img src="manual_assets/01_overview.png" alt="界面总览" />
-          <figcaption>图 1　系统主界面总览（以第 3 回「病如西子胜三分」七本并观为例）。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/01_overview.png"><source src="manual_assets/demo_01_search.mp4" type="video/mp4" /><img src="manual_assets/demo_01_search.gif" alt="跨本原页检索动态演示" /></video>
+          <figcaption>图 1　系统主界面动态演示（第 3 回「病如西子胜三分」七本并观、点击放大核图与 <code>M</code> 键单页切换）。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>顶部工具栏：快速说明、本手册入口、简体/繁體/日本語/EN 四语切换。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>单框复合检索栏：支持直输与六类语法，右侧可展开「语法速查」。</span></div>
@@ -306,8 +306,8 @@ const DOCS = {
           </table>
         </div>
         <figure class="fig">
-          <img src="manual_assets/02_compound_l3.png" alt="复合检索与 L3 基准对位" />
-          <figcaption>图 2　执行「宝玉 NEAR/15 袭人」并限定第 23 回（第 1 / 3 处对比），L3 蓝虚框自动拉回郑藏本 p.20。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/02_compound_l3.png"><source src="manual_assets/demo_02_compound_l3.mp4" type="video/mp4" /><img src="manual_assets/demo_02_compound_l3.gif" alt="复合检索与 L3 基准对位动态演示" /></video>
+          <figcaption>图 2　动态演示：限定第 23 回执行「宝玉 NEAR/15 袭人」（第 1 / 3 处对比），展开语法速查并聚焦 L3 蓝虚框自动拉回的郑藏本 p.20。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>折叠式「语法速查」抽屉：点击任一示例胶囊即可填入并搜索。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>多处对比翻页器：显示 <code>第 X / Y 处对比</code>，支持 <code>[</code> / <code>]</code> 快捷键。</span></div>
@@ -345,6 +345,10 @@ const DOCS = {
           <li><strong>联动翻页、左右翻页键与逐句步进：</strong>鼠标点选任意古籍窗口即设为「当前 / 主控」（红框标示），点击画面左右侧翻页箭头或按 <kbd>←</kbd> / <kbd>→</kbd> 即可翻页；工具栏「联动翻页：关 / 开」（<kbd>S</kbd> 键，默认关闭）开启后，翻动当前窗口时其余已开窗口自动跟跳对应页（缺回本与无回号空白页不乱跳）。按 <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> 可在当前窗口按句向下/向上推进并标出绿框（到页尾自动续翻，联动开启时其余各本同步跟读对位）。</li>
           <li><strong>可自定义快捷键（Mac / Windows 通用）：</strong>点击工具栏「<code>⌨ 快捷键</code>」（或按 <kbd>?</kbd>）可自由设置 <kbd>Tab</kbd> 步长（短句 12 字 / 一句 20 字 / 长句 35 字 / 短段 50 字 / 对齐段 100 字 / 一整页，或任意自定义字数）以及全部常用单键——默认 <kbd>Tab</kbd> 下一句、<kbd>←</kbd>/<kbd>→</kbd> 翻页、<kbd>S</kbd> 联动翻页、<kbd>M</kbd> 单页放大/恢复并观、<kbd>B</kbd> 开关字框、<kbd>F</kbd> 回到焦点、<kbd>C</kbd> 切片、<kbd>W</kbd> 切下一个窗口、<kbd>1</kbd>–<kbd>9</kbd> 直选窗口、<kbd>[</kbd>/<kbd>]</kbd> 切换对比组。</li>
         </ul>
+        <figure class="fig">
+          <video autoplay loop muted playsinline controls><source src="manual_assets/demo_03_sync_tab.mp4" type="video/mp4" /><img src="manual_assets/demo_03_sync_tab.gif" alt="联动翻页与 Tab 逐句跟读动态演示" /></video>
+          <figcaption>图 3　动态演示：点选庚辰本为主控 → 开启「联动翻页」→ 连按 <code>Tab</code> 逐句翠绿推进、其余三本蓝虚框同步跟读 → 点画面右箭头四本同步翻页。</figcaption>
+        </figure>
       </section>
 
       <section class="sec" id="sec-cite">
@@ -352,8 +356,8 @@ const DOCS = {
         <p><strong>生成引用（固定坐标与双口径）：</strong>检索后点击「生成引用」，可自由切换<code>本组检索结果</code>或<code>当前可见页面</code>（翻页后自动切到当前页），勾选要引用的底本并切换 5 种格式——<code>脚注简注</code>（默认：仅报出版本、回次与影印页码，附带固定版本页区坐标的 <code>?at=</code> 链接，不将 OCR 文本自动写成原书异文）、<code>逐本分条</code>、<code>Markdown</code>、<code>BibTeX</code> 与 <code>仅引用键</code>（如 <code>001-p0101</code>）。</p>
         <p><strong>单本原页引证切片（<code>✂ 切片</code>）：</strong>每个影像窗口右上角均提供浏览器端纯前端 Canvas 切片工具，无需服务器即可把原图、定位框与学术题签合成为高清 PNG。支持 4 种裁切范围（适中 / 紧凑 / 当前视窗 / 整叶）与 4 种标框样式（单字细框 / 句段外框 / 浅红底高亮 / 无框纯原图），可一键复制图片、下载 PNG 或复制单本引文。</p>
         <figure class="fig">
-          <img src="manual_assets/03_cite_and_clip.png" alt="切片导出与生成引用双弹窗" />
-          <figcaption>图 3　左：单本引证切片弹窗（裁切范围、标框样式与底部出处题签）；右：生成引用弹窗（默认合并简注与固定坐标深链）。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/03_cite_and_clip.png"><source src="manual_assets/demo_04_clip_cite.mp4" type="video/mp4" /><img src="manual_assets/demo_04_clip_cite.gif" alt="切片导出与生成引用动态演示" /></video>
+          <figcaption>图 4　动态演示：打开甲戌本 <code>✂ 切片</code> 切换标框样式与生成固定坐标 <code>?at=</code> 合并引用脚注。</figcaption>
         </figure>
       </section>
 
@@ -410,15 +414,15 @@ const DOCS = {
         </div>
         <p><strong>使用范围、局限与许可：</strong>系统 ver1.0 全量收录以上九种影印材料共 <strong>12,630 张影印图像</strong>（含 581 条版本内回次导航记录，按回静态分片载入）。底层文字为机器 OCR 初稿，未经逐页人工精校，遇墨污、涂改、夹批与整理配补页须目视原图并参照书志注记核实。程序代码采用 <strong>MIT License</strong> 开源，原创手册、元数据与索引说明采用 <strong>CC BY-SA 4.0</strong>，影印图像标记为 <strong>RightsStatements.org CNE/1.0</strong>（版权未评估，仅供非营利学术比勘）。</p>
       </section>
-      <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
+      <footer class="foot">Digital Hongloumeng · 数字红楼梦（ver1.0） · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   },
   'zh-Hant': {
-    pageTitle: '使用手冊 · 紅樓夢諸本對校（IIIF 善本原頁檢索）',
-    topTitle: '使用手冊 · 紅樓夢諸本對校',
+    pageTitle: '使用手冊 · 數字紅樓夢（諸本原頁檢索）',
+    topTitle: '使用手冊 · 數字紅樓夢',
     backBtn: '← 返回檢索台',
     tocTitle: '手冊目錄',
-    heroTitle: '《紅樓夢》古籍多版本 IIIF 影印檢索與引證系統 · 使用手冊（ver1.0）',
+    heroTitle: '「數字紅樓夢」多版本影印檢索與引證系統 · 使用手冊（ver1.0）',
     heroLead: '本手冊說明如何使用 hongloumeng-collation 跨版本檢索清代抄本與原刻本影印原頁、理解三層防漏檢定位框、產生可復核的合併引用連結與帶題籤切片，以及切換簡體、繁體、日語、英文四語種介面。',
     pills: ['<strong>核心原則</strong> OCR 只負責帶路，終判請看原圖', '<strong>標準協議</strong> IIIF Presentation v3', '<strong>四語介面</strong> 簡 / 繁 / 日 / 英', '<strong>開源許可</strong> 程式碼 MIT · 文件 CC BY-SA 4.0'],
     toc: [
@@ -446,8 +450,8 @@ const DOCS = {
           <a class="try-btn" href="${lnk('寶玉 NEAR/15 襲人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">試試臨近檢索：寶玉 NEAR/15 襲人 ↗</a>
         </div>
         <figure class="fig">
-          <img src="manual_assets/01_overview.png" alt="介面總覽" />
-          <figcaption>圖 1　系統主介面總覽（以第 3 回「病如西子勝三分」七本並觀為例）。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/01_overview.png"><source src="manual_assets/demo_01_search.mp4" type="video/mp4" /><img src="manual_assets/demo_01_search.gif" alt="跨本原頁檢索動態演示" /></video>
+          <figcaption>圖 1　系統主介面動態演示（第 3 回「病如西子勝三分」七本並觀、點擊放大核圖與 <code>M</code> 鍵單頁切換）。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>頂部工具列：快速說明、本手冊入口、简体/繁體/日本語/EN 四語切換。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>單框複合檢索欄：支援直輸與六類語法，右側可展開「語法速查」。</span></div>
@@ -475,8 +479,8 @@ const DOCS = {
           </table>
         </div>
         <figure class="fig">
-          <img src="manual_assets/02_compound_l3.png" alt="複合檢索與 L3 基準對位" />
-          <figcaption>圖 2　執行「寶玉 NEAR/15 襲人」並限定第 23 回（第 1 / 3 處對比），L3 藍虛框自動拉回鄭藏本 p.20。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/02_compound_l3.png"><source src="manual_assets/demo_02_compound_l3.mp4" type="video/mp4" /><img src="manual_assets/demo_02_compound_l3.gif" alt="複合檢索與 L3 基準對位動態演示" /></video>
+          <figcaption>圖 2　動態演示：限定第 23 回執行「寶玉 NEAR/15 襲人」（第 1 / 3 處對比），L3 藍虛框自動拉回鄭藏本 p.20。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>折疊式「語法速查」抽屜：點擊任一示例膠囊即可填入並搜尋。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>多處對比翻頁器：顯示 <code>第 X / Y 處對比</code>，支援 <code>[</code> / <code>]</code> 快速鍵。</span></div>
@@ -514,6 +518,10 @@ const DOCS = {
           <li><strong>聯動翻頁、左右翻頁鍵與逐句步進：</strong>滑鼠點選任意古籍視窗即設為「目前 / 主控」（紅框標示），點擊畫面左右側翻頁箭頭或按 <kbd>←</kbd> / <kbd>→</kbd> 即可翻頁；工具列「聯動翻頁：關 / 開」（<kbd>S</kbd> 鍵，預設關閉）開啟後，翻動目前視窗時其餘已開視窗自動跟跳對應頁（缺回本與無回號空白頁不亂跳）。按 <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> 可在目前視窗逐句向下/向上推進並標綠框（頁尾自動續翻，聯動開啟時他本同步跟讀對位）。</li>
           <li><strong>可自訂快速鍵（Mac / Windows 通用）：</strong>點擊工具列「<code>⌨ 快速鍵</code>」（或按 <kbd>?</kbd>）可自訂 <kbd>Tab</kbd> 步長（12 / 20 / 35 / 50 / 100 字、一整頁或自訂字數）與單鍵配置——預設 <kbd>Tab</kbd> 下一句、<kbd>←</kbd>/<kbd>→</kbd> 翻頁、<kbd>S</kbd> 聯動、<kbd>M</kbd> 單頁放大/並觀、<kbd>B</kbd> 字框、<kbd>F</kbd> 回到焦點、<kbd>C</kbd> 切片、<kbd>W</kbd> 與 <kbd>1</kbd>–<kbd>9</kbd> 切換視窗、<kbd>[</kbd>/<kbd>]</kbd> 切換對比組。</li>
         </ul>
+        <figure class="fig">
+          <video autoplay loop muted playsinline controls><source src="manual_assets/demo_03_sync_tab.mp4" type="video/mp4" /><img src="manual_assets/demo_03_sync_tab.gif" alt="聯動翻頁與 Tab 逐句跟讀動態演示" /></video>
+          <figcaption>圖 3　動態演示：點選庚辰本為主控 → 開啟「聯動翻頁」→ 連按 <code>Tab</code> 逐句推進與他本同步跟讀 → 點畫面右箭頭四本同步翻頁。</figcaption>
+        </figure>
       </section>
 
       <section class="sec" id="sec-cite">
@@ -521,8 +529,8 @@ const DOCS = {
         <p><strong>產生引用（固定座標與雙口徑）：</strong>檢索後點擊「產生引用」，可切換<code>本組檢索結果</code>或<code>目前可見頁面</code>，並選擇 5 種格式——<code>腳註簡註</code>（預設：僅報出版本、回次與影印頁碼，附固定頁區座標 <code>?at=</code> 連結，不自動將 OCR 文字寫作異文）、<code>逐本分條</code>、<code>Markdown</code>、<code>BibTeX</code> 與 <code>僅引用鍵</code>。</p>
         <p><strong>單本原頁引證切片（<code>✂ 切片</code>）：</strong>每個影像視窗右上角均提供瀏覽器端純前端 Canvas 切片工具，無需伺服器即可把原圖、定位框與學術題籤合成為高清 PNG，一鍵複製圖片或下載。</p>
         <figure class="fig">
-          <img src="manual_assets/03_cite_and_clip.png" alt="切片匯出與產生引用雙彈窗" />
-          <figcaption>圖 3　左：單本引證切片彈窗；右：產生引用彈窗（預設合併簡註與固定座標連結）。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/03_cite_and_clip.png"><source src="manual_assets/demo_04_clip_cite.mp4" type="video/mp4" /><img src="manual_assets/demo_04_clip_cite.gif" alt="切片匯出與產生引用動態演示" /></video>
+          <figcaption>圖 4　動態演示：打開甲戌本 <code>✂ 切片</code> 切換標框樣式與產生固定座標 <code>?at=</code> 合併引用腳註。</figcaption>
         </figure>
       </section>
 
@@ -579,15 +587,15 @@ const DOCS = {
         </div>
         <p><strong>使用範圍、局限與許可：</strong>ver1.0 全量收錄以上九種影印材料共 <strong>12,630 張影印圖像</strong>（581 條版本內回次導航記錄），另支援聯動翻頁（快速鍵 <kbd>S</kbd>）與回次篩選。文字為 OCR 初稿，引用時請以原圖為準。程式碼採 <strong>MIT License</strong>，原創文件與索引說明採 <strong>CC BY-SA 4.0</strong>，影像標記 <strong>RightsStatements.org CNE/1.0</strong>。</p>
       </section>
-      <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
+      <footer class="foot">Digital Hongloumeng · 數字紅樓夢（ver1.0） · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   },
   ja: {
-    pageTitle: '利用マニュアル · 紅樓夢諸本對校（IIIF 善本原葉検索）',
-    topTitle: '利用マニュアル · 紅樓夢諸本對校',
+    pageTitle: '利用マニュアル · デジタル紅楼夢（諸本原葉検索）',
+    topTitle: '利用マニュアル · デジタル紅楼夢',
     backBtn: '← 検索画面へ戻る',
     tocTitle: '目次',
-    heroTitle: '『紅楼夢』古籍諸本 IIIF 影印検索・引用システム 利用マニュアル（ver1.0）',
+    heroTitle: '「デジタル紅楼夢」諸本影印検索・引用システム 利用マニュアル（ver1.0）',
     heroLead: '本マニュアルでは、hongloumeng-collation による清代鈔本・原刊本の横断検索、L1〜L3 三層位置特定、統合引用リンク・切り抜き画像の出力、および4言語（簡体・繁体・日本語・英語）UI の使い方を解説します。',
     pills: ['<strong>基本原則</strong> OCR は案内役、最終判断は原本画像で', '<strong>準拠規格</strong> IIIF Presentation v3', '<strong>4言語対応</strong> 簡 / 繁 / 日 / 英', '<strong>ライセンス</strong> コード MIT ・ 文書 CC BY-SA 4.0'],
     toc: [
@@ -615,8 +623,8 @@ const DOCS = {
           <a class="try-btn" href="${lnk('宝玉 NEAR/15 襲人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">近接検索：宝玉 NEAR/15 襲人 ↗</a>
         </div>
         <figure class="fig">
-          <img src="manual_assets/01_overview.png" alt="画面全体構成" />
-          <figcaption>図 1　メイン画面の構成（第3回「病如西子勝三分」7本並列表示の例）。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/01_overview.png"><source src="manual_assets/demo_01_search.mp4" type="video/mp4" /><img src="manual_assets/demo_01_search.gif" alt="メイン画面の動作デモ" /></video>
+          <figcaption>図 1　動作デモ：第3回「病如西子勝三分」7本並列表示、拡大照合および <code>M</code> キーによる単葉切替。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>上部バー：クイック説明、本マニュアル、簡/繁/日/英 の4言語切替。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>単一入力欄：通常語句と6種の複合構文に対応（右上に「検索構文」）。</span></div>
@@ -644,8 +652,8 @@ const DOCS = {
           </table>
         </div>
         <figure class="fig">
-          <img src="manual_assets/02_compound_l3.png" alt="複合検索とL3基準対位" />
-          <figcaption>図 2　第23回に絞り込んだ「宝玉 NEAR/15 襲人」（第1/3件）。L3 青破線で鄭蔵本 p.20 を回収。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/02_compound_l3.png"><source src="manual_assets/demo_02_compound_l3.mp4" type="video/mp4" /><img src="manual_assets/demo_02_compound_l3.gif" alt="複合検索とL3基準対位の動作デモ" /></video>
+          <figcaption>図 2　動作デモ：第23回に絞り込んだ「宝玉 NEAR/15 襲人」（第1/3件）と L3 青破線による鄭蔵本 p.20 の自動回収。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>検索構文ドロワー：例文をクリックするだけで検索実行。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>対照ページャー：<code>[</code> / <code>]</code> キーで前後の対照組へ移動。</span></div>
@@ -682,6 +690,10 @@ const DOCS = {
           <li><strong>連動送り・左右矢印・逐句送り：</strong>任意の古籍窓をクリックすると「選択中／主軸」（赤枠）となり、画面左右の矢印ボタンや <kbd>←</kbd> / <kbd>→</kbd> で頁送りできます。「連動送り：切 / 入」（<kbd>S</kbd> キー）オン時は他版本も自動追従。<kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> で設定字数ごとに1句ずつ進み（頁末で自動頁送り）、連動オン時は他版本の対応箇所もハイライトされます。</li>
           <li><strong>ショートカット設定（Mac / Windows 共通）：</strong>ツールバーの「<code>⌨ キー設定</code>」（または <kbd>?</kbd>）から <kbd>Tab</kbd> の送り幅（12〜100字・1頁・任意字数）と単一キーを自由に変更可能。既定は <kbd>Tab</kbd> 1句先へ、<kbd>←</kbd>/<kbd>→</kbd> 頁送り、<kbd>S</kbd> 連動送り、<kbd>M</kbd> 単葉拡大/並列切替、<kbd>B</kbd> 字枠、<kbd>F</kbd> 該当位置、<kbd>C</kbd> 切抜、<kbd>W</kbd>/<kbd>1</kbd>–<kbd>9</kbd> 窓選択、<kbd>[</kbd>/<kbd>]</kbd> 対照組移動。</li>
         </ul>
+        <figure class="fig">
+          <video autoplay loop muted playsinline controls><source src="manual_assets/demo_03_sync_tab.mp4" type="video/mp4" /><img src="manual_assets/demo_03_sync_tab.gif" alt="連動送りとTab逐句送りの動作デモ" /></video>
+          <figcaption>図 3　動作デモ：庚辰本を選択 → 連動送りオン → <code>Tab</code> 逐句送り（他本も同時ハイライト）→ 右矢印で4本連動頁送り。</figcaption>
+        </figure>
       </section>
 
       <section class="sec" id="sec-cite">
@@ -689,8 +701,8 @@ const DOCS = {
         <p><strong>引用作成：</strong>結果上部の「引用を作成」では<code>検索ヒット組</code>と<code>表示中の現在頁</code>を切り替えられ、<code>脚注（簡略）</code>（既定・固定座標リンク <code>?at=</code> 付き、OCR 文字を自動的に異文扱いしない）、<code>底本別一覧</code>、<code>Markdown</code>、<code>BibTeX</code>、<code>引用キーのみ</code> の5形式を即座にコピーできます。</p>
         <p><strong>原葉切り抜き（<code>✂ 切抜</code>）：</strong>ブラウザ内の Canvas 処理のみで、原本画像・枠・出典キャプションを合成した PNG を生成（切り抜き範囲4種 × 枠スタイル4種）。画像コピー・PNG 保存・単本引用文コピーに対応します。</p>
         <figure class="fig">
-          <img src="manual_assets/03_cite_and_clip.png" alt="切り抜きと引用作成モーダル" />
-          <figcaption>図 3　左：単本引用切り抜きダイアログ／右：引用作成ダイアログ。</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/03_cite_and_clip.png"><source src="manual_assets/demo_04_clip_cite.mp4" type="video/mp4" /><img src="manual_assets/demo_04_clip_cite.gif" alt="切り抜きと引用作成の動作デモ" /></video>
+          <figcaption>図 4　動作デモ：<code>✂ 切抜</code> PNG 作成と固定座標 <code>?at=</code> 付き引用モーダル。</figcaption>
         </figure>
       </section>
 
@@ -747,15 +759,15 @@ const DOCS = {
         </div>
         <p>ver1.0 は上記 9 資料・計 <strong>12,630 画像</strong>（581 回次ナビゲーション）を全量公開しています。コードは <strong>MIT License</strong>、自作解説文書・書誌メタデータは <strong>CC BY-SA 4.0</strong>、影印画像は <strong>RightsStatements.org CNE/1.0</strong>（非営利学術利用向け）とします。</p>
       </section>
-      <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
+      <footer class="foot">Digital Hongloumeng · デジタル紅楼夢（ver1.0） · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   },
   en: {
-    pageTitle: 'User Guide · Hongloumeng Collation (IIIF Facsimile Search)',
-    topTitle: 'User Guide · Hongloumeng Collation',
+    pageTitle: 'User Guide · Digital Hongloumeng (IIIF Facsimile Search)',
+    topTitle: 'User Guide · Digital Hongloumeng',
     backBtn: '← Back to Viewer',
     tocTitle: 'Contents',
-    heroTitle: 'Hongloumeng Collation: IIIF Multi-Edition Facsimile Search & Citation Manual (ver1.0)',
+    heroTitle: 'Digital Hongloumeng: IIIF Multi-Edition Facsimile Search & Citation Manual (ver1.0)',
     heroLead: 'A complete illustrated guide to searching early Qing-dynasty manuscript and woodblock facsimiles of Dream of the Red Chamber, reading L1–L3 highlight boxes, generating reproducible citations and leaf clips, and switching across four UI languages.',
     pills: ['<strong>Core Principle</strong> OCR guides; facsimile image verifies', '<strong>Standard</strong> IIIF Presentation v3', '<strong>4 Languages</strong> SC / TC / JA / EN', '<strong>License</strong> Code MIT · Docs CC BY-SA 4.0'],
     toc: [
@@ -783,8 +795,8 @@ const DOCS = {
           <a class="try-btn" href="${lnk('宝玉 NEAR/15 袭人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">Proximity: 宝玉 NEAR/15 袭人 ↗</a>
         </div>
         <figure class="fig">
-          <img src="manual_assets/01_overview.png" alt="Workspace overview" />
-          <figcaption>Figure 1. Main workspace showing seven matching witnesses for Ch. 3 "病如西子胜三分".</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/01_overview.png"><source src="manual_assets/demo_01_search.mp4" type="video/mp4" /><img src="manual_assets/demo_01_search.gif" alt="Workspace demo" /></video>
+          <figcaption>Figure 1. Live demo: seven witnesses for Ch. 3 "病如西子胜三分", click-to-zoom verification, and <code>M</code> single-viewer toggle.</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>Header toolbar: Quick Help, User Guide link, and 4-language switcher (SC / TC / JA / EN).</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>Single-box search bar supporting plain and 6 compound modes plus Syntax drawer.</span></div>
@@ -812,8 +824,8 @@ const DOCS = {
           </table>
         </div>
         <figure class="fig">
-          <img src="manual_assets/02_compound_l3.png" alt="Compound search and L3 alignment" />
-          <figcaption>Figure 2. "宝玉 NEAR/15 袭人" filtered to Ch. 23 (comparison set 1 / 3), with Zheng MS p.20 recovered via L3 alignment.</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/02_compound_l3.png"><source src="manual_assets/demo_02_compound_l3.mp4" type="video/mp4" /><img src="manual_assets/demo_02_compound_l3.gif" alt="Compound search and L3 alignment demo" /></video>
+          <figcaption>Figure 2. Live demo: "宝玉 NEAR/15 袭人" filtered to Ch. 23 (set 1 / 3), recovering Zheng MS p.20 via L3 blue dashed alignment.</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>Collapsible Syntax cheat sheet with one-click example pills.</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>Comparison set pager (<code>[</code> / <code>]</code> shortcuts).</span></div>
@@ -850,6 +862,10 @@ const DOCS = {
           <li><strong>Active Viewer, Page Arrows &amp; Synced Step-Reading:</strong> Click any viewer to select it (red frame). Use the left/right canvas arrows or <kbd>←</kbd> / <kbd>→</kbd> to flip pages; with <strong>Sync: On</strong> (<kbd>S</kbd>), all other open editions follow automatically (missing chapters and blank pages stay put). Press <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> to advance/retreat clause-by-clause with a green reading highlight (auto-wrapping across pages and highlighting synced follower spans when Sync is On).</li>
           <li><strong>Customizable Shortcuts (Mac &amp; Windows):</strong> Click <code>⌨ Keys</code> (or press <kbd>?</kbd>) to configure the <kbd>Tab</kbd> step size (12 / 20 / 35 / 50 / 100 chars, full page, or custom count) and rebind any single-key shortcut — defaults: <kbd>Tab</kbd> step clause, <kbd>←</kbd>/<kbd>→</kbd> turn page, <kbd>S</kbd> sync, <kbd>M</kbd> maximize/parallel, <kbd>B</kbd> boxes, <kbd>F</kbd> refocus, <kbd>C</kbd> clip, <kbd>W</kbd>/<kbd>1</kbd>–<kbd>9</kbd> select viewer, <kbd>[</kbd>/<kbd>]</kbd> comparison sets.</li>
         </ul>
+        <figure class="fig">
+          <video autoplay loop muted playsinline controls><source src="manual_assets/demo_03_sync_tab.mp4" type="video/mp4" /><img src="manual_assets/demo_03_sync_tab.gif" alt="Synced turning and Tab step-reading demo" /></video>
+          <figcaption>Figure 3. Live demo: select Gengchen MS → enable Sync → press <code>Tab</code> to step clause-by-clause across all 4 editions → click right arrow to sync-flip leaves.</figcaption>
+        </figure>
       </section>
 
       <section class="sec" id="sec-cite">
@@ -857,8 +873,8 @@ const DOCS = {
         <p><strong>Cite Modal:</strong> Switch between <code>Search Result Group</code> and <code>Currently Viewed Pages</code>, toggle editions, and copy in 5 formats: <code>Merged Footnote</code> (default: edition, chapter, facsimile page + fixed coordinate link <code>?at=</code> without turning OCR strings into textual variants), <code>Per-Edition</code>, <code>Markdown</code>, <code>BibTeX</code>, and <code>Cite Keys</code> (e.g., <code>001-p0101</code>).</p>
         <p><strong>Page Clipping (<code>✂ Clip</code>):</strong> Pure client-side Canvas tool rendering the facsimile crop, boxes, and bibliographic caption bar to PNG (4 crop scopes × 4 box styles). One-click Copy Image, Download PNG, or Copy Citation.</p>
         <figure class="fig">
-          <img src="manual_assets/03_cite_and_clip.png" alt="Clip and Cite dialogs" />
-          <figcaption>Figure 3. Left: Page Clip PNG modal (001-p0101 Jiaxu MS). Right: Cite modal with merged footnote and fixed coordinate link.</figcaption>
+          <video autoplay loop muted playsinline controls poster="manual_assets/03_cite_and_clip.png"><source src="manual_assets/demo_04_clip_cite.mp4" type="video/mp4" /><img src="manual_assets/demo_04_clip_cite.gif" alt="Clip and Cite demo" /></video>
+          <figcaption>Figure 4. Live demo: <code>✂ Clip</code> PNG exporter and fixed-coordinate <code>?at=</code> citation modal.</figcaption>
         </figure>
       </section>
 
@@ -915,7 +931,7 @@ const DOCS = {
         </div>
         <p><strong>Scope &amp; License:</strong> ver1.0 publishes all 9 core facsimile packets totaling <strong>12,630 digitized pages</strong> (581 per-edition chapter navigation entries). Code is released under <strong>MIT License</strong>; original documentation and metadata under <strong>CC BY-SA 4.0</strong>; facsimile images carry <strong>RightsStatements.org CNE/1.0</strong> (non-commercial scholarly use).</p>
       </section>
-      <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
+      <footer class="foot">Digital Hongloumeng (ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   }
 };

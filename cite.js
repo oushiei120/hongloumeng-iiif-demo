@@ -15,7 +15,7 @@
       ocrTag: txt => `OCR「${txt}」`,
       mergedLink: '并观：', mergedBtn: n => `一键并观 ${n} 本`, mergedCount: n => `${n}本并观`,
       bookTitle: '《红楼梦》',
-      site: '红楼梦诸本对校 · IIIF 善本影像检索',
+      site: '数字红楼梦 · 诸本原页检索',
       listSep: '、', headSep: '：', endPunc: '。', colon: '：',
     },
     'zh-Hant': {
@@ -29,7 +29,7 @@
       ocrTag: txt => `OCR「${txt}」`,
       mergedLink: '併觀：', mergedBtn: n => `一鍵併觀 ${n} 本`, mergedCount: n => `${n}本併觀`,
       bookTitle: '《紅樓夢》',
-      site: '紅樓夢諸本對校 · IIIF 善本影像檢索',
+      site: '數字紅樓夢 · 諸本原頁檢索',
       listSep: '、', headSep: '：', endPunc: '。', colon: '：',
     },
     ja: {
@@ -43,7 +43,7 @@
       ocrTag: txt => `OCR「${txt}」`,
       mergedLink: '併観：', mergedBtn: n => `${n}本を一括併観`, mergedCount: n => `${n}本併観`,
       bookTitle: '『紅楼夢』',
-      site: '紅樓夢諸本對校 · IIIF 善本画像検索',
+      site: 'デジタル紅楼夢 · 諸本原葉検索',
       listSep: '、', headSep: '：', endPunc: '。', colon: '：',
     },
     en: {
@@ -57,7 +57,7 @@
       ocrTag: txt => `OCR "${txt}"`,
       mergedLink: 'Parallel view: ', mergedBtn: n => `Open ${n} editions`, mergedCount: n => `${n}-edition view`,
       bookTitle: 'Dream of the Red Chamber',
-      site: 'Hongloumeng Collation · IIIF Facsimile Search',
+      site: 'Digital Hongloumeng · IIIF Facsimile Search',
       listSep: ', ', headSep: ': ', endPunc: '.', colon: ': ',
     },
   };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>红楼梦诸本对校 · 善本原页检索</title>
+<title>数字红楼梦 · 诸本原页检索</title>
 <script src="./vendor/openseadragon.min.js"></script>
 <script src="./cite.js"></script>
 <script src="./clip.js?v=20261223a"></script>
@@ -616,6 +616,58 @@
     padding: 11px 20px; border-top: 1px solid var(--hairline); background: #f5efe4;
   }
 
+  /* ---------- 意见反馈与支持维护弹窗 ---------- */
+  .drawer-foot-bar {
+    flex-shrink: 0; padding: 6px 12px; border-top: 1px solid rgba(42,35,29,0.10);
+    background: #f4efe6; font-size: 11px; color: #6f665c;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .drawer-foot-actions { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .foot-link-btn {
+    border: none; background: transparent; padding: 0; color: #6f665c; font-size: 11px;
+    font-family: inherit; cursor: pointer; text-decoration: none; transition: color 0.14s;
+  }
+  .foot-link-btn:hover { color: var(--cinnabar); text-decoration: underline; }
+  dialog#sponsorDialog, dialog#feedbackDialog {
+    border: none; border-radius: 8px; padding: 0; width: min(500px, calc(100vw - 24px));
+    max-height: calc(100dvh - 36px); background: var(--washi-pure); color: var(--sumi);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48); font-family: var(--sans);
+  }
+  dialog#sponsorDialog::backdrop, dialog#feedbackDialog::backdrop { background: rgba(15, 13, 11, 0.6); }
+  .sp-body { padding: 16px 20px 22px; text-align: center; }
+  .sp-note {
+    margin: 0 0 14px; padding: 10px 13px; border-radius: 6px; text-align: left;
+    background: #f5efe3; border-left: 3px solid var(--cinnabar);
+    font-size: 12.5px; line-height: 1.65; color: var(--sumi-soft);
+  }
+  .sp-qr-wrap {
+    display: inline-block; padding: 10px; border-radius: 10px; background: #fff;
+    border: 1px solid var(--hairline); box-shadow: 0 6px 22px rgba(28, 25, 23, 0.08);
+  }
+  .sp-qr-wrap img { display: block; width: min(230px, 65vw); height: auto; border-radius: 6px; }
+  .sp-cap { margin: 10px 0 0; font-size: 12px; color: var(--stone); }
+  .fb-body { padding: 14px 20px 18px; overflow-y: auto; max-height: calc(100dvh - 150px); font-size: 13px; color: var(--sumi-soft); }
+  .fb-ctx {
+    margin: 0 0 12px; padding: 8px 11px; border-radius: 5px; background: #f3ede2;
+    border: 1px solid rgba(42, 35, 29, 0.12); font-size: 11.8px; color: #5b5248; line-height: 1.55;
+    word-break: break-all;
+  }
+  .fb-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .fb-label { display: block; margin: 10px 0 5px; font-size: 12.2px; font-weight: 600; color: var(--sumi); }
+  .fb-textarea, .fb-input {
+    width: 100%; padding: 8px 10px; border: 1px solid rgba(42, 35, 29, 0.24); border-radius: 5px;
+    background: #fff; color: var(--sumi); font-family: inherit; font-size: 13px; line-height: 1.55;
+  }
+  .fb-textarea { min-height: 104px; resize: vertical; }
+  .fb-textarea:focus, .fb-input:focus { outline: none; border-color: var(--cinnabar); }
+  .fb-status { margin: 9px 0 0; font-size: 12.2px; line-height: 1.5; min-height: 18px; color: #166534; }
+  .fb-status.err { color: var(--cinnabar); }
+  .fb-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 11px 20px; border-top: 1px solid var(--hairline); background: #f5efe4;
+  }
+  .fb-foot-right { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
   /* ---------- 手机底部切换 ---------- */
   .mobile-tabs { display: none; }
 
@@ -730,9 +782,13 @@
     <div class="pane" id="pane-shelf">
       <div class="catalog-list" id="catalogList"></div>
     </div>
-    <div style="flex-shrink:0;padding:6px 14px;border-top:1px solid rgba(42,35,29,0.10);background:#f4efe6;font-size:11px;color:#6f665c;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <div class="drawer-foot-bar">
       <span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:#8c261d;text-decoration:none;font-weight:600;">CC BY-SA 4.0</a> · <a href="http://rightsstatements.org/vocab/CNE/1.0/" target="_blank" rel="noopener" style="color:#6f665c;text-decoration:none;">CNE/1.0</a></span>
-      <span><a href="./data/bibframe.jsonld" target="_blank" rel="noopener" style="color:#6f665c;text-decoration:none;">BIBFRAME 2.0 ↗</a></span>
+      <span class="drawer-foot-actions">
+        <button type="button" class="foot-link-btn" onclick="openFeedbackModal()" data-tx="fbBtn"></button>
+        <button type="button" class="foot-link-btn" onclick="openSponsorModal()" data-tx="spBtn"></button>
+        <a href="./data/bibframe.jsonld" target="_blank" rel="noopener" class="foot-link-btn">BIBFRAME 2.0 ↗</a>
+      </span>
     </div>
   </aside>
 
@@ -794,11 +850,56 @@
   </div>
 </dialog>
 
+<dialog id="sponsorDialog" aria-labelledby="spTitle">
+  <div class="help-head">
+    <h2 id="spTitle" data-tx="spTitle"></h2>
+    <button class="sub-btn" onclick="document.getElementById('sponsorDialog').close()" data-tx="helpClose"></button>
+  </div>
+  <div class="sp-body">
+    <p class="sp-note" data-tx="spNote"></p>
+    <div class="sp-qr-wrap">
+      <img src="./manual_assets/alipay_sponsor.jpg" alt="Alipay Sponsor QR" loading="lazy" />
+    </div>
+    <p class="sp-cap" data-tx="spCap"></p>
+  </div>
+</dialog>
+
+<dialog id="feedbackDialog" aria-labelledby="fbTitle">
+  <div class="help-head">
+    <h2 id="fbTitle" data-tx="fbTitle"></h2>
+    <button class="sub-btn" onclick="document.getElementById('feedbackDialog').close()" data-tx="helpClose"></button>
+  </div>
+  <div class="fb-body" id="fbBody"></div>
+  <div class="fb-foot" id="fbFoot"></div>
+</dialog>
+
 <script>
 const I18N = {
   zh: {
-    title: "红楼梦诸本对校 · 善本原页检索",
+    title: "数字红楼梦 · 诸本原页检索",
     pilot: "v1.0",
+    fbBtn: "✉ 意见反馈",
+    spBtn: "☕ 支持维护",
+    spTitle: "支持维护 · 数字红楼梦",
+    spNote: "本平台完全免费开放，无任何付费功能；赞赏纯属自愿，仅用于分担云存储流量与古籍 OCR 识别成本，不涉及古籍影印图像售卖。感谢每一份支持！",
+    spCap: "支付宝扫一扫（自愿赞赏服务器与 OCR 维护成本）",
+    fbTitle: "意见反馈与勘误汇报",
+    fbCtxPrefix: "已自动附带当前定位现场：",
+    fbCatLabel: "反馈类型",
+    fbCats: ["OCR / 页码纠错", "功能建议", "版权联系", "其他"],
+    fbMsgLabel: "具体说明",
+    fbMsgPh: "例如：某本某页识别有误、回次错位、联动翻页异常或功能改进建议…",
+    fbMailLabel: "您的联系邮箱（选填，便于回复）",
+    fbMailPh: "name@example.com",
+    fbSendEmail: "直接发送到邮箱",
+    fbOpenGh: "GitHub 反馈 ↗",
+    fbCopy: "复制反馈文本",
+    fbCopied: "已复制完整反馈内容（含当前版本、页码与复现链接）",
+    fbSending: "正在发送至作者邮箱…",
+    fbSentOk: "已成功发送至作者邮箱，感谢反馈！",
+    fbSendErr: "直发失败（可能受当前网络限制），可点击右侧「GitHub 反馈」或「复制反馈文本」。",
+    fbNeedMsg: "请先填写具体反馈内容。",
+    fbNoEndpoint: "作者尚未配置直发邮箱地址，请点击「GitHub 反馈」或「复制反馈文本」。",
     help: "快速说明",
     manualLink: "使用手册 ↗",
     resizerTip: "拖拽调整左栏宽度（双击复位）",
@@ -984,8 +1085,30 @@ const I18N = {
       <p>各本影像以 IIIF Presentation v3 公开：<a href="${col}" target="_blank" rel="noopener">IIIF Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">在 Mirador 3 中打开 ↗</a>。原创说明文档、结构化元数据与检索索引遵循 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 许可，代码与构建脚本遵循 MIT 许可；数字化影印出版物图像标注为 <a href="http://rightsstatements.org/vocab/CNE/1.0/" target="_blank" rel="noopener">RightsStatements.org CNE/1.0</a>（仅限非营利学术比勘）。</p>`
   },
   'zh-Hant': {
-    title: "紅樓夢諸本對校 · 善本原頁檢索",
+    title: "數字紅樓夢 · 諸本原頁檢索",
     pilot: "v1.0",
+    fbBtn: "✉ 意見回饋",
+    spBtn: "☕ 支持維護",
+    spTitle: "支持維護 · 數字紅樓夢",
+    spNote: "本平台完全免費開放，無任何付費功能；贊賞純屬自願，僅用於分擔雲端儲存流量與古籍 OCR 識別成本，不涉及古籍影印圖像售賣。感謝每一份支持！",
+    spCap: "支付寶掃一掃（自願贊助伺服器與 OCR 維護成本）",
+    fbTitle: "意見回饋與勘誤回報",
+    fbCtxPrefix: "已自動附帶目前定位現場：",
+    fbCatLabel: "回饋類型",
+    fbCats: ["OCR / 頁碼糾錯", "功能建議", "版權聯繫", "其他"],
+    fbMsgLabel: "具體說明",
+    fbMsgPh: "例如：某本某頁辨識有誤、回次錯位、聯動翻頁異常或功能建議…",
+    fbMailLabel: "您的聯絡信箱（選填，便於回覆）",
+    fbMailPh: "name@example.com",
+    fbSendEmail: "直接傳送至信箱",
+    fbOpenGh: "GitHub 回報 ↗",
+    fbCopy: "複製回饋內容",
+    fbCopied: "已複製完整回饋內容（含目前版本、頁碼與復現連結）",
+    fbSending: "正在傳送至作者信箱…",
+    fbSentOk: "已成功傳送至作者信箱，感謝回饋！",
+    fbSendErr: "直傳失敗，可點擊「GitHub 回報」或「複製回饋內容」。",
+    fbNeedMsg: "請先填寫具體回饋內容。",
+    fbNoEndpoint: "作者尚未設定直傳信箱，請使用「GitHub 回報」或「複製回饋內容」。",
     help: "快速說明",
     manualLink: "使用手冊 ↗",
     resizerTip: "拖曳調整左欄寬度（雙擊復位）",
@@ -1169,8 +1292,30 @@ const I18N = {
       <p>各本影像以 IIIF Presentation v3 公開：<a href="${col}" target="_blank" rel="noopener">IIIF Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">在 Mirador 3 中打開 ↗</a>。原創說明文件、結構化元資料與檢索索引遵循 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>，程式碼遵循 MIT；影印出版物圖像標註為 <a href="http://rightsstatements.org/vocab/CNE/1.0/" target="_blank" rel="noopener">CNE/1.0</a>（僅限非營利學術比勘）。</p>`
   },
   ja: {
-    title: "紅樓夢諸本對校 · 善本原葉検索",
+    title: "デジタル紅楼夢 · 諸本原葉検索",
     pilot: "v1.0",
+    fbBtn: "✉ フィードバック",
+    spBtn: "☕ 維持支援",
+    spTitle: "維持支援 ・ デジタル紅楼夢",
+    spNote: "本プラットフォームは完全無料・公開であり有料機能はありません。ご支援は任意であり、クラウド画像配信費および古籍 OCR 処理費の維持にのみ充てられます（影印画像の販売ではありません）。",
+    spCap: "Alipay（支付宝）QR コード（サーバー・OCR 維持費の任意支援）",
+    fbTitle: "ご意見・誤植報告",
+    fbCtxPrefix: "現在の閲覧コンテキスト（自動添付）：",
+    fbCatLabel: "種別",
+    fbCats: ["OCR・頁順の誤り", "機能要望", "権利・削除連絡", "その他"],
+    fbMsgLabel: "内容",
+    fbMsgPh: "OCR 誤読、回次境界のずれ、機能改善のご提案などをご記入ください…",
+    fbMailLabel: "返信先メールアドレス（任意）",
+    fbMailPh: "name@example.com",
+    fbSendEmail: "メールで送信",
+    fbOpenGh: "GitHub で報告 ↗",
+    fbCopy: "内容をコピー",
+    fbCopied: "閲覧情報を含む報告テキストをコピーしました",
+    fbSending: "送信中…",
+    fbSentOk: "送信が完了しました。ご協力ありがとうございます！",
+    fbSendErr: "直接送信できませんでした。GitHub 報告またはコピーをご利用ください。",
+    fbNeedMsg: "報告内容をご入力ください。",
+    fbNoEndpoint: "メール送信先が未設定のため、GitHub 報告またはコピーをご利用ください。",
     help: "クイック",
     manualLink: "マニュアル ↗",
     resizerTip: "ドラッグで左欄の幅を調整（ダブルクリックで戻す）",
@@ -1356,8 +1501,30 @@ const I18N = {
       <p>各本画像は IIIF Presentation v3 で公開しています：<a href="${col}" target="_blank" rel="noopener">IIIF Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">Mirador 3 で開く ↗</a>。オリジナル文書・構造化メタデータ・検索索引は <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>、コードは MIT ライセンスで提供します。影印出版物画像は <a href="http://rightsstatements.org/vocab/CNE/1.0/" target="_blank" rel="noopener">RightsStatements.org CNE/1.0</a>（非営利の学術校勘限定）です。</p>`
   },
   en: {
-    title: "Hongloumeng Collation · IIIF Facsimile Search",
+    title: "Digital Hongloumeng · IIIF Facsimile Search",
     pilot: "v1.0",
+    fbBtn: "✉ Feedback",
+    spBtn: "☕ Support",
+    spTitle: "Support · Digital Hongloumeng",
+    spNote: "This platform is completely free and open-access with no paid features. Voluntary tips only help cover cloud image bandwidth and ancient-book OCR costs, and never constitute a sale of facsimile images.",
+    spCap: "Scan with Alipay (voluntary hosting & OCR support)",
+    fbTitle: "Feedback & Errata Report",
+    fbCtxPrefix: "Auto-attached viewing context:",
+    fbCatLabel: "Category",
+    fbCats: ["OCR / Page Errata", "Feature Suggestion", "Rights Inquiry", "Other"],
+    fbMsgLabel: "Details",
+    fbMsgPh: "Report an OCR typo, chapter boundary mismatch, or suggest an improvement…",
+    fbMailLabel: "Your email (optional, for reply)",
+    fbMailPh: "name@example.com",
+    fbSendEmail: "Send to Email",
+    fbOpenGh: "Open GitHub Issue ↗",
+    fbCopy: "Copy Report",
+    fbCopied: "Copied full report (including edition, page, and link)",
+    fbSending: "Sending to author's inbox…",
+    fbSentOk: "Sent successfully — thank you for your feedback!",
+    fbSendErr: "Direct send failed; please use GitHub Issue or Copy Report.",
+    fbNeedMsg: "Please enter your feedback first.",
+    fbNoEndpoint: "Direct email endpoint not yet configured; please use GitHub Issue or Copy Report.",
     help: "Quick Help",
     manualLink: "User Guide ↗",
     resizerTip: "Drag to resize left panel (double-click to reset)",
@@ -3300,6 +3467,7 @@ function applyLangUI() {
   updateSyncBtn();
   refreshActiveBadges();
   if (document.getElementById('kbDialog')?.open) renderShortcutModal();
+  if (document.getElementById('feedbackDialog')?.open) renderFeedbackModal();
   if (window.HLMEditionInfo) HLMEditionInfo.setLang(LANG);
   updateStageCaption();
   updateComparisonNav();
@@ -3954,6 +4122,140 @@ async function stepReading(dir = 1) {
 
   if (SYNC_READING && VIEWERS.length > 1) {
     syncFollowersForReading(edId, targetPno, start, end, seq);
+  }
+}
+
+function openSponsorModal() {
+  const dlg = document.getElementById('sponsorDialog');
+  if (dlg && !dlg.open) dlg.showModal();
+}
+
+// 意见直达邮箱接口（支持 FormSubmit.co: https://formsubmit.co/ajax/<你的邮箱> 或 Formspree: https://formspree.io/f/<id>）
+const FEEDBACK_ENDPOINT = '';
+let FB_CAT_IDX = 0;
+
+function collectFeedbackContext() {
+  const v = getActiveViewer();
+  const edName = (v && v._meta && v._meta.ed) ? editionLabel(v._meta.ed) : '';
+  const edId = (v && v._meta) ? v._meta.ed_id : '';
+  const pno = (v && v._meta) ? v._meta.currentPageNo : '';
+  const q = (document.getElementById('queryInput')?.value || '').trim();
+  const baseUrl = (window.HLM_PUBLIC_SITE || 'https://oushiei120.github.io/hongloumeng-iiif-demo/').replace(/\/$/, '') + '/';
+  const deepUrl = (edId && pno) ? `${baseUrl}?at=${encodeURIComponent(edId + ':' + pno)}` : location.href;
+  const parts = [];
+  if (edName && pno) parts.push(`${edName} p.${pno}`);
+  if (q) parts.push(`q=${q}`);
+  return { edName, edId, pno, q, deepUrl, summary: parts.length ? parts.join(' · ') : '主界面' };
+}
+
+function openFeedbackModal() {
+  renderFeedbackModal();
+  const dlg = document.getElementById('feedbackDialog');
+  if (dlg && !dlg.open) dlg.showModal();
+}
+
+function setFeedbackCat(idx) {
+  FB_CAT_IDX = idx;
+  document.querySelectorAll('#fbBody .kb-chip').forEach((b, i) => b.classList.toggle('active', i === idx));
+}
+
+function renderFeedbackModal() {
+  const body = document.getElementById('fbBody');
+  const foot = document.getElementById('fbFoot');
+  if (!body || !foot) return;
+  const t = I18N[LANG];
+  const ctx = collectFeedbackContext();
+  const prevMsg = document.getElementById('fbMsgInput')?.value || '';
+  const prevMail = document.getElementById('fbMailInput')?.value || '';
+  const catsHtml = (t.fbCats || []).map((c, i) =>
+    `<button type="button" class="kb-chip ${i === FB_CAT_IDX ? 'active' : ''}" onclick="setFeedbackCat(${i})">${esc(c)}</button>`
+  ).join('');
+  body.innerHTML = `
+    <div class="fb-ctx"><strong>${esc(t.fbCtxPrefix)}</strong>${esc(ctx.summary)}<br>${esc(ctx.deepUrl)}</div>
+    <label class="fb-label">${esc(t.fbCatLabel)}</label>
+    <div class="fb-cats">${catsHtml}</div>
+    <label class="fb-label" for="fbMsgInput">${esc(t.fbMsgLabel)}</label>
+    <textarea id="fbMsgInput" class="fb-textarea" placeholder="${esc(t.fbMsgPh)}">${esc(prevMsg)}</textarea>
+    <label class="fb-label" for="fbMailInput">${esc(t.fbMailLabel)}</label>
+    <input id="fbMailInput" type="email" class="fb-input" placeholder="${esc(t.fbMailPh)}" value="${esc(prevMail)}" />
+    <div id="fbStatus" class="fb-status"></div>
+  `;
+  foot.innerHTML = `
+    <button type="button" class="sub-btn" onclick="copyFeedbackReport()">${esc(t.fbCopy)}</button>
+    <span class="fb-foot-right">
+      <button type="button" class="sub-btn" onclick="openGithubFeedback()">${esc(t.fbOpenGh)}</button>
+      ${FEEDBACK_ENDPOINT ? `<button type="button" class="cite-btn" id="fbSendBtn" onclick="submitFeedbackEmail()">${esc(t.fbSendEmail)}</button>` : ''}
+    </span>
+  `;
+}
+
+function buildFeedbackPayload() {
+  const t = I18N[LANG];
+  const ctx = collectFeedbackContext();
+  const cat = (t.fbCats && t.fbCats[FB_CAT_IDX]) || 'Feedback';
+  const msg = (document.getElementById('fbMsgInput')?.value || '').trim();
+  const mail = (document.getElementById('fbMailInput')?.value || '').trim();
+  const text = `[${cat}]\n${msg}\n\n---\nContext: ${ctx.summary}\nLink: ${ctx.deepUrl}${mail ? `\nReply-To: ${mail}` : ''}`;
+  return { cat, msg, mail, ctx, text };
+}
+
+function copyFeedbackReport() {
+  const t = I18N[LANG];
+  const st = document.getElementById('fbStatus');
+  const p = buildFeedbackPayload();
+  if (!p.msg) {
+    if (st) { st.className = 'fb-status err'; st.textContent = t.fbNeedMsg; }
+    return;
+  }
+  navigator.clipboard.writeText(p.text).then(() => {
+    if (st) { st.className = 'fb-status'; st.textContent = t.fbCopied; }
+  }).catch(() => {});
+}
+
+function openGithubFeedback() {
+  const p = buildFeedbackPayload();
+  const title = `[${p.cat}] ${p.ctx.summary}`;
+  const url = `https://github.com/oushiei120/hongloumeng-iiif-demo/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(p.text)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+async function submitFeedbackEmail() {
+  const t = I18N[LANG];
+  const st = document.getElementById('fbStatus');
+  const btn = document.getElementById('fbSendBtn');
+  const p = buildFeedbackPayload();
+  if (!p.msg) {
+    if (st) { st.className = 'fb-status err'; st.textContent = t.fbNeedMsg; }
+    return;
+  }
+  if (!FEEDBACK_ENDPOINT) {
+    if (st) { st.className = 'fb-status err'; st.textContent = t.fbNoEndpoint; }
+    return;
+  }
+  if (btn) btn.disabled = true;
+  if (st) { st.className = 'fb-status'; st.textContent = t.fbSending; }
+  try {
+    const res = await fetch(FEEDBACK_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: `[数字红楼梦反馈] ${p.cat} · ${p.ctx.summary}`,
+        category: p.cat,
+        message: p.msg,
+        email: p.mail || undefined,
+        context: p.ctx.summary,
+        link: p.ctx.deepUrl,
+        _honey: ''
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (st) { st.className = 'fb-status'; st.textContent = t.fbSentOk; }
+    const ta = document.getElementById('fbMsgInput');
+    if (ta) ta.value = '';
+  } catch (e) {
+    if (st) { st.className = 'fb-status err'; st.textContent = t.fbSendErr; }
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 
