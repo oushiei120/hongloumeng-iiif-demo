@@ -3,21 +3,15 @@
 
   const I18N = {
     zh: {
-      modalTitle: '版本书志详情 · 九部核心版本（附三种参考）',
+      modalTitle: '底本说明 · 九种核心影印材料（附三种参考）',
       close: '关闭',
-      originalSec: '一、原抄本 / 原刻本本体书志（参照 IFLA LRM 原件与文本层）',
-      localSec: '二、本系统数字化影印载体（参照 IFLA LRM 影印载体层）',
+      originalSec: '一、已核验的基本信息',
+      localSec: '二、本系统影印载体与接口',
       fRepo: '原件现存藏馆',
-      fDate: '推算年代',
-      fBasis: '断代依据',
       fExtant: '现存回数',
       fInterp: '整理与配补说明',
-      fLineage: '版本系统与亲缘',
-      fProv: '流传与递藏',
+      fLineage: '版本类型',
       fFormat: '版式与批语',
-      fFacs: '常见权威影印本',
-      fNotes: '学术注记',
-      fLocalFile: '本地文件',
       fPureRange: '影印入检页序区间',
       fTotalPages: (n) => `PDF 共 ${n.toLocaleString()} 页`,
       manifestLink: 'IIIF v3 Manifest ↗',
@@ -25,29 +19,20 @@
       statusLocalOnly: '本地可阅原图',
       statusPending: '原刻待收集',
       statusPublic: '已全本接入',
-      statusRefOnly: '参考书志（未入检）',
-      briefSep: ' · ',
+      statusRefOnly: '参考条目（未入检）',
       noFacFile: '待收集（暂未入库原刻影印PDF）',
       briefPrefixRepo: '藏馆：',
-      briefPrefixDate: '年代：',
-      briefPrefixLine: '系统：',
     },
     'zh-Hant': {
-      modalTitle: '版本書誌詳情 · 九部核心版本（附三種參考）',
+      modalTitle: '底本說明 · 九種核心影印材料（附三種參考）',
       close: '關閉',
-      originalSec: '一、原抄本 / 原刻本本體書誌（參照 IFLA LRM 原件與文本層）',
-      localSec: '二、本系統數位化影印載體（參照 IFLA LRM 影印載體層）',
+      originalSec: '一、已核驗的基本資訊',
+      localSec: '二、本系統影印載體與介面',
       fRepo: '原件現存藏館',
-      fDate: '推算年代',
-      fBasis: '斷代依據',
       fExtant: '現存回數',
       fInterp: '整理與配補說明',
-      fLineage: '版本系統與親緣',
-      fProv: '流傳與遞藏',
+      fLineage: '版本類型',
       fFormat: '版式與批語',
-      fFacs: '常見權威影印本',
-      fNotes: '學術註記',
-      fLocalFile: '本機檔案',
       fPureRange: '影印入檢頁序區間',
       fTotalPages: (n) => `PDF 共 ${n.toLocaleString()} 頁`,
       manifestLink: 'IIIF v3 Manifest ↗',
@@ -55,29 +40,20 @@
       statusLocalOnly: '本機可閱原圖',
       statusPending: '原刻待收集',
       statusPublic: '已全本接入',
-      statusRefOnly: '參考書誌（未入檢）',
-      briefSep: ' · ',
+      statusRefOnly: '參考條目（未入檢）',
       noFacFile: '待收集（暫未入庫原刻影印PDF）',
       briefPrefixRepo: '藏館：',
-      briefPrefixDate: '年代：',
-      briefPrefixLine: '系統：',
     },
     ja: {
-      modalTitle: '版本書誌詳細 ・ 核心九種（附・参考三種）',
+      modalTitle: '底本注記 ・ 核心九種（附・参考三種）',
       close: '閉じる',
-      originalSec: '一、原鈔本・原刊本 本体の書誌（IFLA LRM 原本・本文層参照）',
-      localSec: '二、本システム影印デジタル資料（IFLA LRM 影印媒体層参照）',
+      originalSec: '一、確認済みの基本情報',
+      localSec: '二、本システム収録影印資料',
       fRepo: '原本所蔵機関',
-      fDate: '成立・書写年代',
-      fBasis: '年代根拠',
       fExtant: '現存回次',
       fInterp: '整理・補配注記',
-      fLineage: '版本系統と親縁',
-      fProv: '伝来・旧蔵',
-      fFormat: '書誌・批語形態',
-      fFacs: '代表的な影印本',
-      fNotes: '考証注記',
-      fLocalFile: 'ローカルPDF',
+      fLineage: '版本種別',
+      fFormat: '行款・批語形態',
       fPureRange: '収録影印頁序区間',
       fTotalPages: (n) => `PDF 全 ${n.toLocaleString()} 頁`,
       manifestLink: 'IIIF v3 Manifest ↗',
@@ -85,29 +61,20 @@
       statusLocalOnly: '原葉閲覧対応',
       statusPending: '原刻未収集',
       statusPublic: '全本収録済',
-      statusRefOnly: '書誌参照（検索対象外）',
-      briefSep: ' ・ ',
+      statusRefOnly: '参考項目（検索対象外）',
       noFacFile: '未収集（原刻影印PDF未収録）',
       briefPrefixRepo: '所蔵：',
-      briefPrefixDate: '年代：',
-      briefPrefixLine: '系統：',
     },
     en: {
-      modalTitle: 'Edition Bibliography · 9 Core Editions (+ 3 Reference)',
+      modalTitle: 'Edition Notes · 9 Core Facsimiles (+ 3 Reference)',
       close: 'Close',
-      originalSec: 'I. Original Manuscript / Print Metadata (IFLA LRM Reference)',
-      localSec: 'II. Digitized Facsimile Packet Used Here',
+      originalSec: 'I. Verified Edition Facts',
+      localSec: 'II. Digitized Facsimile & Links',
       fRepo: 'Original Holding',
-      fDate: 'Estimated Date',
-      fBasis: 'Dating Basis',
       fExtant: 'Extant Chapters',
       fInterp: 'Editing & Supplied Leaves',
-      fLineage: 'Lineage & Affinity',
-      fProv: 'Provenance',
-      fFormat: 'Format & Commentary',
-      fFacs: 'Standard Facsimiles',
-      fNotes: 'Scholarly Notes',
-      fLocalFile: 'Local PDF',
+      fLineage: 'Edition Type',
+      fFormat: 'Layout & Notes',
       fPureRange: 'Indexed PDF Page Range',
       fTotalPages: (n) => `${n.toLocaleString()} PDF pp.`,
       manifestLink: 'IIIF v3 Manifest ↗',
@@ -116,11 +83,8 @@
       statusPending: 'Pending acquisition',
       statusPublic: 'Full edition live',
       statusRefOnly: 'Reference only',
-      briefSep: ' · ',
       noFacFile: 'Pending acquisition (no facsimile PDF archived yet).',
       briefPrefixRepo: 'Held: ',
-      briefPrefixDate: 'Date: ',
-      briefPrefixLine: 'Lineage: ',
     }
   };
 
@@ -274,18 +238,13 @@
       : lng === 'en' ? (ed.repo_short_en || ed.repository_en || ed.repository_zh)
       : lng === 'zh-Hant' ? (ed.repo_short_zh_hant || ed.repo_short_zh || ed.repository_zh)
       : (ed.repo_short_zh || ed.repository_zh);
-    const dt = lng === 'ja' ? (ed.date_short_ja || ed.dated_period_ja)
-      : lng === 'en' ? (ed.date_short_en || ed.dated_period_en || ed.dated_period)
-      : lng === 'zh-Hant' ? (ed.date_short_zh_hant || ed.date_short_zh || ed.dated_period)
-      : (ed.date_short_zh || ed.dated_period);
-    const ln = lng === 'ja' ? (ed.lineage_short_ja || ed.edition_lineage_ja)
-      : lng === 'en' ? (ed.lineage_short_en || ed.edition_lineage_en || ed.edition_lineage)
-      : lng === 'zh-Hant' ? (ed.lineage_short_zh_hant || ed.lineage_short_zh || ed.edition_lineage)
-      : (ed.lineage_short_zh || ed.edition_lineage);
+    const vtype = lng === 'ja' ? (ed.version_type_ja || ed.version_type || '')
+      : lng === 'en' ? (ed.version_type_en || ed.version_type || '')
+      : lng === 'zh-Hant' ? (ed.version_type_zh_hant || ed.version_type || '')
+      : (ed.version_type || '');
     return `<div class="cat-bib">`
       + `<span>${esc(t.briefPrefixRepo + repo)}</span>`
-      + `<span class="bib-sep">·</span><span>${esc(t.briefPrefixDate + dt)}</span>`
-      + `<span class="bib-sep">·</span><span>${esc(t.briefPrefixLine + ln)}</span>`
+      + (vtype ? `<span class="bib-sep">·</span><span>${esc(vtype)}</span>` : '')
       + `</div>`;
   }
 
@@ -343,18 +302,10 @@
       : lng === 'en' ? (ed.repository_en || ed.repository_zh)
       : lng === 'zh-Hant' ? (ed.repository_zh_hant || ed.repository_zh)
       : ed.repository_zh;
-    const dt = pickField(ed, 'dated_period', lng);
-    const basis = pickField(ed, 'dating_basis', lng);
+    const vtype = pickField(ed, 'version_type', lng);
     const extant = pickField(ed, 'chapters_extant', lng);
     const interp = pickField(ed, 'interpolated_chapters', lng);
-    const lineage = pickField(ed, 'edition_lineage', lng);
-    const prov = pickField(ed, 'provenance_summary', lng);
     const fmt = pickField(ed, 'physical_format', lng);
-    const facs = (lng === 'ja' ? ed.reference_facsimiles_ja
-      : lng === 'en' ? ed.reference_facsimiles_en
-      : lng === 'zh-Hant' ? ed.reference_facsimiles_zh_hant
-      : ed.reference_facsimiles) || ed.reference_facsimiles || [];
-    const notes = pickField(ed, 'scholarly_notes', lng);
     const fac = ed.local_facsimile || {};
     const facNotes = (lng === 'ja' ? fac.notes_ja
       : lng === 'en' ? fac.notes_en
@@ -368,6 +319,7 @@
       : lng === 'zh-Hant' ? (DATA.editorial_note_zh_hant || DATA.editorial_note_zh)
       : DATA.editorial_note_zh;
 
+    // 仅展示已直接核验的基本信息，不堆叠未经逐件考证的推算年代、递藏史或无关参考书目
     const body = DLG.querySelector('.hlm-edinfo-body');
     body.innerHTML = `
       <div class="hlm-ed-head">
@@ -383,15 +335,10 @@
       <div class="hlm-ed-sec"><span>${esc(t.originalSec)}</span></div>
       <dl class="hlm-ed-dl">
         <dt>${esc(t.fRepo)}</dt><dd>${esc(repo)}${lng !== 'en' && ed.repository_en ? ` <span style="color:#786f64">(${esc(ed.repository_en)})</span>` : ''}${Array.isArray(ed.providers) && ed.providers.length ? ' ' + ed.providers.map(p => `<a href="${esc(p.id)}" target="_blank" rel="noopener" style="font-size:11px;color:#8c261d;text-decoration:none;border:1px solid rgba(140,38,29,0.28);padding:0 5px;border-radius:3px;margin-left:4px;">Wikidata ↗</a>`).join('') : ''}</dd>
-        <dt>${esc(t.fDate)}</dt><dd>${esc(dt)}</dd>
-        <dt>${esc(t.fBasis)}</dt><dd>${esc(basis)}</dd>
-        <dt>${esc(t.fExtant)}</dt><dd>${esc(extant)}</dd>
-        <dt>${esc(t.fInterp)}</dt><dd>${esc(interp)}</dd>
-        <dt>${esc(t.fLineage)}</dt><dd>${esc(lineage)}</dd>
-        <dt>${esc(t.fProv)}</dt><dd>${esc(prov)}</dd>
-        <dt>${esc(t.fFormat)}</dt><dd>${esc(fmt)}</dd>
-        <dt>${esc(t.fFacs)}</dt><dd><ul>${facs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></dd>
-        <dt>${esc(t.fNotes)}</dt><dd>${esc(notes)}</dd>
+        ${vtype ? `<dt>${esc(t.fLineage)}</dt><dd>${esc(vtype)}</dd>` : ''}
+        ${extant ? `<dt>${esc(t.fExtant)}</dt><dd>${esc(extant)}</dd>` : ''}
+        ${fmt ? `<dt>${esc(t.fFormat)}</dt><dd>${esc(fmt)}</dd>` : ''}
+        ${interp ? `<dt>${esc(t.fInterp)}</dt><dd>${esc(interp)}</dd>` : ''}
       </dl>
       <div class="hlm-ed-sec"><span>${esc(t.localSec)}</span></div>
       <div class="hlm-ed-localbox">

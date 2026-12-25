@@ -112,15 +112,18 @@
       box-shadow: none !important;
     }
     .rail-top {
-      flex-direction: row; align-items: center; padding: 0 8px; gap: 4px; width: 100%;
+      flex-direction: row; align-items: center; padding: 0 6px; gap: 2px; width: 100%;
+      overflow-x: auto; scrollbar-width: none;
     }
+    .rail-top::-webkit-scrollbar { display: none; }
     .brand-row {
-      padding: 0 8px 0 2px; margin-bottom: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1);
+      padding: 0 6px 0 2px; margin-bottom: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
     }
     .brand-name { display: none; }
-    .nav-btn { width: auto; padding: 6px 10px; gap: 6px; }
-    .nav-btn.active::before { left: 8px; right: 8px; top: auto; bottom: 0; width: auto; height: 2px; }
-    .nav-lbl { opacity: 1; transform: none; font-size: 12.5px; }
+    .nav-btn { width: auto; padding: 6px 7px; gap: 4px; flex-shrink: 0; }
+    .nav-btn.active::before { left: 6px; right: 6px; top: auto; bottom: 0; width: auto; height: 2px; }
+    .nav-lbl { opacity: 1; transform: none; font-size: 11.5px; }
     .rail-foot { display: none; }
     .stage-shell { margin-left: 0 !important; height: calc(100dvh - 42px); }
   }
@@ -174,7 +177,7 @@
 </main>
 
 <script>
-const BUILD_VER = '20261225e';
+const BUILD_VER = '20261225f';
 const MODULES = {
   search: `./search.html?embed=1&v=${BUILD_VER}`,
   gengchen: `./gengchen_reader.html?embed=1&v=${BUILD_VER}`,

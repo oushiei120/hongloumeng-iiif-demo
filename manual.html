@@ -209,6 +209,11 @@
     .seg-btn { padding: 3px 7px; font-size: 11.5px; }
     .back-btn { padding: 4px 8px; font-size: 11.5px; }
   }
+  @media (max-width: 640px) {
+    .brand-title { display: none; }
+    .hero h1 { font-size: 20px; }
+    section.sec h2 { font-size: 17.5px; }
+  }
 </style>
 </head>
 <body>
@@ -253,7 +258,7 @@ const DOCS = {
       ['#sec-layers', '3. L1–L3 三层定位与框色'],
       ['#sec-compare', '4. 多版本对比、基准与快捷键'],
       ['#sec-cite', '5. 生成引用与原页切片导出'],
-      ['#sec-bib', '6. 书志详情与开放数据导出'],
+      ['#sec-bib', '6. 底本说明与开放导出'],
       ['#sec-i18n', '7. 四语种切换与 URL 深链'],
       ['#sec-editions', '8. 核心底本范围与许可说明']
     ],
@@ -269,7 +274,7 @@ const DOCS = {
         <div class="try-links">
           <a class="try-btn" href="${lnk('病如西子胜三分', '&eds=1-8')}" target="_blank" rel="noopener">试试：病如西子胜三分 ↗</a>
           <a class="try-btn" href="${lnk('似?非?', '&eds=1-8')}" target="_blank" rel="noopener">试试单字通配：似?非? ↗</a>
-          <a class="try-btn" href="${lnk('宝玉 NEAR/15 袭人', '&eds=1-8&hit=4')}" target="_blank" rel="noopener">试试临近检索：宝玉 NEAR/15 袭人 ↗</a>
+          <a class="try-btn" href="${lnk('宝玉 NEAR/15 袭人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">试试临近检索：宝玉 NEAR/15 袭人 ↗</a>
         </div>
         <figure class="fig">
           <img src="manual_assets/01_overview.png" alt="界面总览" />
@@ -302,7 +307,7 @@ const DOCS = {
         </div>
         <figure class="fig">
           <img src="manual_assets/02_compound_l3.png" alt="复合检索与 L3 基准对位" />
-          <figcaption>图 2　展开「语法速查」执行「宝玉 NEAR/15 袭人」（第 23 回第 4 / 12 处对比），L3 蓝虚框自动拉回郑藏本 p.20。</figcaption>
+          <figcaption>图 2　执行「宝玉 NEAR/15 袭人」并限定第 23 回（第 1 / 3 处对比），L3 蓝虚框自动拉回郑藏本 p.20。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>折叠式「语法速查」抽屉：点击任一示例胶囊即可填入并搜索。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>多处对比翻页器：显示 <code>第 X / Y 处对比</code>，支持 <code>[</code> / <code>]</code> 快捷键。</span></div>
@@ -344,21 +349,21 @@ const DOCS = {
 
       <section class="sec" id="sec-cite">
         <h2><span class="sec-num">05</span>生成引用与原页切片导出</h2>
-        <p><strong>生成引用（合并简注与单条深链）：</strong>检索后点击结果列表上方的「生成引用」，可自由开关要引用的底本，并切换 5 种格式——<code>脚注简注</code>（默认：合并为一条紧凑脚注，仅单注异文与推定对应，并附唯一一条 <code>?q=...&amp;eds=...&amp;hit=...</code> 短并观链接）、<code>逐本分条</code>（含 <code>?at=</code> 逐字坐标链接）、<code>Markdown</code>、<code>BibTeX</code>、<code>仅引用键</code>（如 <code>001-p0101</code>）。</p>
+        <p><strong>生成引用（固定坐标与双口径）：</strong>检索后点击「生成引用」，可自由切换<code>本组检索结果</code>或<code>当前可见页面</code>（翻页后自动切到当前页），勾选要引用的底本并切换 5 种格式——<code>脚注简注</code>（默认：仅报出版本、回次与影印页码，附带固定版本页区坐标的 <code>?at=</code> 链接，不将 OCR 文本自动写成原书异文）、<code>逐本分条</code>、<code>Markdown</code>、<code>BibTeX</code> 与 <code>仅引用键</code>（如 <code>001-p0101</code>）。</p>
         <p><strong>单本原页引证切片（<code>✂ 切片</code>）：</strong>每个影像窗口右上角均提供浏览器端纯前端 Canvas 切片工具，无需服务器即可把原图、定位框与学术题签合成为高清 PNG。支持 4 种裁切范围（适中 / 紧凑 / 当前视窗 / 整叶）与 4 种标框样式（单字细框 / 句段外框 / 浅红底高亮 / 无框纯原图），可一键复制图片、下载 PNG 或复制单本引文。</p>
         <figure class="fig">
           <img src="manual_assets/03_cite_and_clip.png" alt="切片导出与生成引用双弹窗" />
-          <figcaption>图 3　左：单本引证切片弹窗（裁切范围、标框样式与底部出处题签）；右：生成引用弹窗（默认合并简注与单条并观深链）。</figcaption>
+          <figcaption>图 3　左：单本引证切片弹窗（裁切范围、标框样式与底部出处题签）；右：生成引用弹窗（默认合并简注与固定坐标深链）。</figcaption>
         </figure>
       </section>
 
       <section class="sec" id="sec-bib">
-        <h2><span class="sec-num">06</span>书志详情与开放数据导出</h2>
-        <p>在左侧切换到「底本书架」标签页，点击任意底本的「书志详情」即可查看九部核心版本（附三种参考）的完整书志总谱。每个条目严格区分<strong>一、原抄本 / 原刻本本体书志</strong>与<strong>二、本库所据数字化影印底本</strong>，并在学界有分歧处并列通说与异说。</p>
-        <p>在检索结果上方，可一键导出 Excel 兼容的 <strong>CSV 引证表</strong>，以及符合国际标准的 <strong>W3C Web Annotation（JSON-LD）</strong> 标注文件；各版本影印图均以 <strong>IIIF Presentation v3</strong> 清单发布，可直接在 Mirador 3 等兼容阅览器中打开。</p>
+        <h2><span class="sec-num">06</span>底本说明与开放导出</h2>
+        <p>在左侧切换到「底本书架」后，点击任一版本的说明按钮即可查看已核验的基础信息（藏馆、版本类型、现存回数、行款、整理/配补注记及本系统影印页序区间）；未经核实的年代推算与递藏史不作冗长著录。</p>
+        <p>检索结果上方可一键导出 <strong>CSV</strong> 表格与 <strong>W3C Web Annotation（JSON-LD）</strong> 标注，各本影印图均附 <strong>IIIF Presentation v3</strong> 清单，可直接用 Mirador 3 打开。</p>
         <figure class="fig">
-          <img src="manual_assets/05_edition_info.png" alt="九部核心版本书志详情弹窗" />
-          <figcaption>图 4　九部核心版本（附三种参考）书志详情弹窗（区分原本藏馆与本库数字化影印底本）。</figcaption>
+          <img src="manual_assets/05_edition_info.png" alt="底本说明弹窗" />
+          <figcaption>图 4　底本说明弹窗（仅保留已核验的基础信息与影印页序、IIIF 清单入口）。</figcaption>
         </figure>
       </section>
 
@@ -422,7 +427,7 @@ const DOCS = {
       ['#sec-layers', '3. L1–L3 三層定位與框色'],
       ['#sec-compare', '4. 多版本對比、基準與快速鍵'],
       ['#sec-cite', '5. 產生引用與原頁切片匯出'],
-      ['#sec-bib', '6. 書誌詳情與開放資料匯出'],
+      ['#sec-bib', '6. 底本說明與開放匯出'],
       ['#sec-i18n', '7. 四語種切換與 URL 深鏈'],
       ['#sec-editions', '8. 核心底本範圍與許可說明']
     ],
@@ -438,7 +443,7 @@ const DOCS = {
         <div class="try-links">
           <a class="try-btn" href="${lnk('病如西子勝三分', '&eds=1-8')}" target="_blank" rel="noopener">試試：病如西子勝三分 ↗</a>
           <a class="try-btn" href="${lnk('似?非?', '&eds=1-8')}" target="_blank" rel="noopener">試試單字通配：似?非? ↗</a>
-          <a class="try-btn" href="${lnk('寶玉 NEAR/15 襲人', '&eds=1-8&hit=4')}" target="_blank" rel="noopener">試試臨近檢索：寶玉 NEAR/15 襲人 ↗</a>
+          <a class="try-btn" href="${lnk('寶玉 NEAR/15 襲人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">試試臨近檢索：寶玉 NEAR/15 襲人 ↗</a>
         </div>
         <figure class="fig">
           <img src="manual_assets/01_overview.png" alt="介面總覽" />
@@ -471,7 +476,7 @@ const DOCS = {
         </div>
         <figure class="fig">
           <img src="manual_assets/02_compound_l3.png" alt="複合檢索與 L3 基準對位" />
-          <figcaption>圖 2　展開「語法速查」執行「寶玉 NEAR/15 襲人」（第 23 回第 4 / 12 處對比），L3 藍虛框自動拉回鄭藏本 p.20。</figcaption>
+          <figcaption>圖 2　執行「寶玉 NEAR/15 襲人」並限定第 23 回（第 1 / 3 處對比），L3 藍虛框自動拉回鄭藏本 p.20。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>折疊式「語法速查」抽屜：點擊任一示例膠囊即可填入並搜尋。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>多處對比翻頁器：顯示 <code>第 X / Y 處對比</code>，支援 <code>[</code> / <code>]</code> 快速鍵。</span></div>
@@ -504,30 +509,30 @@ const DOCS = {
       <section class="sec" id="sec-compare">
         <h2><span class="sec-num">04</span>多版本對比、基準模式與快速鍵</h2>
         <ul>
-          <li><strong>多版本對比自動分組：</strong>對於出現多處的查詢（如人物共現或通配詞），系統把各抄本同回同位命中自動聚為一組「多版本對比」，按原書順序排列；右側頂欄與左側結果頂部同步顯示 <code>第 X / Y 處對比</code>。</li>
-          <li><strong>自動聯合基準 vs. 固定單一基準：</strong>預設採用「自動聯合基準（推薦）」，全部勾選版本聯合檢索再推選每組錨點，避免因單本缺回漏召；也可在「基準：」下拉框中固定以某一抄本（如庚辰本）作為唯一基準。</li>
-          <li><strong>視圖與視窗聯動：</strong>支援「諸本並觀」「雙窗對讀」「單頁細讀」三種版面；拖曳左右分欄分隔線可調寬度（雙擊復位）；點視窗左上角 <code>×</code> 會同步取消左側勾選。</li>
-          <li><strong>常用快速鍵：</strong><kbd>Enter</kbd> 執行檢索；<kbd>[</kbd> / <kbd>]</kbd> 切換上一處 / 下一處對比；<kbd>B</kbd> 顯示或隱藏定位框；視窗內 <kbd>‹</kbd> / <kbd>›</kbd> 翻頁、<kbd>⌖</kbd> 回到命中位置。</li>
+          <li><strong>多版本對比自動分組與回次篩選：</strong>對於出現多處的查詢，系統把各版本同回同位命中自動聚為一組「多版本對比」；可在「回次：」下拉框限定單個回次（如第 23 回）避免高頻詞被前文佔滿。</li>
+          <li><strong>自動聯合基準 vs. 固定單一基準：</strong>預設採用「自動聯合基準（推薦）」，全部勾選版本聯合檢索再推選每組錨點；亦可指定單一版本作為基準。</li>
+          <li><strong>聯動翻頁與視圖切換：</strong>工具列「聯動翻頁：關 / 開」（快速鍵 <kbd>S</kbd>，預設關閉）開啟後，任一視窗翻頁時其餘已開視窗按跨本對齊表自動跟跳（缺回本與無回號空白頁不亂跳）。支援三種版面、拖曳分隔線及視窗 <code>×</code> 聯動。</li>
+          <li><strong>常用快速鍵：</strong><kbd>Enter</kbd> 執行檢索；<kbd>[</kbd> / <kbd>]</kbd> 切換上一處 / 下一處對比；<kbd>S</kbd> 開關聯動翻頁；<kbd>B</kbd> 顯示或隱藏定位框；視窗內 <kbd>‹</kbd> / <kbd>›</kbd> 翻頁、<kbd>⌖</kbd> 回到命中位置。</li>
         </ul>
       </section>
 
       <section class="sec" id="sec-cite">
         <h2><span class="sec-num">05</span>產生引用與原頁切片匯出</h2>
-        <p><strong>產生引用（合併簡註與單條深鏈）：</strong>檢索後點擊結果列表上方的「產生引用」，可自由開關要引用的底本，並切換 5 種格式——<code>腳註簡註</code>（預設：合併為一條緊湊腳註，僅單註異文與推定對應，並附唯一一條 <code>?q=...&amp;eds=...&amp;hit=...</code> 短並觀連結）、<code>逐本分條</code>（含 <code>?at=</code> 逐字座標連結）、<code>Markdown</code>、<code>BibTeX</code>、<code>僅引用鍵</code>（如 <code>001-p0101</code>）。</p>
-        <p><strong>單本原頁引證切片（<code>✂ 切片</code>）：</strong>每個影像視窗右上角均提供瀏覽器端純前端 Canvas 切片工具，無需伺服器即可把原圖、定位框與學術題籤合成為高清 PNG。支援 4 種裁切範圍與 4 種標框樣式，可一鍵複製圖片、下載 PNG 或複製單本引文。</p>
+        <p><strong>產生引用（固定座標與雙口徑）：</strong>檢索後點擊「產生引用」，可切換<code>本組檢索結果</code>或<code>目前可見頁面</code>，並選擇 5 種格式——<code>腳註簡註</code>（預設：僅報出版本、回次與影印頁碼，附固定頁區座標 <code>?at=</code> 連結，不自動將 OCR 文字寫作異文）、<code>逐本分條</code>、<code>Markdown</code>、<code>BibTeX</code> 與 <code>僅引用鍵</code>。</p>
+        <p><strong>單本原頁引證切片（<code>✂ 切片</code>）：</strong>每個影像視窗右上角均提供瀏覽器端純前端 Canvas 切片工具，無需伺服器即可把原圖、定位框與學術題籤合成為高清 PNG，一鍵複製圖片或下載。</p>
         <figure class="fig">
           <img src="manual_assets/03_cite_and_clip.png" alt="切片匯出與產生引用雙彈窗" />
-          <figcaption>圖 3　左：單本引證切片彈窗；右：產生引用彈窗（預設合併簡註與單條並觀深鏈）。</figcaption>
+          <figcaption>圖 3　左：單本引證切片彈窗；右：產生引用彈窗（預設合併簡註與固定座標連結）。</figcaption>
         </figure>
       </section>
 
       <section class="sec" id="sec-bib">
-        <h2><span class="sec-num">06</span>書誌詳情與開放資料匯出</h2>
-        <p>在左側切換到「底本書架」分頁，點擊任意底本的「書誌詳情」即可查看九部核心版本（附三種參考）的完整書誌總譜。每個條目嚴格區分<strong>一、原抄本 / 原刻本本體書誌</strong>與<strong>二、本庫所據數位化影印底本</strong>。</p>
-        <p>檢索結果上方可一鍵匯出 Excel 相容的 <strong>CSV 引證表</strong> 與 <strong>W3C Web Annotation（JSON-LD）</strong>；各版本影印圖均以 <strong>IIIF Presentation v3</strong> 清單發布，可直接在 Mirador 3 開啟。</p>
+        <h2><span class="sec-num">06</span>底本說明與開放匯出</h2>
+        <p>切換到左側「底本書架」後，點擊任一版本的說明按鈕即可查看已核驗的基礎資訊（藏館、版本類型、現存回數、行款、整理/配補註記及本系統影印頁序區間），不堆疊未經核實的年代推算或遞藏考證。</p>
+        <p>檢索結果上方可一鍵匯出 <strong>CSV</strong> 與 <strong>W3C Web Annotation（JSON-LD）</strong>；各本影印圖均以 <strong>IIIF Presentation v3</strong> 清單發布，可直接在 Mirador 3 開啟。</p>
         <figure class="fig">
-          <img src="manual_assets/05_edition_info.png" alt="九部核心版本書誌詳情彈窗" />
-          <figcaption>圖 4　九部核心版本（附三種參考）書誌詳情彈窗（區分原本藏館與本庫數位化影印底本）。</figcaption>
+          <img src="manual_assets/05_edition_info.png" alt="底本說明彈窗" />
+          <figcaption>圖 4　底本說明彈窗（僅保留已核驗的基礎資訊與影印頁序、IIIF 清單入口）。</figcaption>
         </figure>
       </section>
 
@@ -591,7 +596,7 @@ const DOCS = {
       ['#sec-layers', '3. L1〜L3 三層特定と枠の色'],
       ['#sec-compare', '4. 諸本対照・基準・ショートカット'],
       ['#sec-cite', '5. 引用作成と原葉切り抜き'],
-      ['#sec-bib', '6. 書誌詳細とオープンデータ出力'],
+      ['#sec-bib', '6. 底本注記とデータ出力'],
       ['#sec-i18n', '7. 4言語切替と URL パラメータ'],
       ['#sec-editions', '8. 収録底本とライセンス']
     ],
@@ -607,7 +612,7 @@ const DOCS = {
         <div class="try-links">
           <a class="try-btn" href="${lnk('病如西子勝三分', '&eds=1-8')}" target="_blank" rel="noopener">試す：病如西子勝三分 ↗</a>
           <a class="try-btn" href="${lnk('似?非?', '&eds=1-8')}" target="_blank" rel="noopener">1字伏字：似?非? ↗</a>
-          <a class="try-btn" href="${lnk('宝玉 NEAR/15 襲人', '&eds=1-8&hit=4')}" target="_blank" rel="noopener">近接検索：宝玉 NEAR/15 襲人 ↗</a>
+          <a class="try-btn" href="${lnk('宝玉 NEAR/15 襲人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">近接検索：宝玉 NEAR/15 襲人 ↗</a>
         </div>
         <figure class="fig">
           <img src="manual_assets/01_overview.png" alt="画面全体構成" />
@@ -640,7 +645,7 @@ const DOCS = {
         </div>
         <figure class="fig">
           <img src="manual_assets/02_compound_l3.png" alt="複合検索とL3基準対位" />
-          <figcaption>図 2　「検索構文」を展開した「宝玉 NEAR/15 襲人」（第23回・第4/12件）。L3 青破線で鄭蔵本 p.20 を回収。</figcaption>
+          <figcaption>図 2　第23回に絞り込んだ「宝玉 NEAR/15 襲人」（第1/3件）。L3 青破線で鄭蔵本 p.20 を回収。</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>検索構文ドロワー：例文をクリックするだけで検索実行。</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>対照ページャー：<code>[</code> / <code>]</code> キーで前後の対照組へ移動。</span></div>
@@ -681,8 +686,8 @@ const DOCS = {
 
       <section class="sec" id="sec-cite">
         <h2><span class="sec-num">05</span>引用作成と原葉切り抜き（PNG）</h2>
-        <p><strong>引用作成：</strong>結果上部の「引用を作成」から、<code>脚注（簡略）</code>（既定・統合リンク付き）、<code>底本別一覧</code>（<code>?at=</code> 座標リンク付き）、<code>Markdown</code>、<code>BibTeX</code>、<code>引用キーのみ</code> の5形式を即座にコピーできます。</p>
-        <p><strong>原葉切り抜き（<code>✂ 切抜</code>）：</strong>ブラウザ内の Canvas 処理のみで、原本画像・枠・書誌キャプションを合成した PNG を生成（切り抜き範囲4種 × 枠スタイル4種）。画像コピー・PNG 保存・単本引用文コピーに対応します。</p>
+        <p><strong>引用作成：</strong>結果上部の「引用を作成」では<code>検索ヒット組</code>と<code>表示中の現在頁</code>を切り替えられ、<code>脚注（簡略）</code>（既定・固定座標リンク <code>?at=</code> 付き、OCR 文字を自動的に異文扱いしない）、<code>底本別一覧</code>、<code>Markdown</code>、<code>BibTeX</code>、<code>引用キーのみ</code> の5形式を即座にコピーできます。</p>
+        <p><strong>原葉切り抜き（<code>✂ 切抜</code>）：</strong>ブラウザ内の Canvas 処理のみで、原本画像・枠・出典キャプションを合成した PNG を生成（切り抜き範囲4種 × 枠スタイル4種）。画像コピー・PNG 保存・単本引用文コピーに対応します。</p>
         <figure class="fig">
           <img src="manual_assets/03_cite_and_clip.png" alt="切り抜きと引用作成モーダル" />
           <figcaption>図 3　左：単本引用切り抜きダイアログ／右：引用作成ダイアログ。</figcaption>
@@ -690,12 +695,12 @@ const DOCS = {
       </section>
 
       <section class="sec" id="sec-bib">
-        <h2><span class="sec-num">06</span>書誌詳細とオープンデータ出力</h2>
-        <p>左タブ「底本一覧」→「書誌詳細」から早期12種の書誌を確認できます。<strong>原鈔本・原刊本本体の書誌</strong>と<strong>本庫所拠デジタル影印底本</strong>を明確に区別しています。</p>
-        <p>検索結果は <strong>CSV 引用表</strong> と <strong>W3C Web Annotation（JSON-LD）</strong> として出力でき、画像は <strong>IIIF Presentation v3</strong> 形式で Mirador 3 から直接閲覧できます。</p>
+        <h2><span class="sec-num">06</span>底本注記とデータ出力</h2>
+        <p>左タブ「底本一覧」から各底本の確認済み基本情報（所蔵機関・種別・現存回次・行款・整理/補配注記・収録頁順）を確認できます。未検証の推定年代や伝来経緯は簡略化しています。</p>
+        <p>検索結果は <strong>CSV</strong> と <strong>W3C Web Annotation（JSON-LD）</strong> として出力でき、各本画像は <strong>IIIF Presentation v3</strong> マニフェスト経由で Mirador 3 から直接閲覧できます。</p>
         <figure class="fig">
-          <img src="manual_assets/05_edition_info.png" alt="版本書誌詳細" />
-          <figcaption>図 4　早期十二種の版本書誌詳細ダイアログ。</figcaption>
+          <img src="manual_assets/05_edition_info.png" alt="底本注記ダイアログ" />
+          <figcaption>図 4　底本注記ダイアログ（確認済みの基本情報と収録頁順・IIIF リンクのみ表示）。</figcaption>
         </figure>
       </section>
 
@@ -759,7 +764,7 @@ const DOCS = {
       ['#sec-layers', '3. L1–L3 Layers & Box Colors'],
       ['#sec-compare', '4. Grouping, Base & Shortcuts'],
       ['#sec-cite', '5. Citations & Leaf Clipping'],
-      ['#sec-bib', '6. Bibliography & Open Exports'],
+      ['#sec-bib', '6. Edition Notes & Data Export'],
       ['#sec-i18n', '7. 4-Language UI & Deep Links'],
       ['#sec-editions', '8. Editions, Scope & License']
     ],
@@ -775,7 +780,7 @@ const DOCS = {
         <div class="try-links">
           <a class="try-btn" href="${lnk('病如西子胜三分', '&eds=1-8')}" target="_blank" rel="noopener">Try: 病如西子胜三分 ↗</a>
           <a class="try-btn" href="${lnk('似?非?', '&eds=1-8')}" target="_blank" rel="noopener">1-char wildcard: 似?非? ↗</a>
-          <a class="try-btn" href="${lnk('宝玉 NEAR/15 袭人', '&eds=1-8&hit=4')}" target="_blank" rel="noopener">Proximity: 宝玉 NEAR/15 袭人 ↗</a>
+          <a class="try-btn" href="${lnk('宝玉 NEAR/15 袭人', '&ch=23&eds=1-9&hit=1')}" target="_blank" rel="noopener">Proximity: 宝玉 NEAR/15 袭人 ↗</a>
         </div>
         <figure class="fig">
           <img src="manual_assets/01_overview.png" alt="Workspace overview" />
@@ -808,7 +813,7 @@ const DOCS = {
         </div>
         <figure class="fig">
           <img src="manual_assets/02_compound_l3.png" alt="Compound search and L3 alignment" />
-          <figcaption>Figure 2. "宝玉 NEAR/15 袭人" (Ch. 23, comparison set 4 / 12) with Syntax drawer open and Zhengcang p.20 recovered via L3 alignment.</figcaption>
+          <figcaption>Figure 2. "宝玉 NEAR/15 袭人" filtered to Ch. 23 (comparison set 1 / 3), with Zheng MS p.20 recovered via L3 alignment.</figcaption>
           <div class="legend-grid">
             <div class="legend-item"><span class="num-dot">1</span><span>Collapsible Syntax cheat sheet with one-click example pills.</span></div>
             <div class="legend-item"><span class="num-dot">2</span><span>Comparison set pager (<code>[</code> / <code>]</code> shortcuts).</span></div>
@@ -858,12 +863,12 @@ const DOCS = {
       </section>
 
       <section class="sec" id="sec-bib">
-        <h2><span class="sec-num">06</span>Edition Bibliography &amp; Open Exports</h2>
-        <p>Open the <strong>Editions (9)</strong> tab and click <strong>Metadata</strong> to browse structured bibliography for 9 core indexed editions (+ 3 reference entries), separating <strong>Original MS/Print Metadata</strong> from <strong>Digitized Facsimile Copy</strong>.</p>
-        <p>Export search results as Excel-ready <strong>CSV</strong> or <strong>W3C Web Annotation (JSON-LD)</strong>. Facsimile collections are served as <strong>IIIF Presentation v3</strong> manifests compatible with Mirador 3.</p>
+        <h2><span class="sec-num">06</span>Edition Notes &amp; Data Export</h2>
+        <p>Open the <strong>Editions (9)</strong> tab to inspect verified baseline facts for each edition (holding institution, type, extant chapters, checked layout, editing/interpolation notes, and indexed PDF page range); unverified dates and provenance chains are omitted.</p>
+        <p>Export results as <strong>CSV</strong> or <strong>W3C Web Annotation (JSON-LD)</strong>, or open any edition's <strong>IIIF Presentation v3</strong> manifest directly in Mirador 3.</p>
         <figure class="fig">
-          <img src="manual_assets/05_edition_info.png" alt="Edition bibliography modal" />
-          <figcaption>Figure 4. Structured bibliography modal distinguishing original holdings from digitized facsimiles.</figcaption>
+          <img src="manual_assets/05_edition_info.png" alt="Edition notes modal" />
+          <figcaption>Figure 4. Verified edition notes modal with PDF page range and IIIF manifest links.</figcaption>
         </figure>
       </section>
 

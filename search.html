@@ -516,11 +516,12 @@
   }
 
   @media (max-width: 820px) {
-    header { padding: 0 12px; gap: 8px; }
-    .pilot-tag { display: none; }
-    .brand-title { font-size: 14.5px; letter-spacing: 0.04em; }
-    .seg-btn { padding: 5px 8px; }
-    .ghost-action { padding: 5px 8px; }
+    header { padding: 0 10px; gap: 6px; }
+    .pilot-tag, .brand-title { display: none; }
+    .brand { gap: 4px; flex-shrink: 0; }
+    .nav-bar { gap: 5px; }
+    .seg-btn { padding: 4px 6px; font-size: 11.5px; }
+    .ghost-action { padding: 4px 7px; font-size: 11.5px; }
     .drawer, .gallery-stage { position: absolute; inset: 0; width: auto !important; max-width: none !important; min-width: 0 !important; border-right: none; }
     .split-handle-x { display: none; }
     body:not(.m-stage) .gallery-stage, body:not(.m-stage) .gallery-stage * { visibility: hidden !important; }
@@ -529,6 +530,8 @@
     .apparatus-scroll { overflow: visible; }
     .kbd-hint, #layoutGroup { display: none; }
     .stage-bar { padding: 5px 10px; }
+    .win-banxin { display: none; }
+    .win-nav .hud-btn[data-t="zoomOut"], .win-nav .hud-btn[data-t="zoomIn"] { display: none; }
     .mobile-tabs { display: flex; flex-shrink: 0; background: #161412; border-top: 1px solid rgba(198, 173, 138, 0.22); padding-bottom: env(safe-area-inset-bottom); }
     .mobile-tabs button {
       flex: 1; border: none; background: transparent; color: #a89e92; font-family: var(--sans); font-size: 13.5px; padding: 12px 6px;
@@ -764,9 +767,9 @@ const I18N = {
     missItemCh: (name, ch) => `${name}（缺第 ${ch} 回）`,
     folioFmt: (p) => `第 ${p} 页`,
     openBook: "打开原页",
-    bibBtn: "书志详情",
-    bibAllBtn: "九部核心版本书志总谱（附三种参考） ↗",
-    bibBanner: "依 IFLA LRM / GB/T 3792.7 区分原书本体与影印载体（编号 001–009）",
+    bibBtn: "底本说明",
+    bibAllBtn: "九种核心底本说明（附三种参考） ↗",
+    bibBanner: "仅列已核验的藏馆、行数、整理配补与影印页序（001–009）",
     legSame: "同字", legDiff: "异形/异文", legAligned: "基准对位",
     legSameFull: "红框：与输入字面完全相同的字",
     legDiffFull: "金框：字形与输入不同（含繁简、异体、异文或 OCR 误识）",
@@ -907,9 +910,9 @@ const I18N = {
     missItemCh: (name, ch) => `${name}（缺第 ${ch} 回）`,
     folioFmt: (p) => `第 ${p} 頁`,
     openBook: "打開原頁",
-    bibBtn: "書誌詳情",
-    bibAllBtn: "九部核心版本書誌總譜（附三種參考） ↗",
-    bibBanner: "依 IFLA LRM / GB/T 3792.7 區分原書本體與影印載體（編號 001–009）",
+    bibBtn: "底本說明",
+    bibAllBtn: "九種核心底本說明（附三種參考） ↗",
+    bibBanner: "僅列已核驗的藏館、行數、整理配補與影印頁序（001–009）",
     legSame: "同字", legDiff: "異形/異文", legAligned: "基準對位",
     legSameFull: "紅框：與輸入字面完全相同的字",
     legDiffFull: "金框：字形與輸入不同（含繁簡、異體、異文或 OCR 誤識）",
@@ -1048,9 +1051,9 @@ const I18N = {
     missItemCh: (name, ch) => `${name}（第${ch}回欠）`,
     folioFmt: (p) => `影印 p.${p}`,
     openBook: "原葉を開く",
-    bibBtn: "書誌詳細",
-    bibAllBtn: "核心九種 書誌一覧（附・参考三種） ↗",
-    bibBanner: "IFLA LRM に準拠し原本と影印表現を区別して著録（001–009）",
+    bibBtn: "底本注記",
+    bibAllBtn: "核心九種 底本注記一覧（附・参考三種） ↗",
+    bibBanner: "確認済みの所蔵・行款・整理補配・影印頁順のみ記載（001–009）",
     legSame: "同字", legDiff: "異形/異文", legAligned: "基準対位",
     legSameFull: "朱枠：入力字と字面が完全一致する字",
     legDiffFull: "金枠：入力字と字形が異なる字（繁簡・異体・異文・OCR誤読を含む）",
@@ -1191,9 +1194,9 @@ const I18N = {
     missItemCh: (name, ch) => `${name} (lacks Ch. ${ch})`,
     folioFmt: (p) => `p.${p}`,
     openBook: "Open Leaf",
-    bibBtn: "Metadata",
-    bibAllBtn: "9 Core Editions Bibliography (+ 3 Ref.) ↗",
-    bibBanner: "IFLA LRM / BIBFRAME 2.0 metadata (editions 001–009)",
+    bibBtn: "Notes",
+    bibAllBtn: "9 Core Edition Notes (+ 3 Ref.) ↗",
+    bibBanner: "Verified holdings, layout, editing notes & PDF page range (001–009)",
     legSame: "Exact", legDiff: "Variant/Glyph", legAligned: "Aligned",
     legSameFull: "Red box: exact surface character match",
     legDiffFull: "Gold box: differing glyph (SC/TC, variant, textual variant, or OCR misread)",

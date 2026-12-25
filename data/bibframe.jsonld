@@ -129,18 +129,6 @@
           "@language": "en"
         }
       ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "早期脂评抄本系统"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "上海博物馆｜清代刘铨福旧藏 → 民国胡适购藏（曾寄康奈尔大学图书馆） → 2005 年入藏上海博物馆"
-        }
-      ],
       "dcterms:source": [
         {
           "@id": "https://www.wikidata.org/entity/Q1051293",
@@ -209,7 +197,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "题记乾隆十九年甲戌（1754）；现存为乾隆年间过录本",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -225,11 +212,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "黑白二值全本影印（原 PDF 519 页），剔除现代扉页及胡适跋文（p.1–10、500–519）后，纳入 p.11–499 共 489 页影印图（全 16 回完整入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1961 台北商务印书馆（胡适藏本）；1975 上海人民出版社；2005 沈阳出版社"
         }
       ],
       "rdfs:seeAlso": {
@@ -259,18 +241,6 @@
         {
           "@value": "Jimao MS",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "早期脂评抄本系统（与庚辰本亲缘极近）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "国家图书馆；中国国家博物馆（分藏）｜清怡亲王府旧藏 → 董康、陶洙递藏 → 国家图书馆藏 38 回，中国国家博物馆藏 55 下–59 上残卷"
         }
       ],
       "dcterms:source": [
@@ -363,7 +333,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "题记乾隆二十四年己卯（1759）冬月定本",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -379,11 +348,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "1980 年上海古籍出版社整理影印本体系（黑白二值，原 PDF 1,013 页；卷首《凡例》载明清除民国陶洙补抄与过录批语并编加页码），剔除现代序言与凡例（p.1–16、1013）后，纳入 p.17–1012 共 996 页影印图（全数入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1980 上海古籍出版社影印本；2010 国家图书馆出版社重印本"
         }
       ],
       "rdfs:seeAlso": {
@@ -413,18 +377,6 @@
         {
           "@value": "Gengchen MS",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "早期脂评抄本系统核心全本"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "北京大学图书馆｜民国间徐星署购藏 → 1949 年后归燕京大学图书馆 → 1952 年并入北京大学图书馆"
         }
       ],
       "dcterms:source": [
@@ -495,7 +447,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "题记乾隆二十五年庚辰（1760）秋月定本，附乾隆二十七年至三十二年批语",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -511,11 +462,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "双开全幅彩色影印（中华再造善本体系，原 PDF 956 页），剔除民国题记页（p.1）后，纳入 p.2–956 共 955 幅双开图像（全 78 回入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1955 文学古籍刊行社影印本；1974 人民文学出版社影印本；中华再造善本（北京图书馆出版社）"
         }
       ],
       "rdfs:seeAlso": {
@@ -545,18 +491,6 @@
         {
           "@value": "Shuxu MS",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "晚期脂评抄本系统（与郑藏、列藏接近）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "首都图书馆｜清代舒元炜题序 → 近代吴晓铃旧藏（“吴藏本”） → 捐赠首都图书馆"
         }
       ],
       "dcterms:source": [
@@ -627,7 +561,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "序署乾隆五十四年己酉（1789）",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -643,11 +576,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "黑白二值影印（《古本小说丛刊》体系，原 PDF 1,246 页），剔除现代扉页与尾页（p.1–3、1246）后，纳入 p.4–1245 共 1,242 页影印图（全 40 回入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1988 中华书局《古本小说丛刊》影印本"
         }
       ],
       "rdfs:seeAlso": {
@@ -677,18 +605,6 @@
         {
           "@value": "Zheng MS",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "晚期脂评抄本残册（行款同舒序本）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "国家图书馆｜郑振铎旧藏（西谛藏书） → 入藏国家图书馆"
         }
       ],
       "dcterms:source": [
@@ -759,7 +675,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "无纪年题记（约乾隆晚期，程甲本问世前）",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -775,11 +690,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "黑白二值影印（原 PDF 73 页），剔除现代版权页及俞平伯代序（p.1–10、73）后，纳入 p.11–72 共 62 页单面影印图（第 23–24 回全入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1991 书目文献出版社影印本"
         }
       ],
       "rdfs:seeAlso": {
@@ -809,18 +719,6 @@
         {
           "@value": "Qixu (Youzheng)",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "戚序本系统（历史上首部公开印行之脂评本系统）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "上海图书馆（所据戚沪本原抄藏馆）｜祖本系张开模旧藏戚沪本（现藏上海图书馆） → 有正书局狄葆贤石印出版 → 1975 年人民文学出版社影印"
         }
       ],
       "dcterms:source": [
@@ -891,7 +789,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "底本据戚蓼生序抄本；宣统三年至民国元年（1911–1912）有正书局石印，1975 年影印",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -907,11 +804,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "1975 年人民文学出版社影印有正大字石印本（原 PDF 1,604 页；卷首《出版说明》p.5–8 载明对底本局部描改、未印部分眉批及抽去第十三回后重出一叶等出版处理），剔除现代封面、出版说明与尾页（p.1–8、1604）后，纳入 p.9–1603 共 1,595 页影印图（全 80 回入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1911–1912 上海有正书局石印大字本；1975 人民文学出版社影印本"
         }
       ],
       "rdfs:seeAlso": {
@@ -941,18 +833,6 @@
         {
           "@value": "Menggao MS",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "脂本与程本过渡混合抄本"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "中国社会科学院文学研究所｜清代杨继震旧藏 → 1959 年现身并入藏中国科学院文学研究所（今中国社会科学院文学研究所）"
         }
       ],
       "dcterms:source": [
@@ -1023,7 +903,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "约乾隆至嘉庆年间抄成，道光己丑（1829）后经杨继震收藏",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -1039,11 +918,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "黑白二值影印（原 PDF 1,370 页），剔除封面黑页及现代跋文尾页（p.1–2、1367–1370）后，纳入 p.3–1366 共 1,364 页影印图（全 120 回入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1963 中华书局《乾隆抄本百廿回红楼梦稿》影印本；1984 上海古籍出版社影印本"
         }
       ],
       "rdfs:seeAlso": {
@@ -1073,18 +947,6 @@
         {
           "@value": "Jiachen MS",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "晚期脂本，由脂本向程甲本过渡之关键文本"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "国家图书馆｜山西民间流传 → 1953 年发现后入藏北京图书馆（今国家图书馆）"
         }
       ],
       "dcterms:source": [
@@ -1155,7 +1017,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "序署乾隆四十九年甲辰（1784）菊月",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -1171,11 +1032,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "黑白二值影印（原 PDF 2,696 页），剔除现代封面、空白页及尾页（p.1–2、2696）后，纳入 p.3–2695 共 2,693 页影印图（全 80 回入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1989 书目文献出版社影印《红楼梦》（甲辰本）"
         }
       ],
       "rdfs:seeAlso": {
@@ -1205,18 +1061,6 @@
         {
           "@value": "Cheng A (1791)",
           "@language": "en"
-        }
-      ],
-      "bf:note": [
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "lineage",
-          "rdfs:label": "程高刻本系统祖本（120 回）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "original_holding_provenance",
-          "rdfs:label": "国家图书馆（马裕藻旧藏本）｜马裕藻旧藏（钤“幼漁諷籀”“鄞馬裕藻藏書”等印） → 入藏国家图书馆 → 1992 年书目文献出版社影印"
         }
       ],
       "dcterms:source": [
@@ -1287,7 +1131,6 @@
       "dcterms:rights": {
         "@id": "http://rightsstatements.org/vocab/CNE/1.0/"
       },
-      "bf:provisionActivityStatement": "乾隆五十六年辛亥（1791）冬至后五日高鹗叙，北京萃文书屋木活字印行",
       "bf:note": [
         {
           "@type": "bf:Note",
@@ -1303,11 +1146,6 @@
           "@type": "bf:Note",
           "bf:noteType": "facsimile_source",
           "rdfs:label": "1992 年书目文献出版社影印本（原 PDF 3,258 页），剔除现代扉页、鲁迅《中国小说史略》附页及空白末页（p.1–23、3258）后，纳入 p.24–3257 共 3,234 页影印图（全 120 回入检）"
-        },
-        {
-          "@type": "bf:Note",
-          "bf:noteType": "reference_facsimiles",
-          "rdfs:label": "1992 书目文献出版社影印（国图马裕藻藏本）；2000 吉林文史出版社仿真影印（社科院文学所藏本）"
         }
       ],
       "rdfs:seeAlso": {
