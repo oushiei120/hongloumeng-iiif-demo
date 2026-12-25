@@ -129,6 +129,11 @@
     margin: 14px 0; padding: 12px 16px; border-radius: 6px;
     background: #f5efe3; border-left: 3px solid var(--cinnabar); font-size: 14px; color: var(--sumi);
   }
+  blockquote.origin-quote {
+    margin: 14px 0 16px; padding: 13px 18px; border-radius: 6px;
+    background: #f6f0e4; border-left: 3px solid #9d7b52;
+    font-size: 14px; line-height: 1.82; color: var(--sumi);
+  }
   figure.fig {
     margin: 16px 0 18px; padding: 12px; border-radius: 8px;
     background: var(--paper-deep); border: 1px solid var(--hairline);
@@ -260,7 +265,8 @@ const DOCS = {
       ['#sec-cite', '5. 生成引用与原页切片导出'],
       ['#sec-bib', '6. 底本说明与开放导出'],
       ['#sec-i18n', '7. 四语种切换与 URL 深链'],
-      ['#sec-editions', '8. 核心底本范围与许可说明']
+      ['#sec-editions', '8. 核心底本范围与许可说明'],
+      ['#sec-origin', '9. 缘起小记']
     ],
     html: (lnk) => `
       <section class="sec" id="sec-start">
@@ -414,6 +420,15 @@ const DOCS = {
         </div>
         <p><strong>使用范围、局限与许可：</strong>系统 ver1.0 全量收录以上九种影印材料共 <strong>12,630 张影印图像</strong>（含 581 条版本内回次导航记录，按回静态分片载入）。底层文字为机器 OCR 初稿，未经逐页人工精校，遇墨污、涂改、夹批与整理配补页须目视原图并参照书志注记核实。程序代码采用 <strong>MIT License</strong> 开源，原创手册、元数据与索引说明采用 <strong>CC BY-SA 4.0</strong>，影印图像标记为 <strong>RightsStatements.org CNE/1.0</strong>（版权未评估，仅供非营利学术比勘）。</p>
       </section>
+      <section class="sec" id="sec-origin">
+        <h2><span class="sec-num">09</span>缘起小记：为什么要做一个「数字红楼梦」</h2>
+        <p>2024 年下半年，我第一次接触到日本东京大学的「数字源氏物语」（デジタル源氏物語）项目，并翻译了中村美里、木越みち、小川夏代子三位学者发表在《大学图书馆研究》2024 年 9 月刊的论文《活用数字数据构建研究平台：研究人员与图书馆员协作下的“数字源氏物语”尝试》。</p>
+        <p>当时在人大公众号发布译文时，我在译者按里写下了这样一段话：</p>
+        <blockquote class="origin-quote">除了积极建设和开放数字资源之外，古籍数字人文研究的另外一个重要议题，是如何借助新兴技术使数字资源超越简单的“数字化”状态，催生新的、更具普惠性的人文价值。东京大学中村美里、木越みち、小川夏代子三位女士发表的这篇论文，为此议题的实践路径提供了极佳的参考。“数字源氏物语”团队由共同兴趣而发的非功利精神，在 DH 实践中开拓创新的探索精神，源于开源、回馈开源的开放精神，以及团队成员各司其职又各有所得的协作精神，给译者留下了深刻印象。我也从中深切感受到数字文化资源可及性、可用性与开放性的意义，可以说数字资源开放乃数字人文发展之基石。</blockquote>
+        <p>写下这段话向日本团队致敬的同时，一个念头也在我心头挥之不去。我的博士论文研究《红楼梦》的日译本，在追溯译本所据底本、核对异文时，常常要在多套早期抄本与刻本影印件之间反复翻检，既费时又难以直接引证。每到这时，我总会想：日本古典文学有「数字源氏物语」，我们能不能也做一个面向《红楼梦》多版本比勘的「数字红楼梦」？</p>
+        <p>受限于个人的编程能力与时间，这个想法最初只停留在纸面构想。直到 2026 年，AI 时代的能力大幅压缩了这类工具在程序开发与数据整理上耗费的时间，让个人学者也能迅速把设想落到实处。在 Gemini 等 AI 工具的协助下，我很快完成了九种早期影印材料的整理、IIIF 清单封装，以及跨本检索、联动翻页、原页切片与固定坐标引证等功能，交出了这版粗糙却已可直接上手使用的 ver1.0。</p>
+        <p>它距离理想中的「数字红楼梦」还有很长的路要走，底层文字也仍是未经逐页人工精校的机器初稿。但也正因为 AI 替我们省下了大量原本要耗在底层开发上的时间，我更希望把接下来的精力放回机器无法替代的事情上：思考如何长期维护这些公共数字资源，如何把学术资源开放共享的精神传递下去，并逐步凝聚、维系一个分工明确、可持续治理的学术协作团队。就像当初打动我的那支日本团队一样，我愿先把这一版免费、开放地摆到大家面前，源于开源、回馈开源，边用边校，和志同道合的朋友一起慢慢把它做扎实。</p>
+      </section>
       <footer class="foot">Digital Hongloumeng · 数字红楼梦（ver1.0） · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   },
@@ -433,7 +448,8 @@ const DOCS = {
       ['#sec-cite', '5. 產生引用與原頁切片匯出'],
       ['#sec-bib', '6. 底本說明與開放匯出'],
       ['#sec-i18n', '7. 四語種切換與 URL 深鏈'],
-      ['#sec-editions', '8. 核心底本範圍與許可說明']
+      ['#sec-editions', '8. 核心底本範圍與許可說明'],
+      ['#sec-origin', '9. 緣起小記']
     ],
     html: (lnk) => `
       <section class="sec" id="sec-start">
@@ -587,6 +603,15 @@ const DOCS = {
         </div>
         <p><strong>使用範圍、局限與許可：</strong>ver1.0 全量收錄以上九種影印材料共 <strong>12,630 張影印圖像</strong>（581 條版本內回次導航記錄），另支援聯動翻頁（快速鍵 <kbd>S</kbd>）與回次篩選。文字為 OCR 初稿，引用時請以原圖為準。程式碼採 <strong>MIT License</strong>，原創文件與索引說明採 <strong>CC BY-SA 4.0</strong>，影像標記 <strong>RightsStatements.org CNE/1.0</strong>。</p>
       </section>
+      <section class="sec" id="sec-origin">
+        <h2><span class="sec-num">09</span>緣起小記：為什麼要做一個「數字紅樓夢」</h2>
+        <p>2024 年下半年，我首次接觸到日本東京大學的「數位源氏物語」（デジタル源氏物語）計畫，並翻譯了中村美里、木越みち、小川夏代子三位學者發表於《大學圖書館研究》2024 年 9 月號的論文《活用數位資料建構研究平台：研究人員與圖書館員協作下的「數位源氏物語」嘗試》。</p>
+        <p>當時在中國人民大學相關公眾號刊出譯文時，我在譯者按語裡寫下這段感言：</p>
+        <blockquote class="origin-quote">除了積極建設與開放數位資源之外，古籍數位人文研究的另一個重要課題，是如何藉助新興技術，讓數位資源超越單純的「數位化」狀態，進而催生更具普惠性的人文價值。東京大學中村美里、木越みち、小川夏代子三位女士發表的這篇論文，正為此一課題的實踐路徑提供了極佳參照。「數位源氏物語」團隊出於共同興趣的非功利精神、在數位人文實踐中敢於開拓的探索精神、源於開源又回饋開源的開放胸懷，以及成員各司其職、各有所得的協作風氣，均令譯者深感敬佩。我也由此切身體會到數位文化資源可及性、可用性與開放性的深層意義——開放數位資源，實乃數位人文發展的根基。</blockquote>
+        <p>寫下這段話向日本團隊致敬之際，一個念頭也在心底悄然生根。我的博士論文以《紅樓夢》日譯本為題，考辨譯文所據底本、比勘諸本異文時，總要在厚重繁雜的早期抄本與刻本影印件之間往復翻檢，不僅費時耗力，也難以簡潔精準地標註出處。每當此時，心頭總會浮起一個想法：日本古典文學已有「數位源氏物語」，我們是否也能動手打造一個面向《紅樓夢》諸本比勘的「數字紅樓夢」？</p>
+        <p>囿於個人程式開發能力與精力，這份設想最初始終停在紙上。直到 2026 年，AI 時代的工具能力大幅壓縮了系統開發與資料整理所需的時間，讓單打獨鬥的研究者也能迅速把構想付諸實踐。在 Gemini 等 AI 工具的協同助力下，我得以完成九種早期影印材料的整理、IIIF 清單封裝，以及跨本檢索、聯動翻頁、原頁切片與固定座標引證等核心功能，先交出這版雖仍粗疏、卻已可即刻上手的 ver1.0。</p>
+        <p>它距離理想中的「數字紅樓夢」仍有長路要走，底層文字目前亦僅是未經逐頁人工精校的機器識別初稿。但也正因 AI 替我們省下了原本要耗費在底層工程上的大量時間，我更期盼將接下來的重心放回機器無法取代之處：思索如何長遠維護這些公共學術資源，如何讓學術資源開放共享的精神得以延續，並逐步凝聚、維繫一個分工明晰、具備良好治理機制的學術協作團隊。正如當初深深觸動我的那支日本團隊，我願先把這一版免費、敞開地呈現在學界與讀者眼前——源於開源，回饋開源，邊用邊校，與同好們一同慢慢將它打磨紮實。</p>
+      </section>
       <footer class="foot">Digital Hongloumeng · 數字紅樓夢（ver1.0） · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   },
@@ -606,7 +631,8 @@ const DOCS = {
       ['#sec-cite', '5. 引用作成と原葉切り抜き'],
       ['#sec-bib', '6. 底本注記とデータ出力'],
       ['#sec-i18n', '7. 4言語切替と URL パラメータ'],
-      ['#sec-editions', '8. 収録底本とライセンス']
+      ['#sec-editions', '8. 収録底本とライセンス'],
+      ['#sec-origin', '9. 開発の背景']
     ],
     html: (lnk) => `
       <section class="sec" id="sec-start">
@@ -759,6 +785,15 @@ const DOCS = {
         </div>
         <p>ver1.0 は上記 9 資料・計 <strong>12,630 画像</strong>（581 回次ナビゲーション）を全量公開しています。コードは <strong>MIT License</strong>、自作解説文書・書誌メタデータは <strong>CC BY-SA 4.0</strong>、影印画像は <strong>RightsStatements.org CNE/1.0</strong>（非営利学術利用向け）とします。</p>
       </section>
+      <section class="sec" id="sec-origin">
+        <h2><span class="sec-num">09</span>開発の背景：なぜ「デジタル紅楼夢」をつくったのか</h2>
+        <p>2024 年の後半、私は東京大学による「デジタル源氏物語」プロジェクトに初めて出会い、中村美里・木越みち・小川夏代子の三氏が『大学図書館研究』2024 年 9 月号に発表された論考「研究プラットフォーム構築のためのデジタルデータ活用――教職協働による『デジタル源氏物語』公開の試み」を中国語に翻訳しました。</p>
+        <p>中国人民大学の関連アカウントで訳文を公開した際、訳者まえがきに次のような言葉を添えています。</p>
+        <blockquote class="origin-quote">デジタル資源を積極的に構築・公開することと並んで、古典籍デジタル・ヒューマニティーズにおけるもう一つの重要な課題は、新しい技術を通じてデジタル資源を単なる「画像化・電子化」の段階にとどめず、より広く開かれた人文学的価値へと昇華させていくことにある。東京大学の中村美里・木越みち・小川夏代子の三氏による本論文は、その実践的道筋を示すきわめて優れた参照事例である。共通の知的好奇心から生まれた非功利の姿勢、DH 実践における挑戦と開拓の精神、オープンソースに学びオープンソースへ還元する開放性、そして構成員それぞれが専門性を発揮し合いながら成果を分かち合う協働のあり方に、訳者は深い感銘を受けた。同時に、デジタル文化資源のアクセシビリティ・ユーザビリティ・オープンネスの意義をあらためて痛感した。デジタル資源の開放こそが、デジタル・ヒューマニティーズ発展の礎にほかならない。</blockquote>
+        <p>日本のチームの皆様へ敬意を込めてこの文章を記したとき、胸の内にひとつの思いが芽生えました。私の博士論文の主題は『紅楼夢』の日本語訳研究であり、訳文の底本系統を辿り異文を校合するたびに、膨大な清代鈔本・原刊本の影印本を何冊も机に広げて突き合わせる作業を強いられてきました。時間もかかり、論文での出典提示も容易ではありません。「日本古典文学に『デジタル源氏物語』があるのなら、『紅楼夢』の諸本対校を支える『デジタル紅楼夢』もつくれないだろうか」――そう考えるようになったのです。</p>
+        <p>当初は私個人の開発力や時間の制約もあり、構想は頭の中にとどまったままでした。ところが 2026 年に入り、AI 支援ツールの飛躍的な進展によって、システム実装やデータ整備に要する時間は劇的に短縮されました。Gemini をはじめとする AI との協働を通じ、早期九種の影印資料の整理、IIIF マニフェストの構築、諸本横断検索、連動頁送り、原本切り抜き、座標固定リンクによる引用機能までを一気に形にし、不完全ながらも今すぐ現場で使える ver1.0 を公開するに至りました。</p>
+        <p>理想とする「デジタル紅楼夢」にはまだ道半ばであり、検索用の底本テキストも人手による全葉校正を経ていない OCR 初稿に過ぎません。しかし、AI が技術実装の負担を大きく肩代わりしてくれる時代だからこそ、そこで生まれた時間と労力を、機械には代替できない営み――すなわち公共的なデジタル学術資源をいかに長期維持するか、学術資料を分かち合う精神をどう次代へ受け継ぐか、そして明確な役割分担と持続可能なガバナンスを備えた研究協働チームをいかに育て守っていくか――という課題へ注ぎたいと考えています。かつて私を動かした日本のチームに倣い、まずはこの ver1.0 を無償かつオープンな形で世に送り出します。オープンソースに学び、オープンソースへ還元しながら、使い、正し、志を同じくする方々とともに少しずつ確かな基盤へと育てていければ幸いです。</p>
+      </section>
       <footer class="foot">Digital Hongloumeng · デジタル紅楼夢（ver1.0） · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
   },
@@ -778,7 +813,8 @@ const DOCS = {
       ['#sec-cite', '5. Citations & Leaf Clipping'],
       ['#sec-bib', '6. Edition Notes & Data Export'],
       ['#sec-i18n', '7. 4-Language UI & Deep Links'],
-      ['#sec-editions', '8. Editions, Scope & License']
+      ['#sec-editions', '8. Editions, Scope & License'],
+      ['#sec-origin', '9. Origin Note']
     ],
     html: (lnk) => `
       <section class="sec" id="sec-start">
@@ -930,6 +966,15 @@ const DOCS = {
           </table>
         </div>
         <p><strong>Scope &amp; License:</strong> ver1.0 publishes all 9 core facsimile packets totaling <strong>12,630 digitized pages</strong> (581 per-edition chapter navigation entries). Code is released under <strong>MIT License</strong>; original documentation and metadata under <strong>CC BY-SA 4.0</strong>; facsimile images carry <strong>RightsStatements.org CNE/1.0</strong> (non-commercial scholarly use).</p>
+      </section>
+      <section class="sec" id="sec-origin">
+        <h2><span class="sec-num">09</span>Origin Note: Why Build <em>Digital Hongloumeng</em>?</h2>
+        <p>In the second half of 2024, I first encountered the University of Tokyo's <em>Digital Genji</em> (<em>Dejitaru Genji Monogatari</em>) project and translated the September 2024 article by Misato Nakamura, Michi Kigoshi, and Kayoko Ogawa in the <em>Journal of College and University Libraries</em> (<em>Daigaku Toshokan Kenkyū</em>), <em>"Utilizing Digital Data to Build a Research Platform: A Collaborative Effort by Faculty and Librarians to Launch Digital Genji."</em></p>
+        <p>When publishing the Chinese translation on a Renmin University of China academic channel, I wrote the following translator's note:</p>
+        <blockquote class="origin-quote">Beyond actively digitizing and opening cultural collections, another central question in classical-text digital humanities is how emerging technologies can carry digital resources past mere "digitization" to generate broader, more inclusive humanistic value. This paper by Misato Nakamura, Michi Kigoshi, and Kayoko Ogawa of the University of Tokyo offers an exemplary practical model. What moved me most was the team's non-utilitarian ethos born of shared intellectual curiosity, their readiness to experiment in DH practice, their commitment to drawing from and giving back to open source, and a collaborative culture in which every member plays to their strengths while genuinely benefiting from the work. The project also brought home the vital importance of accessibility, usability, and openness—open digital resources are, quite simply, the bedrock on which digital humanities grows.</blockquote>
+        <p>Even as I wrote those words in tribute to the Japanese team, a question began to take root in my own mind. My doctoral dissertation examines Japanese translations of <em>Dream of the Red Chamber</em> (<em>Hongloumeng</em>), which constantly requires tracing source witnesses and comparing textual variants across multiple early Qing manuscripts and prints. Flipping back and forth through heavy printed facsimiles was exhausting, and citing exact passages cleanly was harder still. Time and again I wondered: if classical Japanese literature has <em>Digital Genji</em>, could we build a <em>Digital Hongloumeng</em> for multi-edition textual collation?</p>
+        <p>Limited by my own coding capacity and time, the idea initially stayed on paper. By 2026, however, rapid advances in AI tools dramatically compressed the hours needed for software engineering and data preparation, enabling an individual humanities scholar to turn a long-held vision into working infrastructure. Working alongside Gemini and other AI tools, I organized nine core early facsimile editions, packaged them as IIIF Presentation API 3.0 manifests, and built cross-edition search, synchronized leaf turning, client-side page clipping, and fixed-coordinate citations—resulting in this rough yet immediately usable <strong>ver1.0</strong>.</p>
+        <p>It is still a long way from an ideal <em>Digital Hongloumeng</em>, and its underlying text remains an unproofread machine-OCR draft. Yet precisely because AI now saves so much of the time once consumed by low-level technical implementation, I want to invest the energy it frees up into what machines cannot replace: stewarding shared public resources over the long term, passing on the ethos of open scholarly sharing, and gradually building and sustaining a well-governed collaborative research community. Following the example of the Japanese team that inspired me, I am releasing this first version freely and openly—born of open source, returned to open source—to use, refine, and strengthen step by step alongside fellow scholars.</p>
       </section>
       <footer class="foot">Digital Hongloumeng (ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
