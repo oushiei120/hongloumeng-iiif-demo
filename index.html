@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>红楼梦古籍善本工作台 · 首页、多版本检索、TEI 文献对读与红学抄本地图</title>
+<title>红楼梦古籍善本工作台 · 多版本检索、TEI 文献对读与红学抄本地图</title>
 <link rel="icon" href="data:," />
 <style>
   :root {
@@ -135,14 +135,7 @@
       <span class="brand-name">红楼梦工作台</span>
     </div>
 
-    <button type="button" class="nav-btn active" data-mod="home" onclick="switchModule('home')" title="门户首页">
-      <span class="nav-ico">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-      </span>
-      <span class="nav-lbl">首页</span>
-    </button>
-
-    <button type="button" class="nav-btn" data-mod="search" onclick="switchModule('search')" title="多版本检索">
+    <button type="button" class="nav-btn active" data-mod="search" onclick="switchModule('search')" title="多版本检索">
       <span class="nav-ico">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </span>
@@ -175,22 +168,20 @@
 </aside>
 
 <main class="stage-shell" id="stageShell">
-  <iframe class="mod-frame active" id="frame-home" title="首页"></iframe>
-  <iframe class="mod-frame" id="frame-search" title="多版本检索"></iframe>
+  <iframe class="mod-frame active" id="frame-search" title="多版本检索"></iframe>
   <iframe class="mod-frame" id="frame-gengchen" title="TEI 文献对读"></iframe>
   <iframe class="mod-frame" id="frame-map" title="红学抄本地图"></iframe>
 </main>
 
 <script>
-const BUILD_VER = '20261225c';
+const BUILD_VER = '20261225d';
 const MODULES = {
-  home: `./home.html?embed=1&v=${BUILD_VER}`,
   search: `./search.html?embed=1&v=${BUILD_VER}`,
   gengchen: `./gengchen_reader.html?embed=1&v=${BUILD_VER}`,
   map: `./holdings_map.html?embed=1&v=${BUILD_VER}`
 };
 let LOADED = {};
-let CUR_MOD = 'home';
+let CUR_MOD = 'search';
 let PENDING_SHELF_ED = null;
 let PENDING_ENTITY_SEARCH = null;
 let PENDING_ENTITY_PANE = false;
@@ -306,12 +297,8 @@ function switchModule(mod, keepQuery, opts = {}) {
     } else if (mod === 'gengchen') {
       u.searchParams.delete('at');
       u.searchParams.set('tab', 'gengchen');
-    } else if (mod === 'search') {
-      u.searchParams.delete('ch');
-      u.searchParams.set('tab', 'search');
     } else {
       u.searchParams.delete('tab');
-      u.searchParams.delete('at');
       u.searchParams.delete('ch');
     }
     history.replaceState(null, '', u.toString());
@@ -401,7 +388,7 @@ window.addEventListener('message', (ev) => {
     ? 'search'
     : ((tab === 'gengchen' || tab === 'tei' || qs.has('ch'))
       ? 'gengchen'
-      : ((tab === 'map' || qs.has('mode') || qs.has('site') || qs.has('garden') || qs.has('macro')) ? 'map' : 'home'));
+      : ((tab === 'map' || qs.has('mode') || qs.has('site') || qs.has('garden') || qs.has('macro')) ? 'map' : 'search'));
   switchModule(startMod, true);
 })();
 </script>
