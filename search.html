@@ -4138,8 +4138,8 @@ function openSponsorModal() {
   if (dlg && !dlg.open) dlg.showModal();
 }
 
-// 意见直达邮箱接口（支持 FormSubmit.co: https://formsubmit.co/ajax/<你的邮箱> 或 Formspree: https://formspree.io/f/<id>）
-const FEEDBACK_ENDPOINT = '';
+// 意见直达邮箱接口（FormSubmit.co，激活后可替换为匿名随机码隐藏真实邮箱）
+const FEEDBACK_ENDPOINT = 'https://formsubmit.co/ajax/oushieiwzr@gmail.com';
 let FB_CAT_IDX = 0;
 
 function collectFeedbackContext() {
@@ -4243,20 +4243,29 @@ async function submitFeedbackEmail() {
   if (btn) btn.disabled = true;
   if (st) { st.className = 'fb-status'; st.textContent = t.fbSending; }
   try {
+    const payload = {
+      _subject: `[数字红楼梦反馈] ${p.cat} · ${p.ctx.summary}`,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      category: p.cat,
+      message: p.msg,
+      context: p.ctx.summary,
+      link: p.ctx.deepUrl
+    };
+    if (p.mail) {
+      payload.email = p.mail;
+      payload._replyto = p.mail;
+    }
     const res = await fetch(FEEDBACK_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: `[数字红楼梦反馈] ${p.cat} · ${p.ctx.summary}`,
-        category: p.cat,
-        message: p.msg,
-        email: p.mail || undefined,
-        context: p.ctx.summary,
-        link: p.ctx.deepUrl,
-        _honey: ''
-      })
+      body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false || data.success === 'false') {
+      throw new Error(data.message || ('HTTP ' + res.status));
+    }
     if (st) { st.className = 'fb-status'; st.textContent = t.fbSentOk; }
     const ta = document.getElementById('fbMsgInput');
     if (ta) ta.value = '';
