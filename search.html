@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>红楼梦诸本对校 · 善本原页检索</title>
 <script src="./vendor/openseadragon.min.js"></script>
-<script src="./cite.js?v=20261224a"></script>
+<script src="./cite.js"></script>
 <script src="./clip.js?v=20261223a"></script>
-<script src="./changelog.js?v=20261223b"></script>
 <script src="./edition_info.js"></script>
-<script src="./entity_mapper.js?v=20261203d"></script>
 <style>
   :root {
     --washi: #f7f4ee;
@@ -121,7 +119,50 @@
     color: var(--cinnabar); background: none; border: none; padding: 0; font-family: var(--sans); font-size: inherit;
     text-decoration: underline; text-underline-offset: 2px;
   }
+  .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+  .field-label-row .field-label { margin: 0; }
   .field-label { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--sumi-soft); margin: 0 0 6px; }
+  .syntax-toggle {
+    border: 1px solid rgba(42, 35, 29, 0.16); background: var(--washi); color: var(--stone);
+    font-family: var(--sans); font-size: 11.5px; line-height: 1.2; padding: 3px 8px; border-radius: 999px;
+    white-space: nowrap; transition: all 0.15s;
+  }
+  .syntax-toggle:hover { border-color: rgba(168, 50, 40, 0.45); color: var(--cinnabar); background: #fff; }
+  .syntax-toggle.on { background: rgba(168, 50, 40, 0.08); border-color: rgba(168, 50, 40, 0.45); color: var(--cinnabar); font-weight: 600; }
+  .syntax-drawer {
+    margin-top: 8px; padding: 9px 11px;
+    background: #f4efe5; border: 1px solid rgba(42, 35, 29, 0.12); border-radius: 4px;
+    font-family: var(--sans); font-size: 12px; color: var(--sumi-soft);
+  }
+  .syntax-drawer[hidden] { display: none !important; }
+  .syntax-table { width: 100%; border-collapse: collapse; }
+  .syntax-table tr { border-bottom: 1px solid rgba(42, 35, 29, 0.07); }
+  .syntax-table tr:last-child { border-bottom: none; }
+  .syntax-table td { padding: 4px 5px; vertical-align: middle; line-height: 1.45; }
+  .syntax-table td:first-child { padding-left: 0; white-space: nowrap; width: 1%; }
+  .syntax-table td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+  .syntax-op {
+    display: inline-block; font-family: "SF Mono", Menlo, monospace; font-size: 11px;
+    color: var(--cinnabar); background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(168, 50, 40, 0.25); border-radius: 3px; padding: 1px 5px;
+  }
+  .syntax-ex-list { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .syntax-ex {
+    border: 1px solid rgba(42, 35, 29, 0.16); background: #fff; color: var(--sumi-soft);
+    font-family: var(--serif); font-size: 11.5px; padding: 1.5px 7px; border-radius: 999px;
+    transition: all 0.15s;
+  }
+  .syntax-ex:hover { border-color: var(--cinnabar); color: var(--cinnabar); background: #fff9f8; }
+  .rdg-branch-badge {
+    display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 2px;
+    font-family: var(--sans); font-size: 11px; color: #5b4628; letter-spacing: 0;
+    border: 1px solid rgba(176, 116, 24, 0.35); background: rgba(196, 138, 36, 0.1); vertical-align: baseline;
+  }
+  .meta-filter-tag {
+    display: inline-block; margin: 0 0 10px; padding: 4px 9px; border-radius: 3px;
+    font-family: var(--sans); font-size: 11.5px; color: var(--cinnabar);
+    background: rgba(168, 50, 40, 0.06); border: 1px solid rgba(168, 50, 40, 0.2);
+  }
 
   .search-line { display: flex; gap: 6px; align-items: center; }
   input#queryInput {
@@ -167,6 +208,26 @@
   .preset-chip:hover { color: var(--cinnabar); border-color: var(--cinnabar); background: #fff; }
 
   .wit-block { margin-top: 13px; }
+  .wit-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; flex-wrap: wrap; }
+  .wit-head-row .field-label { margin: 0; }
+  .base-select-wrap {
+    display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 11.5px; color: var(--stone);
+  }
+  .base-select {
+    height: 24px; padding: 0 6px; border: 1px solid rgba(42, 35, 29, 0.2); border-radius: 3px;
+    background: var(--washi); color: var(--sumi-soft); font-size: 11.5px; outline: none;
+  }
+  .base-select:focus { border-color: var(--cinnabar); background: #fff; }
+  .wit-base-badge {
+    display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 2px;
+    font-family: var(--sans); font-size: 10px; font-weight: 600; color: #fff;
+    background: var(--cinnabar); vertical-align: 1px; line-height: 1.5;
+  }
+  .rdg-xpage-badge {
+    display: inline-block; margin-right: 5px; padding: 0 4px; border-radius: 2px;
+    font-family: var(--sans); font-size: 10.5px; color: #5b4628;
+    border: 1px solid rgba(176, 116, 24, 0.35); background: rgba(196, 138, 36, 0.1);
+  }
   .witness-bar { display: flex; flex-wrap: wrap; gap: 6px; }
   .wit-pill {
     font-family: var(--serif); font-size: 13px; padding: 4px 10px 4px 8px; border-radius: 3px;
@@ -191,9 +252,25 @@
 
   .apparatus-scroll { flex: 1; overflow-y: auto; padding: 14px 18px 32px; }
   .meta-strip {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px 10px; flex-wrap: wrap;
     font-family: var(--sans); font-size: 12px; color: var(--stone);
     padding-bottom: 9px; margin-bottom: 12px; border-bottom: 1px solid var(--hairline);
+  }
+  .meta-pager { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .meta-pager-btn {
+    border: 1px solid rgba(42, 35, 29, 0.22); background: var(--washi-pure); color: var(--sumi-soft);
+    font-family: var(--sans); font-size: 11.5px; padding: 2px 7px; border-radius: 3px; white-space: nowrap;
+  }
+  .meta-pager-btn:hover:not(:disabled) { border-color: var(--cinnabar); color: var(--cinnabar); background: #fff; }
+  .meta-pager-btn:disabled { opacity: 0.4; cursor: default; }
+  .app-ch-tag {
+    flex-shrink: 0; font-family: var(--sans); font-size: 11px; color: #6e5a3d;
+    background: rgba(196, 138, 36, 0.12); border: 1px solid rgba(176, 116, 24, 0.28);
+    padding: 0 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .app-miss-foot {
+    padding: 6px 13px; font-family: var(--sans); font-size: 11.5px; color: #9a9086; line-height: 1.5;
+    background: rgba(42, 35, 29, 0.025); border-top: 1px solid rgba(42, 35, 29, 0.06);
   }
   .export-links { display: inline-flex; gap: 9px; align-items: baseline; }
   .notice { font-family: var(--sans); font-size: 13px; color: var(--sumi-soft); line-height: 1.7; padding: 6px 2px; }
@@ -207,7 +284,7 @@
     background: rgba(237, 231, 220, 0.45);
   }
   .app-lemma { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-  .app-idx { font-family: "Georgia", serif; font-size: 12px; color: var(--cinnabar); font-style: italic; }
+  .app-idx { font-family: "Georgia", serif; font-size: 12px; color: var(--cinnabar); font-style: italic; white-space: nowrap; flex-shrink: 0; }
   .app-qtext { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .btn-parallel {
     flex-shrink: 0; border: 1px solid rgba(168, 50, 40, 0.45); background: transparent;
@@ -288,10 +365,22 @@
   .gallery-stage { flex: 1; display: flex; flex-direction: column; background: var(--stage-bg); min-width: 0; }
   .stage-bar {
     min-height: 42px; background: #161412; color: #a89e92; padding: 5px 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap;
     font-family: var(--sans); font-size: 12.5px; border-bottom: 1px solid var(--stage-border); flex-shrink: 0;
   }
-  .stage-caption { flex: 1 1 180px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cfc6b9; }
+  .stage-nav-group { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .stage-nav-group[hidden] { display: none !important; }
+  .stage-pager-counter {
+    background: rgba(216, 195, 158, 0.14); border: 1px solid rgba(216, 195, 158, 0.34); color: #f5ebd6;
+    padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .stage-pager-btn {
+    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #efeae1;
+    padding: 3px 9px; border-radius: 4px; font-size: 12px; white-space: nowrap; transition: all 0.14s;
+  }
+  .stage-pager-btn:hover:not(:disabled) { border-color: rgba(224, 90, 78, 0.7); background: rgba(168, 50, 40, 0.28); color: #fff; }
+  .stage-pager-btn:disabled { opacity: 0.38; cursor: default; }
+  .stage-caption { flex: 1 1 160px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cfc6b9; }
   .stage-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .legend { display: inline-flex; gap: 11px; align-items: center; white-space: nowrap; }
   .legend > span { cursor: help; }
@@ -330,7 +419,14 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     color: #ede6da; font-family: var(--sans); font-size: 12px;
   }
-  .win-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .win-label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .win-close {
+    border: none; background: transparent; color: #9e958a;
+    width: 22px; height: 22px; padding: 0; border-radius: 3px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; line-height: 1; flex-shrink: 0; transition: all 0.14s;
+  }
+  .win-close:hover { background: rgba(168, 50, 40, 0.82); color: #fff; }
   .win-ed { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: #f7f2e8; white-space: nowrap; }
   .win-align-pill {
     font-family: var(--sans); font-size: 11px; color: #7dd3fc;
@@ -420,6 +516,7 @@
     .mobile-tabs button.active { color: #fff; font-weight: 600; border-top-color: #d95348; }
   }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7a569abb-3c49-4154-a500-19f700be192c" data-domains="oushiei120.github.io"></script>
 </head>
 <body>
 
@@ -430,11 +527,13 @@
     <span class="pilot-tag" data-tx="pilot"></span>
   </div>
   <div class="nav-bar">
-    <button type="button" class="ver-pill" id="verBtn" onclick="HLMChangelog.open(LANG)" hidden></button>
     <button class="ghost-action" onclick="openHelp()" data-tx="help"></button>
+    <a class="ghost-action" id="manualLink" href="manual.html" target="_blank" rel="noopener" data-tx="manualLink"></a>
     <div class="seg-group" role="group" aria-label="Language">
-      <button class="seg-btn" id="langZh" onclick="setLang('zh')" lang="zh-CN">简体中文</button>
+      <button class="seg-btn" id="langZh" onclick="setLang('zh')" lang="zh-Hans">简体</button>
+      <button class="seg-btn" id="langZhHant" onclick="setLang('zh-Hant')" lang="zh-Hant">繁體</button>
       <button class="seg-btn" id="langJa" onclick="setLang('ja')" lang="ja">日本語</button>
+      <button class="seg-btn" id="langEn" onclick="setLang('en')" lang="en">EN</button>
     </div>
   </div>
 </header>
@@ -443,17 +542,18 @@
   <aside class="drawer" id="leftDrawer">
     <div class="drawer-tabs">
       <button class="dtab active" id="tabSearchBtn" onclick="switchDrawer('search')" data-tx="tabSearch"></button>
-      <button class="dtab" id="tabEntityBtn" onclick="switchDrawer('entity')" data-tx="tabEntity"></button>
       <button class="dtab" id="tabShelfBtn" onclick="switchDrawer('shelf')" data-tx="tabShelf"></button>
     </div>
 
     <div class="pane active" id="pane-search">
       <div class="composer">
         <p class="intro"><span data-tx="intro"></span> <button class="link-btn" onclick="openHelp()" data-tx="introMore"></button></p>
-        <label class="field-label" for="queryInput" data-tx="composerLabel"></label>
+        <div class="field-label-row">
+          <label class="field-label" for="queryInput" data-tx="composerLabel"></label>
+          <button type="button" id="syntaxToggleBtn" class="syntax-toggle" aria-expanded="false" onclick="toggleSyntaxDrawer()" data-tx="syntaxToggle"></button>
+        </div>
         <div class="search-line">
-          <input type="text" id="queryInput" spellcheck="false" value="细看形容与众各别，两弯似蹙非蹙罥烟眉" onkeydown="if(event.key==='Enter') executeBatchSearch()" />
-          <button type="button" id="aliasToggleBtn" class="prox-toggle" onclick="toggleAliasMode()" data-tx="aliasToggle"></button>
+          <input type="text" id="queryInput" spellcheck="false" value="病如西子胜三分" onkeydown="if(event.key==='Enter') executeBatchSearch()" />
           <button type="button" id="proxToggleBtn" class="prox-toggle" onclick="toggleProxMode()" data-tx="proxToggle"></button>
         </div>
         <div class="prox-bar" id="proxBar" hidden>
@@ -463,12 +563,19 @@
           <input type="number" id="proxDistInput" value="20" min="1" max="200" onkeydown="if(event.key==='Enter') executeBatchSearch()" />
           <span data-tx="proxUnit"></span>
         </div>
+        <div class="syntax-drawer" id="syntaxDrawer" hidden></div>
         <div class="preset-row">
           <span data-tx="presetLabel"></span>
           <div class="preset-bar" id="presetBar"></div>
         </div>
         <div class="wit-block">
-          <span class="field-label" data-tx="witLabel"></span>
+          <div class="wit-head-row">
+            <span class="field-label" data-tx="witLabel"></span>
+            <label class="base-select-wrap">
+              <span data-tx="baseLabel"></span>
+              <select id="baseEdSelect" class="base-select" onchange="onBaseEdChange(this.value)"></select>
+            </label>
+          </div>
           <div class="witness-bar" id="witnessBar"></div>
         </div>
         <div class="composer-foot">
@@ -478,17 +585,20 @@
       <div class="apparatus-scroll" id="apparatusList" aria-live="polite"></div>
     </div>
 
-    <div class="pane" id="pane-entity"></div>
-
     <div class="pane" id="pane-shelf">
       <div class="catalog-list" id="catalogList"></div>
     </div>
   </aside>
 
-  <div class="split-handle-x" id="drawerResizer" title="拖拽调整左栏宽度（双击复位）"></div>
+  <div class="split-handle-x" id="drawerResizer" data-t="resizerTip" title="拖拽调整左栏宽度（双击复位）"></div>
 
   <main class="gallery-stage" id="galleryStage">
     <div class="stage-bar">
+      <div class="stage-nav-group" id="stageNavGroup" hidden>
+        <span class="stage-pager-counter" id="stagePagerCounter"></span>
+        <button type="button" class="stage-pager-btn" id="stagePrevBtn" onclick="stepComparison(-1)" data-tx="prevComp" data-t="prevCompTip"></button>
+        <button type="button" class="stage-pager-btn" id="stageNextBtn" onclick="stepComparison(1)" data-tx="nextComp" data-t="nextCompTip"></button>
+      </div>
       <div class="stage-caption" id="stageCaption"></div>
       <div class="stage-tools">
         <div class="legend">
@@ -528,11 +638,13 @@
 const I18N = {
   zh: {
     title: "红楼梦诸本对校 · 善本原页检索",
-    pilot: "先行公开示范版",
-    help: "使用说明",
+    pilot: "v1.0",
+    help: "快速说明",
+    manualLink: "使用手册 ↗",
+    resizerTip: "拖拽调整左栏宽度（双击复位）",
     tabSearch: "查句对校",
     tabEntity: "人物·地方",
-    tabShelf: "底本书架（8 种）",
+    tabShelf: "底本书架（9 种）",
     aliasToggle: "别称",
     refBtn: (nm) => `参照関係 · ${nm}`,
     aliasExpanded: (al) => `已扩展别称同检：${al.join(' · ')}`,
@@ -542,14 +654,33 @@ const I18N = {
     col1Tip: "一次只看一种底本，用上方标签切换",
     boxOn: "字框：开", boxOff: "字框：关",
     boxTip: "显示或隐藏原图上的字框（快捷键 B）",
-    intro: "输入《红楼梦》词句，同时打开八种清代抄本对应原页并逐字标框比勘。当前可检索第 1–3 回、第 23–24 回。",
-    introMore: "使用说明",
+    intro: "输入《红楼梦》词句，同时打开九部早期核心版本（12,630 页 / 581 回）对应原页并逐字标框比勘；默认勾选七部抄本，可按需增选甲辰、程甲本。",
+    introMore: "快速说明",
     composerLabel: "检索词句（简繁异体通检）",
-    placeholder: "例如：两弯似蹙非蹙罥烟眉（简体、繁体、日文汉字均可）",
+    syntaxToggle: "语法速查 ▾",
+    syntaxToggleOpen: "收起语法 ▴",
+    placeholder: "输入词句，或用 ?  *  NEAR/15  BEFORE/10  |  -词",
     proxToggle: "临近", proxWith: "与", proxPlaceholder: "第二词（如：袭人）", proxDist: "间距 ≤", proxUnit: "字",
     proxBadge: (gap) => `间距 ${gap} 字`,
+    proxBeforeBadge: (gap) => `先后间距 ${gap} 字`,
+    proxAfterBadge: (gap) => `倒序间距 ${gap} 字`,
+    branchBadge: (b) => `命中「${b}」`,
+    excludedNote: (arr) => `已排除前后 50 字含「${arr.join('、')}」之命中`,
+    baseLabel: "基准：",
+    baseAuto: "自动联合基准（推荐）",
+    baseBadge: "基准",
+    xpageBadge: "跨页",
+    wildcardInvalid: "通配检索请至少包含 1 个有效汉字（如 似?非? 或 病如*三分）。",
+    syntaxRows: [
+      { op: "直接输入", desc: "整回跨页通检（简繁异体 + 容错）", examples: ["病如西子胜三分"] },
+      { op: "?", desc: "任意 1 个字（缺字/墨污/单字异文）", examples: ["似?非?"] },
+      { op: "*", desc: "跨 0–30 个字（跨页连查前后文）", examples: ["病如*三分"] },
+      { op: "NEAR/N", desc: "整回跨页无序临近（默认 20 字内）", examples: ["宝玉 NEAR/15 袭人"] },
+      { op: "BEFORE/N", desc: "整回跨页有序先后临近（前词在先）", examples: ["宝玉 BEFORE/10 黛玉"] },
+      { op: "| 与 -词", desc: "多词并查（OR）/ 排除前后 50 字含该词", examples: ["石头记 | 红楼梦", "宝玉 -通灵"] }
+    ],
     presetLabel: "试试：",
-    presets: ["宝黛初见", "罥烟眉", "太虚幻境", "临近：宝玉 + 袭人"],
+    presets: ["病如西子胜三分", "单字通配：似?非?", "跨字通配：病如*三分", "临近：宝玉 NEAR/15 袭人"],
     witLabel: "在这些底本中查找",
     searchBtn: "检索各本原页",
     emptyInput: "请先输入要查的词句，或点上面的示例。",
@@ -559,6 +690,23 @@ const I18N = {
     statFmt: (q, dCnt, aCnt) => aCnt > 0
       ? `原文命中 ${dCnt} 处 · 上下文定位 ${aCnt} 处`
       : `原文命中 ${dCnt} 处`,
+    prevComp: "‹ 上一处", nextComp: "下一处 ›",
+    prevCompTip: "切换到上一处多版本对比（快捷键 [）",
+    nextCompTip: "切换到下一处多版本对比（快捷键 ]）",
+    pagerFmt: (cur, tot) => `第 ${cur} / ${tot} 处对比`,
+    compIdx: (n) => `对比 ${String(n).padStart(2, '0')}`,
+    compStatMulti: (cur, tot, totFound, dCnt, aCnt) => {
+      const parts = [`共 ${tot} 处多版本对比（当前第 ${cur} 处）`, `原文命中 ${dCnt} 叶`];
+      if (aCnt > 0) parts.push(`上下文定位 ${aCnt} 叶`);
+      let s = parts.join(' · ');
+      if (totFound > tot) s += `（共检出 ${totFound} 处，精选前 ${tot} 处）`;
+      return s;
+    },
+    parallelActive: (n) => `当前并观 (${n})`,
+    parallelGroup: (n) => `并观此组 (${n})`,
+    chLabel: (ch) => ch > 0 ? `第 ${ch} 回` : "序目",
+    missSummary: (list) => `未检出：${list.join('、')}`,
+    stageGroup: (idx, tot, title, n) => tot > 1 ? `${title} · ${n} 种底本` : `「${title}」 · ${n} 种底本`,
     citedNote: "这是一条引用链接，右侧原页上框出的就是所引位置。要查别的词句，在上面输入后检索。",
     citeBtn: "生成引用",
     citeTip: "按所选底本生成可粘贴到论文里的引用（引用键、页码与原页链接）",
@@ -568,22 +716,25 @@ const I18N = {
     parallelBtn: (n) => `诸本并观 (${n})`,
     noHit: "所选底本的公开范围内没有找到这一句。可以换一个短一些的片段再试。",
     missing: "未检出（此本缺该回，或该处不在公开范围内）",
+    missingCh: (ch) => `未检出（此本缺第 ${ch} 回）`,
+    missItemCh: (name, ch) => `${name}（缺第 ${ch} 回）`,
     folioFmt: (p) => `第 ${p} 页`,
     openBook: "打开原页",
     bibBtn: "书志详情",
-    bibAllBtn: "早期十二种版本书志总谱 ↗",
-    bibBanner: "各底本附早期十二种版本书志考证（区分原本与影印）",
-    legSame: "同字", legDiff: "异文", legAligned: "推定对应",
-    legSameFull: "红框：与检索句相同的字（繁简、异体视为同字）",
-    legDiffFull: "金框：与检索句不同的字（异文，或 OCR 误识）",
-    legAlignedFull: "蓝虚框：字面未命中，据其他底本的上下文推定的对应位置",
-    alignBadge: (via, p) => `推定对应 · 据${via.replace(/本$/, '')}本第 ${p} 页`,
-    alignHud: "推定对应页",
+    bibAllBtn: "九部核心版本书志总谱（附三种参考） ↗",
+    bibBanner: "依 IFLA LRM / GB/T 3792.7 区分原书本体与影印载体（编号 001–009）",
+    legSame: "同字", legDiff: "异形/异文", legAligned: "基准对位",
+    legSameFull: "红框：与输入字面完全相同的字",
+    legDiffFull: "金框：字形与输入不同（含繁简、异体、异文或 OCR 误识）",
+    legAlignedFull: "蓝虚框：该本因跨页、异文、夹批或 OCR 误识未直中，已按基准前后文对位拉齐",
+    alignBadge: (via, p) => `基准对位 · 据${via.replace(/本$/, '')}本第 ${p} 页`,
+    alignHud: "基准对位页",
     rangeBadge: (rs, re, p) => (rs && re && rs < re) ? `推算区间 · 第 ${rs}–${re} 页（约第 ${p} 页，请核原图）` : `推算区间 · 约第 ${p} 页（请核原图）`,
     rangeHud: "推算区间",
     loading: "正在加载影像…", imgFail: "影像加载失败",
     focus: "回到命中位置", mirador: "在 Mirador 中打开整本",
     clipBtn: "✂ 切片", clipTip: "生成带框原叶引证切片（可复制或下载 PNG）",
+    closeWin: "关闭此本（同步取消左侧勾选）",
     prevLeaf: "上一页", nextLeaf: "下一页", zoomIn: "放大", zoomOut: "缩小", pageInput: "输入 PDF 页序后回车跳转",
     mSearch: "检索与结果", mStage: "原页影像",
     stageIdle: "原页浏览",
@@ -592,35 +743,168 @@ const I18N = {
     helpClose: "关闭",
     helpHtml: (col, mir) => `
       <h3>这是什么</h3>
-      <p>八种清代《红楼梦》（石头记）抄本的影印原页检索：甲戌本、己卯本、庚辰本、舒序本、郑藏本、戚序本、杨藏本·梦稿本、甲辰本。输入一句话，即可并排打开各本对应的原页，并在原图上逐字标框，直接比较各本异文。</p>
+      <p>九部《红楼梦》早期核心版本影印原页检索：甲戌本（001）、己卯本（002）、庚辰本（003）、舒序本（004）、郑藏本（005）、戚序本·有正大字本（006）、杨藏本·梦稿本（007）、甲辰本（008）、程甲本（009）。输入一句话，即可并排打开各本对应的原页，并在原图上逐字标框，直接比较各本异文。</p>
       <h3>怎么用</h3>
       <ol>
         <li>在左侧输入词句，每行一条；简体、繁体、日文新字体都能查到抄本原字。</li>
         <li>点「检索各本原页」。点结果中的任意一行，右侧会定位到该本的原页。</li>
         <li>在原图上滚轮缩放、拖动平移；<kbd>‹</kbd> <kbd>›</kbd> 翻页，<kbd>⌖</kbd> 回到命中位置，<kbd>B</kbd> 键开关字框。</li>
       </ol>
+      <h3>单框复合检索语法与基准对位</h3>
+      <p>检索框右上角可展开「语法速查」一键填入示例，支持：<kbd>?</kbd>（任意 1 字）、<kbd>*</kbd>（跨 0–30 字）、<kbd>NEAR/N</kbd>（整回跨页无序临近，默认 20 字）、<kbd>BEFORE/N</kbd>（整回跨页有序先后临近）、<kbd>|</kbd> 或 <kbd>OR</kbd>（多词并查）、<kbd>-词</kbd> 或 <kbd>NOT 词</kbd>（排除前后 50 字含该词）。所有模式均在整回连续字流上检索（不受各本每页字数差异影响），确立基准位置后再自动拉齐全部存回抄本的对应原页，也可在「基准」下拉框中指定某一部抄本作为唯一基准。</p>
       <h3>三种框的含义</h3>
       <ul style="list-style:none;padding-left:0">
-        <li><i class="legend-dot legend-same"></i>红框：与检索句相同的字（繁简、异体视为同字）</li>
-        <li><i class="legend-dot legend-diff"></i>金框：与检索句不同的字，即异文，也可能是 OCR 误识</li>
+        <li><i class="legend-dot legend-same"></i>红框：与输入字面完全相同的字</li>
+        <li><i class="legend-dot legend-diff"></i>金框：字形与输入不同（含繁简、异体归并、异文或 OCR 误识）</li>
         <li><i class="legend-dot legend-aligned"></i>蓝虚框：该本字面未命中，系统依据其他底本的前后文推定的对应位置</li>
       </ul>
       <h3>引用</h3>
       <p>检索后点结果上方的「生成引用」，打开或关闭要引用的底本，即可复制脚注文本、Markdown、BibTeX 或引用键。引用里的链接会直接打开该页并框出所引位置。</p>
-      <h3>公开范围</h3>
-      <p>本示范版可检索第 1–3 回与第 23–24 回（共 833 页）。底本缺回时显示「未检出」：甲戌本缺第 23–24 回，己卯本缺第 23–24 回，郑藏本仅存第 23–24 回。</p>
+      <h3>收录范围</h3>
+      <p>已全量收录九部核心版本现存全部 581 回、共 12,630 页影印图像（编号 001–009）。底本缺回时显示「未检出」且零误配（例如甲戌、己卯缺第 23–24 回，郑藏仅存第 23–24 回）。当前页序按影印 PDF 顺序标注，尚未与原书版心叶码逐叶核对。</p>
       <h3>请注意</h3>
       <p>文字为机器识别（OCR）结果，尚未逐页人工校对；引用时请以原图为准。</p>
       <h3>开放数据</h3>
       <p>各本影像以 IIIF Presentation v3 公开：<a href="${col}" target="_blank" rel="noopener">IIIF Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">在 Mirador 3 中打开 ↗</a>。检索结果可在结果列表上方导出为 CSV 引证表或 W3C Web Annotation（JSON-LD）。</p>`
   },
+  'zh-Hant': {
+    title: "紅樓夢諸本對校 · 善本原頁檢索",
+    pilot: "v1.0",
+    help: "快速說明",
+    manualLink: "使用手冊 ↗",
+    resizerTip: "拖曳調整左欄寬度（雙擊復位）",
+    tabSearch: "查句對校",
+    tabEntity: "人物·地方",
+    tabShelf: "底本書架（9 種）",
+    aliasToggle: "別稱",
+    refBtn: (nm) => `參照關係 · ${nm}`,
+    aliasExpanded: (al) => `已擴展別稱同檢：${al.join(' · ')}`,
+    colAuto: "諸本並觀", col2: "雙窗對讀", col1: "單頁細讀",
+    colAutoTip: "所有命中的底本並排顯示",
+    col2Tip: "每行兩種底本",
+    col1Tip: "一次只看一種底本，用上方標籤切換",
+    boxOn: "字框：開", boxOff: "字框：關",
+    boxTip: "顯示或隱藏原圖上的字框（快速鍵 B）",
+    intro: "輸入《紅樓夢》詞句，同時打開九部早期核心版本（12,630 頁 / 581 回）對應原頁並逐字標框比勘。",
+    introMore: "快速說明",
+    composerLabel: "檢索詞句（簡繁異體通檢）",
+    syntaxToggle: "語法速查 ▾",
+    syntaxToggleOpen: "收起語法 ▴",
+    placeholder: "輸入詞句，或用 ?  *  NEAR/15  BEFORE/10  |  -詞",
+    proxToggle: "臨近", proxWith: "與", proxPlaceholder: "第二詞（如：襲人）", proxDist: "間距 ≤", proxUnit: "字",
+    proxBadge: (gap) => `間距 ${gap} 字`,
+    proxBeforeBadge: (gap) => `先後間距 ${gap} 字`,
+    proxAfterBadge: (gap) => `倒序間距 ${gap} 字`,
+    branchBadge: (b) => `命中「${b}」`,
+    excludedNote: (arr) => `已排除前後 50 字含「${arr.join('、')}」之命中`,
+    baseLabel: "基準：",
+    baseAuto: "自動聯合基準（推薦）",
+    baseBadge: "基準",
+    xpageBadge: "跨頁",
+    wildcardInvalid: "通配檢索請至少包含 1 個有效漢字（如 似?非? 或 病如*三分）。",
+    syntaxRows: [
+      { op: "直接輸入", desc: "整回跨頁通檢（簡繁異體 + 容錯）", examples: ["病如西子勝三分"] },
+      { op: "?", desc: "任意 1 個字（缺字/墨污/單字異文）", examples: ["似?非?"] },
+      { op: "*", desc: "跨 0–30 個字（跨頁連查前後文）", examples: ["病如*三分"] },
+      { op: "NEAR/N", desc: "整回跨頁無序臨近（預設 20 字內）", examples: ["寶玉 NEAR/15 襲人"] },
+      { op: "BEFORE/N", desc: "整回跨頁有序先後臨近（前詞在先）", examples: ["寶玉 BEFORE/10 黛玉"] },
+      { op: "| 與 -詞", desc: "多詞並查（OR）/ 排除前後 50 字含該詞", examples: ["石頭記 | 紅樓夢", "寶玉 -通靈"] }
+    ],
+    presetLabel: "試試：",
+    presets: ["病如西子勝三分", "單字通配：似?非?", "跨字通配：病如*三分", "臨近：寶玉 NEAR/15 襲人"],
+    witLabel: "在這些底本中查找",
+    searchBtn: "檢索各本原頁",
+    emptyInput: "請先輸入要查的詞句，或點上面的示例。",
+    loadingData: "正在載入善本原頁…",
+    loadFail: "檢索資料載入失敗，請檢查網路後重試。",
+    retry: "重試",
+    statFmt: (q, dCnt, aCnt) => aCnt > 0
+      ? `原文命中 ${dCnt} 處 · 上下文定位 ${aCnt} 處`
+      : `原文命中 ${dCnt} 處`,
+    prevComp: "‹ 上一處", nextComp: "下一處 ›",
+    prevCompTip: "切換到上一處多版本對比（快速鍵 [）",
+    nextCompTip: "切換到下一處多版本對比（快速鍵 ]）",
+    pagerFmt: (cur, tot) => `第 ${cur} / ${tot} 處對比`,
+    compIdx: (n) => `對比 ${String(n).padStart(2, '0')}`,
+    compStatMulti: (cur, tot, totFound, dCnt, aCnt) => {
+      const parts = [`共 ${tot} 處多版本對比（目前第 ${cur} 處）`, `原文命中 ${dCnt} 葉`];
+      if (aCnt > 0) parts.push(`上下文定位 ${aCnt} 葉`);
+      let s = parts.join(' · ');
+      if (totFound > tot) s += `（共檢出 ${totFound} 處，精選前 ${tot} 處）`;
+      return s;
+    },
+    parallelActive: (n) => `目前並觀 (${n})`,
+    parallelGroup: (n) => `並觀此組 (${n})`,
+    chLabel: (ch) => ch > 0 ? `第 ${ch} 回` : "序目",
+    missSummary: (list) => `未檢出：${list.join('、')}`,
+    stageGroup: (idx, tot, title, n) => tot > 1 ? `${title} · ${n} 種底本` : `「${title}」 · ${n} 種底本`,
+    citedNote: "這是一條引用連結，右側原頁上框出的就是所引位置。要查別的詞句，在上面輸入後檢索。",
+    citeBtn: "產生引用",
+    citeTip: "按所選底本產生可貼到論文裡的引用（引用鍵、頁碼與原頁連結）",
+    exportLabel: "匯出",
+    exportCsvTip: "引證表（CSV，可用 Excel 開啟），含底本、頁碼與 IIIF 定位連結",
+    exportAnnoTip: "W3C Web Annotation（JSON-LD），可匯入 IIIF 閱覽器",
+    parallelBtn: (n) => `諸本並觀 (${n})`,
+    noHit: "所選底本的公開範圍內沒有找到這一句。可以換一個短一些的片段再試。",
+    missing: "未檢出（此本缺該回，或該處不在公開範圍內）",
+    missingCh: (ch) => `未檢出（此本缺第 ${ch} 回）`,
+    missItemCh: (name, ch) => `${name}（缺第 ${ch} 回）`,
+    folioFmt: (p) => `第 ${p} 頁`,
+    openBook: "打開原頁",
+    bibBtn: "書誌詳情",
+    bibAllBtn: "九部核心版本書誌總譜（附三種參考） ↗",
+    bibBanner: "依 IFLA LRM / GB/T 3792.7 區分原書本體與影印載體（編號 001–009）",
+    legSame: "同字", legDiff: "異形/異文", legAligned: "基準對位",
+    legSameFull: "紅框：與輸入字面完全相同的字",
+    legDiffFull: "金框：字形與輸入不同（含繁簡、異體、異文或 OCR 誤識）",
+    legAlignedFull: "藍虛框：該本因跨頁、異文、夾批或 OCR 誤識未直中，已按基準前後文對位拉齊",
+    alignBadge: (via, p) => `基準對位 · 據${via.replace(/本$/, '')}本第 ${p} 頁`,
+    alignHud: "基準對位頁",
+    rangeBadge: (rs, re, p) => (rs && re && rs < re) ? `推算區間 · 第 ${rs}–${re} 頁（約第 ${p} 頁，請核原圖）` : `推算區間 · 約第 ${p} 頁（請核原圖）`,
+    rangeHud: "推算區間",
+    loading: "正在載入影像…", imgFail: "影像載入失敗",
+    focus: "回到命中位置", mirador: "在 Mirador 中打開整本",
+    clipBtn: "✂ 切片", clipTip: "產生帶框原葉引證切片（可複製或下載 PNG）",
+    closeWin: "關閉此本（同步取消左側勾選）",
+    prevLeaf: "上一頁", nextLeaf: "下一頁", zoomIn: "放大", zoomOut: "縮小", pageInput: "輸入 PDF 頁序後 Enter 跳轉",
+    mSearch: "檢索與結果", mStage: "原頁影像",
+    stageIdle: "原頁瀏覽",
+    stageParallel: (q, n) => `「${q}」 · ${n} 種底本`,
+    helpTitle: "快速說明",
+    helpClose: "關閉",
+    helpHtml: (col, mir) => `
+      <h3>這是什麼</h3>
+      <p>九部《紅樓夢》早期核心版本影印原頁檢索（編號 001–009）：甲戌、己卯、庚辰、舒序、鄭藏、戚序（有正大字石印本）、楊藏·夢稿、甲辰、程甲本。輸入一句話，即可並排打開各本對應原頁並逐字標框比較異文。</p>
+      <h3>怎麼用</h3>
+      <ol>
+        <li>在左側輸入詞句；簡體、繁體、日文新字體都能查到抄本原字。</li>
+        <li>點「檢索各本原頁」，點擊結果中的任意一行，右側會定位到該本原頁。</li>
+        <li>在原圖上滾輪縮放、拖曳平移；<kbd>‹</kbd> <kbd>›</kbd> 翻頁，<kbd>⌖</kbd> 回到命中位置，<kbd>B</kbd> 鍵開關字框。</li>
+      </ol>
+      <h3>單框複合檢索語法與基準對位</h3>
+      <p>檢索框右上角可展開「語法速查」一鍵填入示例，支援：<kbd>?</kbd>（任意 1 字）、<kbd>*</kbd>（跨 0–30 字）、<kbd>NEAR/N</kbd>（整回跨頁無序臨近，預設 20 字）、<kbd>BEFORE/N</kbd>（整回跨頁有序先後臨近）、<kbd>|</kbd> 或 <kbd>OR</kbd>（多詞並查）、<kbd>-詞</kbd> 或 <kbd>NOT 詞</kbd>（排除前後 50 字含該詞）。完整圖文教學請見右上角「使用手冊 ↗」。</p>
+      <h3>三種框的含義</h3>
+      <ul style="list-style:none;padding-left:0">
+        <li><i class="legend-dot legend-same"></i>紅框：與輸入字面完全相同的字</li>
+        <li><i class="legend-dot legend-diff"></i>金框：字形與輸入不同（含繁簡、異體歸併、異文或 OCR 誤識）</li>
+        <li><i class="legend-dot legend-aligned"></i>藍虛框：該本字面未命中，系統依據其他底本的前後文推定的對應位置</li>
+      </ul>
+      <h3>引用</h3>
+      <p>檢索後點結果上方的「產生引用」，即可複製腳註文字、Markdown、BibTeX 或引用鍵。連結會直接打開該頁並框出所引位置。</p>
+      <h3>收錄範圍與注意</h3>
+      <p>已全量收錄九部核心版本 581 回、共 12,630 頁影印圖像。頁序按影印 PDF 順序標註，文字為 OCR 識別結果，引用時請以原圖為準。</p>
+      <h3>開放資料</h3>
+      <p>各本影像以 IIIF Presentation v3 公開：<a href="${col}" target="_blank" rel="noopener">IIIF Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">在 Mirador 3 中打開 ↗</a>。</p>`
+  },
   ja: {
     title: "紅樓夢諸本對校 · 善本原葉検索",
-    pilot: "先行公開パイロット版",
-    help: "使い方",
+    pilot: "v1.0",
+    help: "クイック",
+    manualLink: "マニュアル ↗",
+    resizerTip: "ドラッグで左欄の幅を調整（ダブルクリックで戻す）",
     tabSearch: "本文検索・対校",
     tabEntity: "人物・地名",
-    tabShelf: "底本一覧（8種）",
+    tabShelf: "底本一覧（9種）",
     aliasToggle: "別称",
     refBtn: (nm) => `参照関係 · ${nm}`,
     aliasExpanded: (al) => `別称展開検索：${al.join(' · ')}`,
@@ -630,14 +914,33 @@ const I18N = {
     col1Tip: "一種ずつ表示（上部のタブで切替）",
     boxOn: "字枠：表示", boxOff: "字枠：非表示",
     boxTip: "原本画像上の字枠の表示切替（ショートカット B）",
-    intro: "『紅楼夢』の語句を入力すると、清代古鈔本八種の該当葉を同時に開き、影印画像上に一字ずつ枠で示します。現在、第1〜3回・第23〜24回が検索できます。",
+    intro: "『紅楼夢』の語句を入力すると、早期九種核心版本（12,630画像 / 581回）の該当ページを同時に開き、影印画像上に一字ずつ枠で示します。",
     introMore: "使い方",
     composerLabel: "検索語句（簡体・繁体・異体字共通）",
-    placeholder: "例：両弯似蹙非蹙罥煙眉（繁体・簡体・新字体対応）",
+    syntaxToggle: "検索構文 ▾",
+    syntaxToggleOpen: "構文を閉じる ▴",
+    placeholder: "語句を入力（?  *  NEAR/15  BEFORE/10  |  -語 に対応）",
     proxToggle: "近接", proxWith: "と", proxPlaceholder: "第2語（例：襲人）", proxDist: "間隔 ≤", proxUnit: "字",
     proxBadge: (gap) => `間隔 ${gap} 字`,
+    proxBeforeBadge: (gap) => `前後間隔 ${gap} 字`,
+    proxAfterBadge: (gap) => `逆順間隔 ${gap} 字`,
+    branchBadge: (b) => `一致「${b}」`,
+    excludedNote: (arr) => `除外：前後50字に「${arr.join('・')}」を含む箇所`,
+    baseLabel: "基準：",
+    baseAuto: "自動統合基準（推奨）",
+    baseBadge: "基準",
+    xpageBadge: "跨葉",
+    wildcardInvalid: "ワイルドカード検索は漢字を1字以上含めてください（例：似?非?、病如*三分）。",
+    syntaxRows: [
+      { op: "通常入力", desc: "回内跨葉共通検索（簡繁・異体＋容錯）", examples: ["病如西子勝三分"] },
+      { op: "?", desc: "任意の1字（欠字・汚れ・一字異文）", examples: ["似?非?"] },
+      { op: "*", desc: "0〜30字スキップ（跨葉で前後文連結）", examples: ["病如*三分"] },
+      { op: "NEAR/N", desc: "回内跨葉・順不同の近接（既定20字以内）", examples: ["宝玉 NEAR/15 襲人"] },
+      { op: "BEFORE/N", desc: "回内跨葉・順序付きの近接（前語が先）", examples: ["宝玉 BEFORE/10 黛玉"] },
+      { op: "| と -語", desc: "複数語 OR / 前後50字に該当語を含む箇所を除外", examples: ["石頭記 | 紅楼夢", "宝玉 -通霊"] }
+    ],
     presetLabel: "例：",
-    presets: ["宝黛初見", "罥煙眉", "太虚幻境", "近接：宝玉 + 襲人"],
+    presets: ["病如西子勝三分", "1字伏字：似?非?", "跨字検索：病如*三分", "近接：宝玉 NEAR/15 襲人"],
     witLabel: "検索対象の底本",
     searchBtn: "諸本の原葉を検索",
     emptyInput: "検索する語句を入力するか、上の例を選んでください。",
@@ -647,6 +950,23 @@ const I18N = {
     statFmt: (q, dCnt, aCnt) => aCnt > 0
       ? `本文一致 ${dCnt} 箇所 · 前後文推定 ${aCnt} 箇所`
       : `本文一致 ${dCnt} 箇所`,
+    prevComp: "‹ 前へ", nextComp: "次へ ›",
+    prevCompTip: "前の諸本対照へ切替（ショートカット [）",
+    nextCompTip: "次の諸本対照へ切替（ショートカット ]）",
+    pagerFmt: (cur, tot) => `第 ${cur} / ${tot} 件対照`,
+    compIdx: (n) => `対照 ${String(n).padStart(2, '0')}`,
+    compStatMulti: (cur, tot, totFound, dCnt, aCnt) => {
+      const parts = [`全 ${tot} 件の諸本対照（現在第 ${cur} 件）`, `本文一致 ${dCnt} 葉`];
+      if (aCnt > 0) parts.push(`前後文推定 ${aCnt} 葉`);
+      let s = parts.join(' · ');
+      if (totFound > tot) s += `（計 ${totFound} 件検出・上位 ${tot} 件）`;
+      return s;
+    },
+    parallelActive: (n) => `表示中 (${n})`,
+    parallelGroup: (n) => `この組を並列 (${n})`,
+    chLabel: (ch) => ch > 0 ? `第${ch}回` : "序目",
+    missSummary: (list) => `該当なし：${list.join('・')}`,
+    stageGroup: (idx, tot, title, n) => tot > 1 ? `${title} · ${n} 種の底本` : `「${title}」 · ${n} 種の底本`,
     citedNote: "引用リンクから開きました。右の原葉上の枠が引用箇所です。別の語句を調べるには、上の欄に入力して検索してください。",
     citeBtn: "引用を作成",
     citeTip: "選択した底本について、論文に貼り付けられる引用（引用キー・葉番号・原葉リンク）を作成",
@@ -656,22 +976,25 @@ const I18N = {
     parallelBtn: (n) => `諸本並列 (${n})`,
     noHit: "選択した底本の公開範囲には見つかりませんでした。より短い語句でお試しください。",
     missing: "該当なし（この本の欠回、または公開範囲外）",
-    folioFmt: (p) => `第 ${p} 葉`,
+    missingCh: (ch) => `該当なし（第${ch}回欠）`,
+    missItemCh: (name, ch) => `${name}（第${ch}回欠）`,
+    folioFmt: (p) => `影印 p.${p}`,
     openBook: "原葉を開く",
     bibBtn: "書誌詳細",
-    bibAllBtn: "早期十二種 書誌一覧 ↗",
-    bibBanner: "早期十二種の書誌データを収録（原本・影印を区別して著録）",
-    legSame: "一致", legDiff: "異文", legAligned: "対応推定",
-    legSameFull: "朱枠：検索語句と一致する字（繁簡・異体字は同字として扱う）",
-    legDiffFull: "金枠：検索語句と異なる字（異文、または OCR の誤読）",
-    legAlignedFull: "青破線：文字列は一致しないが、他本の前後文から推定した対応箇所",
-    alignBadge: (via, p) => `対応推定 · ${via.replace(/本$/, '')}本 第${p}葉より`,
-    alignHud: "対応葉推定",
-    rangeBadge: (rs, re, p) => (rs && re && rs < re) ? `推定区間 · 第${rs}〜${re}葉（第${p}葉付近・原本要確認）` : `推定区間 · 第${p}葉付近（原本要確認）`,
+    bibAllBtn: "核心九種 書誌一覧（附・参考三種） ↗",
+    bibBanner: "IFLA LRM に準拠し原本と影印表現を区別して著録（001–009）",
+    legSame: "同字", legDiff: "異形/異文", legAligned: "基準対位",
+    legSameFull: "朱枠：入力字と字面が完全一致する字",
+    legDiffFull: "金枠：入力字と字形が異なる字（繁簡・異体・異文・OCR誤読を含む）",
+    legAlignedFull: "青破線：跨葉・異文・夾批・OCR 誤読で直接一致せず、基準の前後文から対位推定した箇所",
+    alignBadge: (via, p) => `基準対位 · ${via.replace(/本$/, '')}本 p.${p}より`,
+    alignHud: "基準対位",
+    rangeBadge: (rs, re, p) => (rs && re && rs < re) ? `推定区間 · p.${rs}–${re}（p.${p}付近・原本要確認）` : `推定区間 · p.${p}付近（原本要確認）`,
     rangeHud: "推定区間",
     loading: "画像を読み込み中…", imgFail: "画像を読み込めませんでした",
     focus: "該当箇所に戻る", mirador: "Mirador で全巻を開く",
     clipBtn: "✂ 切抜", clipTip: "枠付き原葉の引用切り抜き画像を作成（コピー／PNG保存）",
+    closeWin: "この底本を閉じる（左の選択も解除）",
     prevLeaf: "前の葉", nextLeaf: "次の葉", zoomIn: "拡大", zoomOut: "縮小", pageInput: "PDF 頁順を入力して Enter で移動",
     mSearch: "検索と結果", mStage: "原本画像",
     stageIdle: "原本画像の閲覧",
@@ -680,46 +1003,221 @@ const I18N = {
     helpClose: "閉じる",
     helpHtml: (col, mir) => `
       <h3>このサイトについて</h3>
-      <p>清代『紅楼夢（石頭記）』古鈔本八種（甲戌本・己卯本・庚辰本・舒序本・鄭蔵本・戚序本・楊蔵本（夢稿本）・甲辰本）の影印原葉を横断検索するパイロット版です。一節を入力すると各本の該当葉が並んで開き、画像上の一字ごとの枠で異文を直接比較できます。</p>
+      <p>『紅楼夢』早期九種核心版本（001–009：甲戌・己卯・庚辰・舒序・鄭蔵・戚序有正大字本・楊蔵夢稿・甲辰・程甲）の全 581 回・12,630 影印画像を横断検索できます。頁番号は原本の版心葉番号ではなく、影印 PDF の頁順で表示しています。</p>
       <h3>使い方</h3>
       <ol>
         <li>左の欄に語句を入力します（1行に1件）。繁体字・簡体字・日本の新字体のいずれでも鈔本の原字にヒットします。</li>
         <li>「諸本の原葉を検索」を押し、結果の行をクリックすると、右側でその本の該当箇所に移動します。</li>
         <li>画像はホイールで拡大縮小、ドラッグで移動。<kbd>‹</kbd> <kbd>›</kbd> で葉送り、<kbd>⌖</kbd> で該当箇所に戻り、<kbd>B</kbd> キーで字枠を切り替えます。</li>
       </ol>
+      <h3>単一入力欄の複合検索構文と基準対位</h3>
+      <p>入力欄右上の「検索構文」から例をワンクリックで入力できます。<kbd>?</kbd>（任意の1字）、<kbd>*</kbd>（0〜30字）、<kbd>NEAR/N</kbd>（回内跨葉・順不同近接）、<kbd>BEFORE/N</kbd>（回内跨葉・順序付き近接）、<kbd>|</kbd> / <kbd>OR</kbd>（複数語並列）、<kbd>-語</kbd> / <kbd>NOT 語</kbd>（前後50字除外）に対応。各回を連続テキストとして跨葉検索し、基準位置を確定した上で存回する全底本の対応葉を自動で揃えます。</p>
       <h3>三種類の枠</h3>
       <ul style="list-style:none;padding-left:0">
-        <li><i class="legend-dot legend-same"></i>朱枠：検索語句と一致する字（繁簡・異体字は同字として扱います）</li>
-        <li><i class="legend-dot legend-diff"></i>金枠：検索語句と異なる字（異文。OCR の誤読の場合もあります）</li>
+        <li><i class="legend-dot legend-same"></i>朱枠：入力字と字面が完全一致する字</li>
+        <li><i class="legend-dot legend-diff"></i>金枠：入力字と字形が異なる字（繁簡・異体字・異文・OCR 誤読を含む）</li>
         <li><i class="legend-dot legend-aligned"></i>青破線：その本では文字列が一致せず、他本の前後文から推定した対応箇所</li>
       </ul>
       <h3>引用</h3>
       <p>検索後、結果一覧の上の「引用を作成」を押し、引用する底本をオン・オフすると、脚注テキスト・Markdown・BibTeX・引用キーをコピーできます。引用中のリンクを開くと、その葉の該当箇所が枠で示されます。</p>
-      <h3>公開範囲</h3>
-      <p>本パイロット版で検索できるのは第1〜3回および第23〜24回（計833葉）です。欠回の本は「該当なし」と表示されます（甲戌本・己卯本は第23〜24回を欠き、鄭蔵本は第23〜24回のみ現存）。</p>
+      <h3>収録範囲</h3>
+      <p>早期九種核心版本の現存全 581 回（計 12,630 画像）を収録。欠回の本は「該当なし」と表示され誤配は生じません（甲戌・己卯は第23–24回欠、鄭蔵は第23–24回のみ現存）。</p>
       <h3>ご注意</h3>
       <p>本文は OCR による自動翻刻で、全葉の人手校正は完了していません。引用の際は必ず原本画像をご確認ください。</p>
       <h3>オープンデータ</h3>
       <p>各本の画像は IIIF Presentation v3 で公開しています：<a href="${col}" target="_blank" rel="noopener">IIIF Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">Mirador 3 で開く ↗</a>。検索結果は結果一覧の上部から CSV 引用表または W3C Web Annotation（JSON-LD）として出力できます。</p>`
+  },
+  en: {
+    title: "Hongloumeng Collation · IIIF Facsimile Search",
+    pilot: "v1.0",
+    help: "Quick Help",
+    manualLink: "User Guide ↗",
+    resizerTip: "Drag to resize left panel (double-click to reset)",
+    tabSearch: "Search & Collate",
+    tabEntity: "People & Places",
+    tabShelf: "Editions (9)",
+    aliasToggle: "Aliases",
+    refBtn: (nm) => `Relations · ${nm}`,
+    aliasExpanded: (al) => `Expanded aliases: ${al.join(' · ')}`,
+    colAuto: "Parallel", col2: "2-Up", col1: "Single",
+    colAutoTip: "Display all matching editions side by side",
+    col2Tip: "Two editions per row",
+    col1Tip: "One edition at a time (switch via tabs above)",
+    boxOn: "Boxes: On", boxOff: "Boxes: Off",
+    boxTip: "Toggle character boxes on facsimile images (shortcut B)",
+    intro: "Enter a phrase from Dream of the Red Chamber to open matching facsimile pages side by side across all nine core early editions (12,630 pp. / 581 chs.).",
+    introMore: "Quick Help",
+    composerLabel: "Query (SC / TC / variant-aware)",
+    syntaxToggle: "Syntax ▾",
+    syntaxToggleOpen: "Hide Syntax ▴",
+    placeholder: "Enter phrase, or use ?  *  NEAR/15  BEFORE/10  |  -term",
+    proxToggle: "Near", proxWith: "with", proxPlaceholder: "2nd term (e.g. 袭人)", proxDist: "gap ≤", proxUnit: "chars",
+    proxBadge: (gap) => `gap ${gap}`,
+    proxBeforeBadge: (gap) => `ordered gap ${gap}`,
+    proxAfterBadge: (gap) => `reverse gap ${gap}`,
+    branchBadge: (b) => `matched "${b}"`,
+    excludedNote: (arr) => `Excluded within ±50 chars: "${arr.join(', ')}"`,
+    baseLabel: "Base: ",
+    baseAuto: "Auto-union base (recommended)",
+    baseBadge: "Base",
+    xpageBadge: "Cross-leaf",
+    wildcardInvalid: "Wildcard queries need at least 1 CJK character (e.g. 似?非? or 病如*三分).",
+    syntaxRows: [
+      { op: "Plain", desc: "Whole-chapter match (SC/TC/variants + fuzzy)", examples: ["病如西子胜三分"] },
+      { op: "?", desc: "Any 1 character (lacuna / ink / variant)", examples: ["似?非?"] },
+      { op: "*", desc: "0–30 chars wildcard (bridges notes/leaves)", examples: ["病如*三分"] },
+      { op: "NEAR/N", desc: "Unordered proximity (default ≤20 chars)", examples: ["宝玉 NEAR/15 袭人"] },
+      { op: "BEFORE/N", desc: "Ordered proximity (1st term before 2nd)", examples: ["宝玉 BEFORE/10 黛玉"] },
+      { op: "| & -term", desc: "OR union / exclude within ±50 chars", examples: ["石头记 | 红楼梦", "宝玉 -通灵"] }
+    ],
+    presetLabel: "Try: ",
+    presets: ["病如西子胜三分", "1-char: 似?非?", "Wildcard: 病如*三分", "Near: 宝玉 NEAR/15 袭人"],
+    witLabel: "Search in editions",
+    searchBtn: "Search Facsimiles",
+    emptyInput: "Enter a query phrase or click an example above.",
+    loadingData: "Loading facsimile index…",
+    loadFail: "Failed to load search index. Please check your connection and retry.",
+    retry: "Retry",
+    statFmt: (q, dCnt, aCnt) => aCnt > 0
+      ? `${dCnt} direct hit${dCnt === 1 ? '' : 's'} · ${aCnt} aligned fallback${aCnt === 1 ? '' : 's'}`
+      : `${dCnt} direct hit${dCnt === 1 ? '' : 's'}`,
+    prevComp: "‹ Prev", nextComp: "Next ›",
+    prevCompTip: "Previous multi-edition comparison (shortcut [)",
+    nextCompTip: "Next multi-edition comparison (shortcut ])",
+    pagerFmt: (cur, tot) => `Comparison ${cur} / ${tot}`,
+    compIdx: (n) => `Set ${String(n).padStart(2, '0')}`,
+    compStatMulti: (cur, tot, totFound, dCnt, aCnt) => {
+      const parts = [`${tot} comparison sets (viewing #${cur})`, `${dCnt} direct`];
+      if (aCnt > 0) parts.push(`${aCnt} aligned`);
+      let s = parts.join(' · ');
+      if (totFound > tot) s += ` (showing top ${tot} of ${totFound})`;
+      return s;
+    },
+    parallelActive: (n) => `Viewing (${n})`,
+    parallelGroup: (n) => `Compare (${n})`,
+    chLabel: (ch) => ch > 0 ? `Ch. ${ch}` : "Front",
+    missSummary: (list) => `Not found: ${list.join(', ')}`,
+    stageGroup: (idx, tot, title, n) => tot > 1 ? `${title} · ${n} editions` : `"${title}" · ${n} editions`,
+    citedNote: "Opened via citation link. Highlighted boxes mark the cited passage. Enter a query above to search elsewhere.",
+    citeBtn: "Cite",
+    citeTip: "Generate copyable footnote, Markdown, BibTeX, or cite keys with deep links",
+    exportLabel: "Export",
+    exportCsvTip: "CSV citation table (Excel-ready) with IIIF coordinates",
+    exportAnnoTip: "W3C Web Annotation (JSON-LD) for IIIF viewers",
+    parallelBtn: (n) => `Compare (${n})`,
+    noHit: "No matching passage found in the selected editions' public scope. Try a shorter phrase.",
+    missing: "Not found (missing chapter or outside pilot scope)",
+    missingCh: (ch) => `Not found (lacks Ch. ${ch})`,
+    missItemCh: (name, ch) => `${name} (lacks Ch. ${ch})`,
+    folioFmt: (p) => `p.${p}`,
+    openBook: "Open Leaf",
+    bibBtn: "Metadata",
+    bibAllBtn: "9 Core Editions Bibliography (+ 3 Ref.) ↗",
+    bibBanner: "IFLA LRM / BIBFRAME 2.0 metadata (editions 001–009)",
+    legSame: "Exact", legDiff: "Variant/Glyph", legAligned: "Aligned",
+    legSameFull: "Red box: exact surface character match",
+    legDiffFull: "Gold box: differing glyph (SC/TC, variant, textual variant, or OCR misread)",
+    legAlignedFull: "Blue dashed: not matched literally; aligned via base-witness context",
+    alignBadge: (via, p) => `Aligned · from ${via} p.${p}`,
+    alignHud: "Aligned Leaf",
+    rangeBadge: (rs, re, p) => (rs && re && rs < re) ? `Est. range · p.${rs}–${re} (~p.${p}, verify image)` : `Est. range · ~p.${p} (verify image)`,
+    rangeHud: "Est. Range",
+    loading: "Loading image…", imgFail: "Failed to load image",
+    focus: "Refocus hit", mirador: "Open full book in Mirador",
+    clipBtn: "✂ Clip", clipTip: "Export leaf clip PNG with highlight boxes and caption",
+    closeWin: "Close this edition (unchecks in left panel)",
+    prevLeaf: "Prev leaf", nextLeaf: "Next leaf", zoomIn: "Zoom in", zoomOut: "Zoom out", pageInput: "Enter PDF page number and press Enter",
+    mSearch: "Search & Results", mStage: "Facsimiles",
+    stageIdle: "Facsimile Viewer",
+    stageParallel: (q, n) => `"${q}" · ${n} editions`,
+    helpTitle: "Quick Help",
+    helpClose: "Close",
+    helpHtml: (col, mir) => `
+      <h3>About This Tool</h3>
+      <p>Side-by-side IIIF facsimile search across all nine core early editions (001–009, 581 chapters, 12,630 digitized pages): Jiaxu, Jimao, Gengchen, Shuxu, Zheng, Qixu (Youzheng lithograph), Menggao, Jiachen, and Cheng A (1791).</p>
+      <h3>Quick Start</h3>
+      <ol>
+        <li>Type a phrase on the left (Simplified Chinese, Traditional Chinese, and Japanese Shinjitai all match).</li>
+        <li>Click <strong>Search Facsimiles</strong>, then click any result row to jump directly to that leaf on the right.</li>
+        <li>Scroll to zoom, drag to pan; use <kbd>‹</kbd> <kbd>›</kbd> for leaves, <kbd>⌖</kbd> to refocus, <kbd>B</kbd> to toggle boxes, and <kbd>[</kbd> / <kbd>]</kbd> to cycle comparison sets.</li>
+      </ol>
+      <h3>Single-Box Syntax &amp; Base Alignment</h3>
+      <p>Open <strong>Syntax ▾</strong> for one-click examples: <kbd>?</kbd> (1 char), <kbd>*</kbd> (0–30 chars), <kbd>NEAR/N</kbd> (unordered proximity), <kbd>BEFORE/N</kbd> (ordered), <kbd>|</kbd> (OR), <kbd>-term</kbd> (exclude ±50 chars). For the full illustrated manual, click <strong>User Guide ↗</strong> in the header.</p>
+      <h3>Highlight Colors</h3>
+      <ul style="list-style:none;padding-left:0">
+        <li><i class="legend-dot legend-same"></i>Red solid: exact surface match</li>
+        <li><i class="legend-dot legend-diff"></i>Gold solid: differing glyph (SC/TC, variant, textual variant, or OCR misread)</li>
+        <li><i class="legend-dot legend-aligned"></i>Blue dashed: cross-edition context-aligned fallback</li>
+      </ul>
+      <h3>Citation &amp; Open Data</h3>
+      <p>Click <strong>Cite</strong> for merged footnotes, Markdown, BibTeX, or cite keys, or click <strong>✂ Clip</strong> on any leaf window for a captioned PNG. IIIF v3: <a href="${col}" target="_blank" rel="noopener">Collection ↗</a> · <a href="${mir}" target="_blank" rel="noopener">Mirador 3 ↗</a>.</p>
+      <h3>Note</h3>
+      <p>All 12,630 facsimile pages reflect PDF sequence rather than verified original folio (a/b) numbers. OCR text is for retrieval only — always verify and cite the facsimile image.</p>`
+  }
+};
+
+const ED_META_I18N = {
+  'zh-Hant': {
+    jiaxu:    { name: '甲戌本', desc: '乾隆甲戌脂硯齋重評石頭記 · 存16回 · 全本489葉原圖公開' },
+    jimao:    { name: '己卯本', desc: '乾隆己卯脂硯齋重評石頭記 · 存41回又兩半回（另含配補回） · 全本996葉原圖公開' },
+    gengchen: { name: '庚辰本', desc: '乾隆庚辰脂硯齋重評石頭記 · 存78回 · 全本955葉雙葉原圖公開' },
+    shuxu:    { name: '舒序本', desc: '乾隆五十四年舒元煒序抄本 · 存前40回 · 全本1,242葉原圖公開' },
+    zheng:    { name: '鄭藏本', desc: '國家圖書館藏鄭振鐸舊藏殘本 · 存第23–24回 · 全本62葉原圖公開' },
+    qixu:     { name: '戚序本', desc: '戚蓼生序本石頭記（1975影印有正大字石印本） · 存80回 · 全本1,595頁' },
+    menggao:  { name: '楊藏本·夢稿本', desc: '乾隆抄本百廿回紅樓夢稿（楊繼震藏本） · 全120回（含配補及後四十回） · 1,364頁' },
+    jiachen:  { name: '甲辰本', desc: '乾隆甲辰夢覺主人序本紅樓夢 · 存80回 · 全本2,693頁' },
+    chengjia: { name: '程甲本', desc: '乾隆辛亥萃文書屋木活字原刻影印 · 全120回 · 3,234頁' },
+  },
+  en: {
+    jiaxu:    { name: 'Jiaxu MS', desc: '1754 colophon · 16 extant chs. · 489 digitized pp.' },
+    jimao:    { name: 'Jimao MS', desc: '1759 colophon · 41.5+ original chs. (+ supplied 64, 67) · 996 pp.' },
+    gengchen: { name: 'Gengchen MS', desc: '1760 Peking Univ. MS · 78 chs. (lacks 64, 67) · 955 openings' },
+    shuxu:    { name: 'Shuxu MS', desc: '1789 Shu Yuanwei preface · Chs. 1–40 · 1,242 pp.' },
+    zheng:    { name: 'Zheng MS', desc: 'Fragment (Chs. 23–24 only) · 31 folded leaves = 62 pp.' },
+    qixu:     { name: 'Qixu (Youzheng)', desc: '1975 reprint of 1911–12 stone lithograph · 80 chs. · 1,595 pp.' },
+    menggao:  { name: 'Menggao MS', desc: 'Yang Jizhen draft MS · 120 chs. (incl. supplied & back 40) · 1,364 pp.' },
+    jiachen:  { name: 'Jiachen MS', desc: '1784 Mengjue preface · 80 chs. · 2,693 pp.' },
+    chengjia: { name: 'Cheng A (1791)', desc: 'Cuiwen Shuwu wooden movable-type print · 120 chs. · 3,234 pp.' },
   }
 };
 
 const PRESET_QUERIES = [
-  { q: "细看形容与众各别，两弯似蹙非蹙罥烟眉" },
-  { q: "罥烟眉" },
-  { q: "假作真时真亦假，无为有处有还无" },
-  { q: "宝玉", term2: "袭人", dist: 20 }
+  { q: "病如西子胜三分" },
+  { q: "似?非?" },
+  { q: "病如*三分" },
+  { q: "宝玉 NEAR/15 袭人" }
 ];
 
-const URL_LANG = new URLSearchParams(location.search).get('lang');
-let LANG = ['zh', 'ja'].includes(URL_LANG) ? URL_LANG
-  : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'zh');
+function normalizeLangParam(raw) {
+  const s = String(raw || '').toLowerCase().trim();
+  if (s === 'ja' || s.startsWith('ja-')) return 'ja';
+  if (s === 'en' || s.startsWith('en-')) return 'en';
+  if (s === 'zh-hant' || s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s === 'hant') return 'zh-Hant';
+  if (s === 'zh' || s === 'zh-hans' || s === 'zh-cn' || s === 'zh-sg' || s === 'hans') return 'zh';
+  return '';
+}
+
+const URL_LANG = normalizeLangParam(new URLSearchParams(location.search).get('lang'));
+const NAV_LANG = normalizeLangParam(navigator.language || '');
+let LANG = URL_LANG || NAV_LANG || 'zh';
 let BUNDLE = null;
 let PROX_MODE = false;
+let SYNTAX_OPEN = false;
 let ALIAS_MODE = false;
 let CMAP = {};
 let PAGES_INDEX = {};
 let PAGE_BY_NO = {};
+let CHAPTER_STREAMS = {};
+let BASE_ED = 'auto';
+const BASE_PRIORITY = ['gengchen', 'qixu', 'shuxu', 'jimao', 'jiaxu', 'menggao', 'jiachen', 'chengjia', 'zheng'];
+const DEFAULT_UNSELECTED = new Set(['jiachen', 'chengjia']);
+const LOADED_TEXT_EDS = new Set();
+const LOADED_ALIGN_CHS = new Set();
+const LOADED_BOX_KEYS = new Set();
+const TEXT_INFLIGHT = {};
+const ALIGN_INFLIGHT = {};
+const BOX_INFLIGHT = {};
+let SEARCH_SEQ = 0;
 let SELECTED_EDS = new Set();
 let LAST_RESULTS = null;
 let VIEWERS = [];
@@ -759,8 +1257,137 @@ function matchingBlocks(a, b) {
 }
 
 function getBox(flat, idx) {
+  if (!flat || !flat.length) return [0, 0, 0, 0];
   const b = idx * 4;
-  return [flat[b], flat[b + 1], flat[b + 2], flat[b + 3]];
+  return [flat[b] || 0, flat[b + 1] || 0, flat[b + 2] || 0, flat[b + 3] || 0];
+}
+
+function hydratePageEntry(edId, r, idx) {
+  const norm = normStr(r[4]);
+  const bgs = new Set();
+  for (let i = 0; i < norm.length - 1; i++) bgs.add(norm.slice(i, i + 2));
+  const pgObj = { pno: r[0], w: r[1], h: r[2], banxin: r[3], norm, orig: r[5], flat: [], bigrams: bgs };
+  PAGE_BY_NO[`${edId}:${r[0]}`] = { idx, pg: pgObj };
+  return pgObj;
+}
+
+async function ensureEditionText(edIds) {
+  if (!BUNDLE || !BUNDLE.sharded) return;
+  const todo = [...new Set(edIds)].filter(id => id && !LOADED_TEXT_EDS.has(id));
+  if (!todo.length) return;
+  await Promise.all(todo.map(id => {
+    if (TEXT_INFLIGHT[id]) return TEXT_INFLIGHT[id];
+    TEXT_INFLIGHT[id] = fetch(`./data/text/${id}.json`)
+      .then(r => { if (!r.ok) throw new Error('text shard ' + id); return r.json(); })
+      .then(rows => {
+        PAGES_INDEX[id] = rows.map((r, idx) => hydratePageEntry(id, r, idx));
+        CHAPTER_STREAMS[id] = buildChapterStreams(id);
+        LOADED_TEXT_EDS.add(id);
+      })
+      .finally(() => { delete TEXT_INFLIGHT[id]; });
+    return TEXT_INFLIGHT[id];
+  }));
+}
+
+async function ensureAlignShards(chapters) {
+  if (!BUNDLE || !BUNDLE.sharded) return;
+  const todo = [...new Set(chapters)].filter(c => Number.isFinite(c) && c >= 0 && !LOADED_ALIGN_CHS.has(c));
+  if (!todo.length) return;
+  await Promise.all(todo.map(ch => {
+    if (ALIGN_INFLIGHT[ch]) return ALIGN_INFLIGHT[ch];
+    const pad = String(ch).padStart(3, '0');
+    ALIGN_INFLIGHT[ch] = fetch(`./data/align/ch_${pad}.json`)
+      .then(r => r.ok ? r.json() : { seg: {}, al: {} })
+      .then(obj => {
+        for (const [kp, segs] of Object.entries(obj.seg || {})) {
+          const [eid, pstr] = kp.split(':');
+          BUNDLE.segments[eid] = BUNDLE.segments[eid] || {};
+          BUNDLE.segments[eid][pstr] = segs;
+        }
+        Object.assign(BUNDLE.alignments, obj.al || {});
+        LOADED_ALIGN_CHS.add(ch);
+      })
+      .catch(() => { LOADED_ALIGN_CHS.add(ch); })
+      .finally(() => { delete ALIGN_INFLIGHT[ch]; });
+    return ALIGN_INFLIGHT[ch];
+  }));
+}
+
+async function ensureBoxShards(edChPairs) {
+  if (!BUNDLE || !BUNDLE.sharded) return;
+  const todo = [];
+  const seen = new Set();
+  for (const [eid, ch] of edChPairs) {
+    if (!eid || !Number.isFinite(ch) || ch < 0) continue;
+    const key = `${eid}:${ch}`;
+    if (LOADED_BOX_KEYS.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    todo.push([eid, ch, key]);
+  }
+  if (!todo.length) return;
+  await Promise.all(todo.map(([eid, ch, key]) => {
+    if (BOX_INFLIGHT[key]) return BOX_INFLIGHT[key];
+    const pad = String(ch).padStart(3, '0');
+    BOX_INFLIGHT[key] = fetch(`./data/boxes/${eid}/ch_${pad}.json`)
+      .then(r => r.ok ? r.json() : {})
+      .then(bdict => {
+        for (const [pstr, flat] of Object.entries(bdict || {})) {
+          const ent = PAGE_BY_NO[`${eid}:${pstr}`];
+          if (ent && ent.pg) ent.pg.flat = flat;
+        }
+        LOADED_BOX_KEYS.add(key);
+      })
+      .catch(() => { LOADED_BOX_KEYS.add(key); })
+      .finally(() => { delete BOX_INFLIGHT[key]; });
+    return BOX_INFLIGHT[key];
+  }));
+}
+
+function pageChs(edId, pno) {
+  const ed = BUNDLE && BUNDLE.editions.find(e => e.ed_id === edId);
+  if (ed && ed.page_chapters && ed.page_chapters[String(pno)]) return ed.page_chapters[String(pno)];
+  return [getChapter(edId, pno, 0)];
+}
+
+async function hydrateResultBoxes(results) {
+  if (!BUNDLE || !BUNDLE.sharded) return;
+  const pairs = [];
+  results.forEach(item => {
+    Object.values(item.by_edition || {}).forEach(arr => {
+      arr.forEach(h => {
+        const chs = pageChs(h.ed_id, h.page_no);
+        chs.forEach(c => pairs.push([h.ed_id, c]));
+        (h.char_boxes || []).forEach(cb => {
+          if (cb._p && cb._p !== h.page_no) pageChs(h.ed_id, cb._p).forEach(c => pairs.push([h.ed_id, c]));
+        });
+      });
+    });
+  });
+  await ensureBoxShards(pairs);
+  results.forEach(item => {
+    Object.values(item.by_edition || {}).forEach(arr => {
+      arr.forEach(h => {
+        const cbx = h.char_boxes || [];
+        cbx.forEach(cb => {
+          if (cb._p !== undefined && cb._k !== undefined) {
+            const ent = PAGE_BY_NO[`${h.ed_id}:${cb._p}`];
+            if (ent && ent.pg && ent.pg.flat && ent.pg.flat.length) {
+              cb.xywh = getBox(ent.pg.flat, cb._k);
+            }
+          }
+        });
+        const boxSrc = h.hit_type === 'proximity'
+          ? cbx.filter(b => b.p === 1 || b.p === 2)
+          : cbx.filter(b => !b.wSkip);
+        const src = (boxSrc.length ? boxSrc : cbx).filter(b => b.xywh && b.xywh[2] > 0 && b.xywh[3] > 0);
+        if (src.length) {
+          const xs = src.flatMap(b => [b.xywh[0], b.xywh[0] + b.xywh[2]]);
+          const ys = src.flatMap(b => [b.xywh[1], b.xywh[1] + b.xywh[3]]);
+          h.region_xywh = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+        }
+      });
+    });
+  });
 }
 
 function getChapter(edId, pno, charPos = 0) {
@@ -802,8 +1429,623 @@ function chapterBounds(edId, ch) {
   return null;
 }
 
-function searchInEdition(edId, query, maxHits = 4) {
+function chRelPos(edId, ch, pno) {
+  if (!ch || ch <= 0) return 0.5;
+  const bd = chapterBounds(edId, ch);
+  if (!bd || bd[1] <= bd[0]) return 0.5;
+  return (pno - bd[0]) / Math.max(1, bd[1] - bd[0]);
+}
+
+function ctxBigrams(ctxL, ctxR) {
+  const nl = normStr(ctxL || '');
+  const nr = normStr(ctxR || '');
+  const bg = new Set();
+  for (const s of [nl, nr]) {
+    for (let i = 0; i < s.length - 1; i++) bg.add(s.slice(i, i + 2));
+  }
+  return bg;
+}
+
+function alignedTargetPages(ed1, pno1, ed2) {
+  const out = new Set();
+  if (!BUNDLE || !BUNDLE.segments || !BUNDLE.alignments) return out;
+  const sgs = (BUNDLE.segments[ed1] || {})[String(pno1)] || [];
+  for (const sg of sgs) {
+    const ar = BUNDLE.alignments[`${ed1}:${pno1}:${sg[0]}:${ed2}`];
+    if (ar) {
+      out.add(ar[0] - 1);
+      out.add(ar[0]);
+      out.add(ar[0] + 1);
+    }
+  }
+  return out;
+}
+
+function makeGroupTitle(sampleHit) {
+  if (!sampleHit) return '';
+  const l = String(sampleHit.context_left || '').replace(/\s+/g, '');
+  const m = String(sampleHit.matched_text || '').replace(/\s+/g, '');
+  const r = String(sampleHit.context_right || '').replace(/\s+/g, '');
+  if (m.length >= 14) return m.slice(0, 14) + '…';
+  const rem = Math.max(0, 16 - m.length);
+  const takeL = Math.min(l.length, Math.min(4, Math.ceil(rem / 2)));
+  const takeR = Math.min(r.length, Math.max(0, rem - takeL));
+  return l.slice(-takeL) + m + r.slice(0, takeR);
+}
+
+function buildChapterStreams(edId) {
   const pages = PAGES_INDEX[edId] || [];
+  const chRows = (BUNDLE && BUNDLE.chapters && BUNDLE.chapters[edId]) || [];
+  const streams = [];
+  let cur = null;
+
+  function pushSpan(ch, pg, start, end) {
+    if (end <= start) return;
+    if (!cur || cur.ch !== ch || (ch === 0 && cur.lastPno !== pg.pno - 1 && cur.lastPno !== pg.pno)) {
+      cur = { ch, norm: '', orig: '', chunks: [], lastPno: pg.pno };
+      streams.push(cur);
+    }
+    const offset = cur.norm.length;
+    cur.norm += pg.norm.slice(start, end);
+    cur.orig += pg.orig.slice(start, end);
+    cur.chunks.push({ pg, start, end, offset });
+    cur.lastPno = pg.pno;
+  }
+
+  for (const pg of pages) {
+    const plen = pg.norm.length;
+    if (!plen) continue;
+    const cStart = getChapter(edId, pg.pno, 0);
+    const cEnd = getChapter(edId, pg.pno, plen - 1);
+    if (cStart === cEnd) {
+      pushSpan(cStart, pg, 0, plen);
+      continue;
+    }
+    // 页内跨回分界：按 chapters 表拆分（如共享叶）
+    const cuts = [];
+    for (const [ch, sp, sc] of chRows) {
+      if (sp === pg.pno && sc > 0 && sc < plen) cuts.push(sc);
+    }
+    cuts.sort((a, b) => a - b);
+    let pos = 0;
+    for (const cut of cuts) {
+      if (cut > pos) {
+        pushSpan(getChapter(edId, pg.pno, pos), pg, pos, cut);
+        pos = cut;
+      }
+    }
+    if (pos < plen) pushSpan(getChapter(edId, pg.pno, pos), pg, pos, plen);
+  }
+  return streams;
+}
+
+function streamPosToPage(stream, pos) {
+  const chunks = stream.chunks;
+  let lo = 0, hi = chunks.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const c = chunks[mid];
+    const len = c.end - c.start;
+    if (pos < c.offset) hi = mid - 1;
+    else if (pos >= c.offset + len) lo = mid + 1;
+    else return { pg: c.pg, k: c.start + (pos - c.offset) };
+  }
+  return null;
+}
+
+function windowExcluded(stream, lo, hi, normExcludes, radius = 50) {
+  if (!normExcludes || !normExcludes.length) return false;
+  const s = Math.max(0, lo - radius);
+  const e = Math.min(stream.norm.length, hi + radius);
+  const win = stream.norm.slice(s, e);
+  return normExcludes.some(ex => ex && win.includes(ex));
+}
+
+function pagePosExcluded(edId, pno, charStart, charEnd, normExcludes, radius = 50) {
+  if (!normExcludes || !normExcludes.length) return false;
+  const streams = CHAPTER_STREAMS[edId] || [];
+  for (const st of streams) {
+    for (const c of st.chunks) {
+      if (c.pg.pno === pno && charStart >= c.start && charStart < c.end) {
+        const lo = c.offset + (charStart - c.start);
+        const hi = Math.min(st.norm.length, lo + Math.max(1, (charEnd || (charStart + 1)) - charStart));
+        return windowExcluded(st, lo, hi, normExcludes, radius);
+      }
+    }
+  }
+  const ent = PAGE_BY_NO[`${edId}:${pno}`];
+  if (!ent) return false;
+  const win = ent.pg.norm.slice(Math.max(0, charStart - radius), Math.min(ent.pg.norm.length, Math.max(charEnd, charStart + 1) + radius));
+  return normExcludes.some(ex => ex && win.includes(ex));
+}
+
+function packStreamHit(edMeta, stream, lo, hi, charMetaFn, score, extra = {}) {
+  const pageWeights = new Map();
+  const pageSet = new Set();
+  const mapped = [];
+  for (let pos = lo; pos < hi; pos++) {
+    const loc = streamPosToPage(stream, pos);
+    if (!loc) continue;
+    const meta = charMetaFn ? (charMetaFn(pos, loc) || {}) : {};
+    pageSet.add(loc.pg.pno);
+    const w = (extra.hit_type === 'proximity')
+      ? ((meta.p === 1 || meta.p === 2) ? 10 : 0.2)
+      : (meta.wSkip ? 0.2 : 1);
+    pageWeights.set(loc.pg.pno, (pageWeights.get(loc.pg.pno) || 0) + w);
+    mapped.push({ pos, pg: loc.pg, k: loc.k, meta });
+  }
+  if (!mapped.length) return null;
+  let bestPno = mapped[0].pg.pno, bestW = -1;
+  pageWeights.forEach((w, pno) => { if (w > bestW) { bestW = w; bestPno = pno; } });
+  const targetPg = PAGE_BY_NO[`${edMeta.ed_id}:${bestPno}`].pg;
+
+  const cBoxes = [];
+  let minK = 1e9, maxK = -1;
+  for (const item of mapped) {
+    if (item.pg.pno !== bestPno) continue;
+    const xywh = getBox(targetPg.flat, item.k);
+    cBoxes.push(Object.assign({ c: targetPg.orig[item.k], xywh, _p: targetPg.pno, _k: item.k }, item.meta));
+    if (item.k < minK) minK = item.k;
+    if (item.k + 1 > maxK) maxK = item.k + 1;
+  }
+  if (!cBoxes.length) return null;
+
+  const boxSrc = extra.hit_type === 'proximity'
+    ? cBoxes.filter(b => b.p === 1 || b.p === 2)
+    : cBoxes.filter(b => !b.wSkip);
+  const srcForRect = boxSrc.length ? boxSrc : cBoxes;
+  const xs = srcForRect.flatMap(b => [b.xywh[0], b.xywh[0] + b.xywh[2]]);
+  const ys = srcForRect.flatMap(b => [b.xywh[1], b.xywh[1] + b.xywh[3]]);
+  const rxywh = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+
+  return Object.assign({
+    ed_id: edMeta.ed_id,
+    mid: edMeta.mid,
+    zh_name: edMeta.zh_name,
+    ja_name: edMeta.ja_name,
+    page_no: targetPg.pno,
+    chapter: stream.ch,
+    banxin: targetPg.banxin,
+    hit_type: extra.hit_type || 'direct',
+    cross_page: pageSet.size > 1,
+    char_start: minK < 1e9 ? minK : 0,
+    char_end: maxK > 0 ? maxK : cBoxes.length,
+    score: Math.round(score * 100) / 100,
+    context_left: stream.orig.slice(Math.max(0, lo - 12), lo),
+    matched_text: stream.orig.slice(lo, hi),
+    context_right: stream.orig.slice(hi, hi + 14),
+    canvas_w: targetPg.w,
+    canvas_h: targetPg.h,
+    region_xywh: rxywh,
+    char_boxes: cBoxes,
+    img_url: `${BUNDLE.cos_base}/images/${edMeta.ed_id}/page_${String(targetPg.pno).padStart(4, '0')}.jpg`,
+    canvas_id: `${BUNDLE.public_iiif_base || BUNDLE.cos_base}/iiif/3/${edMeta.ed_id}/canvas/p${targetPg.pno}`,
+    manifest_url: edMeta.manifest_url
+  }, extra);
+}
+
+function hitsOverlapSamePage(a, b, pad = 40) {
+  if (!a || !b || a.page_no !== b.page_no) return false;
+  const ab = a.region_xywh || [0, 0, 0, 0];
+  const bb = b.region_xywh || [0, 0, 0, 0];
+  const xyOverlap = (bb[0] <= ab[0] + ab[2] + pad && bb[0] + bb[2] >= ab[0] - pad && bb[1] <= ab[1] + ab[3] + pad && bb[1] + bb[3] >= ab[1] - pad);
+  if (xyOverlap) return true;
+  const am = a.matched_text || '';
+  const bm = b.matched_text || '';
+  return (am.length >= 4 && bm.length >= 4 && (am.includes(bm) || bm.includes(am)));
+}
+
+function basePriorityIdx(edId) {
+  const i = BASE_PRIORITY.indexOf(edId);
+  return i >= 0 ? i : 99;
+}
+
+function computeHitSim(h, m) {
+  let inter = 0;
+  h._bg.forEach(bg => { if (m._bg.has(bg)) inter++; });
+  const denom = Math.max(1, Math.min(h._bg.size, m._bg.size));
+  const bgSim = inter / denom;
+  const isAl = alignedTargetPages(m.ed_id, m.page_no, h.ed_id).has(h.page_no)
+    || alignedTargetPages(h.ed_id, h.page_no, m.ed_id).has(m.page_no);
+  const relDiff = Math.abs((h._rel || 0.5) - (m._rel || 0.5));
+  const hCh = h.chapter || 0;
+  if (inter >= 3 || (inter >= 2 && bgSim >= 0.16)) {
+    return bgSim + (isAl ? 0.35 : 0) - relDiff * 0.2;
+  }
+  if (isAl && inter >= 1 && relDiff <= 0.18) {
+    return 0.25 + bgSim;
+  }
+  if (hCh === 0 && inter >= 2) {
+    return bgSim + 0.1;
+  }
+  return 0;
+}
+
+function clusterHitsIntoComparisons(hitsByEd, opts = {}) {
+  const selectedEdIds = opts.selectedEdIds || BUNDLE.editions.map(e => e.ed_id).filter(id => SELECTED_EDS.has(id));
+  const maxGroups = opts.maxGroups || 20;
+  const allowAlign = opts.allowAlign !== false;
+  const normExcludes = opts.normExcludes || [];
+  const baseEd = (opts.baseEd && opts.baseEd !== 'auto' && selectedEdIds.includes(opts.baseEd)) ? opts.baseEd : 'auto';
+  const refQLen = Math.max(2, normStr(opts.refQuery || opts.query || '').length);
+
+  // 预计算每个命中的上下文双字与章内相对位置
+  for (const edId of selectedEdIds) {
+    for (const h of (hitsByEd[edId] || [])) {
+      h._bg = ctxBigrams(h.context_left, h.context_right);
+      h._rel = chRelPos(edId, h.chapter || 0, h.page_no);
+    }
+  }
+
+  let kept = [];
+  let totalFound = 0;
+
+  if (baseEd !== 'auto') {
+    // 方式 A：固定用户指定的唯一基准本
+    const baseHits = [...(hitsByEd[baseEd] || [])].sort((a, b) => {
+      const ac = (a.chapter || 0) > 0 ? 0 : 1, bc = (b.chapter || 0) > 0 ? 0 : 1;
+      return (ac - bc) || ((a.chapter || 0) - (b.chapter || 0)) || (a.page_no - b.page_no) || ((a.char_start || 0) - (b.char_start || 0));
+    });
+    totalFound = baseHits.length;
+    const seeded = baseHits.slice(0, maxGroups).map(bh => ({
+      ch: bh.chapter || 0,
+      base_ed: baseEd,
+      by_ed: { [baseEd]: bh }
+    }));
+
+    const usedHits = new Set(seeded.map(g => g.by_ed[baseEd]));
+    for (const g of seeded) {
+      const bh = g.by_ed[baseEd];
+      const spanLen = Math.min(36, Math.max(4, (bh.char_end - bh.char_start) || refQLen));
+      const targetCh = g.ch > 0 ? g.ch : null;
+      for (const edId of selectedEdIds) {
+        if (edId === baseEd) continue;
+        // 1) 先在同回直接命中里找上下文匹配最佳的未占用命中
+        let bestD = null, bestSim = 0;
+        for (const h of (hitsByEd[edId] || [])) {
+          if (usedHits.has(h)) continue;
+          const hCh = h.chapter || 0;
+          if (g.ch !== hCh && !chaptersCompatible(g.ch, hCh)) continue;
+          const sim = computeHitSim(h, bh);
+          if (sim > bestSim) { bestSim = sim; bestD = h; }
+        }
+        if (bestD && bestSim >= 0.16) {
+          g.by_ed[edId] = bestD;
+          usedHits.add(bestD);
+          continue;
+        }
+        // 2) 未直中则由基准位置反向拉齐（仅对存有该回的抄本）
+        if (allowAlign && BUNDLE.alignments && (g.ch <= 0 || editionHasChapter(edId, g.ch))) {
+          const inf = inferAlignedHit(bh, edId, spanLen, targetCh);
+          if (inf) {
+            delete inf._rank;
+            if (!pagePosExcluded(edId, inf.page_no, inf.char_start || 0, inf.char_end || 0, normExcludes)) {
+              // 若对位页刚好与某条直接命中重合，优先采用直接命中（避免因夹批阻隔丢红/金框）
+              let reclaimed = null;
+              for (const h of (hitsByEd[edId] || [])) {
+                if (usedHits.has(h)) continue;
+                if (hitsOverlapSamePage(inf, h, 40)) {
+                  reclaimed = h;
+                  usedHits.add(h);
+                  break;
+                }
+              }
+              g.by_ed[edId] = reclaimed || inf;
+            }
+          }
+        }
+      }
+    }
+    kept = seeded;
+  } else {
+    // 方式 B（默认）：全本联合检索 → 自动推选基准锚点 → 反向拉齐全部存回抄本
+    const allHits = [];
+    for (const edId of selectedEdIds) {
+      for (const h of (hitsByEd[edId] || [])) allHits.push(h);
+    }
+    allHits.sort((a, b) => {
+      const ac = (a.chapter || 0) > 0 ? 0 : 1, bc = (b.chapter || 0) > 0 ? 0 : 1;
+      return (ac - bc) || ((a.chapter || 0) - (b.chapter || 0)) || (a._rel - b._rel) || (a.page_no - b.page_no) || ((a.char_start || 0) - (b.char_start || 0));
+    });
+
+    const groups = [];
+    for (const h of allHits) {
+      const hCh = h.chapter || 0;
+      let bestG = null, bestSim = 0;
+      for (const g of groups) {
+        if (g.by_ed[h.ed_id]) continue;
+        if (g.ch !== hCh && !chaptersCompatible(g.ch, hCh)) continue;
+        let maxS = 0;
+        for (const m of Object.values(g.by_ed)) {
+          const sim = computeHitSim(h, m);
+          if (sim > maxS) maxS = sim;
+        }
+        if (maxS > bestSim) { bestSim = maxS; bestG = g; }
+      }
+      if (bestG && bestSim >= 0.16) bestG.by_ed[h.ed_id] = h;
+      else groups.push({ ch: hCh, base_ed: h.ed_id, by_ed: { [h.ed_id]: h } });
+    }
+
+    for (const g of groups) {
+      const members = Object.values(g.by_ed);
+      g.edCount = members.length;
+      g.avgRel = members.reduce((acc, m) => acc + (m._rel || 0.5), 0) / Math.max(1, members.length);
+    }
+
+    totalFound = groups.length;
+    kept = groups;
+    if (groups.length > maxGroups) {
+      kept = [...groups].sort((a, b) => {
+        const ac = a.ch > 0 ? 0 : 1, bc = b.ch > 0 ? 0 : 1;
+        return (b.edCount - a.edCount) || (ac - bc) || (a.ch - b.ch) || (a.avgRel - b.avgRel);
+      }).slice(0, maxGroups);
+    }
+
+    kept.sort((a, b) => {
+      const ac = a.ch > 0 ? 0 : 1, bc = b.ch > 0 ? 0 : 1;
+      return (ac - bc) || (a.ch - b.ch) || (a.avgRel - b.avgRel) || (b.edCount - a.edCount);
+    });
+
+    // 为每组推选基准本（最高分 + 谱系优先序）
+    for (const g of kept) {
+      const directs = Object.values(g.by_ed).filter(h => h.hit_type !== 'aligned');
+      directs.sort((a, b) => ((b.score || 0) - (a.score || 0)) || (basePriorityIdx(a.ed_id) - basePriorityIdx(b.ed_id)));
+      if (directs.length) g.base_ed = directs[0].ed_id;
+    }
+
+    // 对所有检索模式（含 NEAR/BEFORE/?/*/|/-词/普通）执行基准反向拉齐
+    if (allowAlign && BUNDLE.alignments) {
+      const droppedGroups = new Set();
+      for (const g of kept) {
+        if (droppedGroups.has(g)) continue;
+        const directs = Object.values(g.by_ed).filter(h => h.hit_type !== 'aligned');
+        if (!directs.length) continue;
+        if (kept.length > 1 && g.ch <= 0) continue;
+        directs.sort((a, b) => {
+          const aBase = a.ed_id === g.base_ed ? 0 : 1;
+          const bBase = b.ed_id === g.base_ed ? 0 : 1;
+          return (aBase - bBase) || ((b.score || 0) - (a.score || 0)) || (basePriorityIdx(a.ed_id) - basePriorityIdx(b.ed_id));
+        });
+        const targetCh = g.ch > 0 ? g.ch : null;
+        for (const edId of selectedEdIds) {
+          if (g.by_ed[edId]) continue;
+          if (g.ch > 0 && !editionHasChapter(edId, g.ch)) continue;
+          let bestInf = null;
+          for (const anc of directs) {
+            const spanLen = Math.min(36, Math.max(4, (anc.char_end - anc.char_start) || refQLen));
+            const inf = inferAlignedHit(anc, edId, spanLen, targetCh);
+            if (!inf) continue;
+            if (pagePosExcluded(edId, inf.page_no, inf.char_start || 0, inf.char_end || 0, normExcludes)) continue;
+            if (!bestInf || inf._rank > bestInf._rank) bestInf = inf;
+            if (bestInf._rank >= 20000) break;
+          }
+          if (bestInf) {
+            delete bestInf._rank;
+            let reclaimed = null;
+            for (const g2 of kept) {
+              if (g2 === g || droppedGroups.has(g2)) continue;
+              const d = g2.by_ed[edId];
+              if (!d || d.hit_type === 'aligned') continue;
+              const g2DirectCnt = Object.values(g2.by_ed).filter(x => x.hit_type !== 'aligned').length;
+              if (g2DirectCnt > 1) continue;
+              if (hitsOverlapSamePage(bestInf, d, 20)) {
+                reclaimed = d;
+                delete g2.by_ed[edId];
+                if (!Object.keys(g2.by_ed).length) droppedGroups.add(g2);
+                break;
+              }
+            }
+            g.by_ed[edId] = reclaimed || bestInf;
+          }
+        }
+      }
+      if (droppedGroups.size) kept = kept.filter(g => !droppedGroups.has(g));
+
+      // 后置去重：同回内若两组在 ≥2 本抄本上命中同页且文本高度重合（非单纯邻栏擦边），合并到更完整的一组
+      const merged = [];
+      for (const g of kept) {
+        let host = null;
+        for (const k of merged) {
+          if (k.ch !== g.ch && !chaptersCompatible(k.ch, g.ch)) continue;
+          let overlapEds = 0;
+          for (const [edId, h] of Object.entries(g.by_ed)) {
+            const kh = k.by_ed[edId];
+            if (!kh || kh.page_no !== h.page_no) continue;
+            const am = kh.matched_text || '', bm = h.matched_text || '';
+            const txtMatch = (am.length >= 4 && bm.length >= 4 && (am.includes(bm) || bm.includes(am)));
+            if (txtMatch) overlapEds++;
+          }
+          if (overlapEds >= 2) { host = k; break; }
+        }
+        if (host) {
+          for (const [edId, h] of Object.entries(g.by_ed)) {
+            if (!host.by_ed[edId] || (host.by_ed[edId].hit_type === 'aligned' && h.hit_type !== 'aligned')) {
+              host.by_ed[edId] = h;
+            }
+          }
+        } else {
+          merged.push(g);
+        }
+      }
+      kept = merged;
+      if (groups.length <= maxGroups) totalFound = kept.length;
+    }
+  }
+
+  const resultItems = kept.map(g => {
+    const byEdOut = {};
+    const directHits = [];
+    for (const edId of selectedEdIds) {
+      const h = g.by_ed[edId];
+      if (h) {
+        delete h._bg;
+        delete h._rel;
+        byEdOut[edId] = [h];
+        if (h.hit_type !== 'aligned') directHits.push(h);
+      } else {
+        byEdOut[edId] = [];
+      }
+    }
+    directHits.sort((a, b) => {
+      const aBase = a.ed_id === g.base_ed ? 0 : 1;
+      const bBase = b.ed_id === g.base_ed ? 0 : 1;
+      return (aBase - bBase) || ((b.score || 0) - (a.score || 0));
+    });
+    const sample = directHits[0] || Object.values(g.by_ed)[0] || null;
+    const hitEdCount = Object.values(byEdOut).filter(arr => arr.length > 0).length;
+    return {
+      query: opts.query,
+      base_ed: g.base_ed || (sample ? sample.ed_id : null),
+      group_chapter: g.ch,
+      group_title: makeGroupTitle(sample),
+      raw_excludes: opts.rawExcludes || [],
+      entity_id: opts.entityId || null,
+      expanded_aliases: opts.expandedAliases || null,
+      target_chapter: g.ch > 0 ? g.ch : null,
+      total_hits: hitEdCount,
+      by_edition: byEdOut
+    };
+  });
+
+  return { groups: resultItems, totalFound };
+}
+
+function escapeRegex(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function parseWildcardTokens(rawStr) {
+  const s = String(rawStr || '');
+  if (!/[?？*＊]/.test(s)) return null;
+  // 全角 ？ 仅在后面仍跟着非空白/非标点字符（或另有 ？/？ 通配）时视为单字通配，避免句末问号误触发
+  const nonPunctAfter = /？(?=[^\s，。、；：！？“”‘’「」『』（）()\[\]【】《》〈〉—…·.,:;!"'])/.test(s);
+  const multiFullQ = (s.match(/？/g) || []).length >= 2;
+  const treatFullQ = nonPunctAfter || multiFullQ;
+
+  const tokens = [];
+  let buf = '';
+  let hasWild = false;
+  let anyNCount = 0;
+
+  function flushBuf() {
+    if (!buf) return;
+    const rawClean = buf.replace(PUNCT_RE, '');
+    const norm = normStr(buf);
+    if (norm) tokens.push({ kind: 'lit', norm, rawClean: rawClean.length === norm.length ? rawClean : norm });
+    buf = '';
+  }
+
+  for (const ch of s) {
+    if (ch === '?' || (ch === '？' && treatFullQ)) {
+      flushBuf();
+      tokens.push({ kind: 'any1' });
+      hasWild = true;
+    } else if (ch === '*' || ch === '＊') {
+      flushBuf();
+      const prev = tokens[tokens.length - 1];
+      if (!prev || prev.kind !== 'anyN') {
+        if (anyNCount < 3) {
+          tokens.push({ kind: 'anyN', max: 30 });
+          anyNCount++;
+          hasWild = true;
+        }
+      }
+    } else {
+      buf += ch;
+    }
+  }
+  flushBuf();
+  if (!hasWild) return null;
+  const litLen = tokens.reduce((acc, t) => acc + (t.kind === 'lit' ? t.norm.length : 0), 0);
+  return { tokens, litLen };
+}
+
+function parseQuerySpec(raw) {
+  const src = String(raw || '').trim();
+  const rawExcludes = [];
+  let rest = src;
+
+  rest = rest.replace(/\s+NOT\s+([^\s|｜]+)/gi, (_, w) => {
+    const clean = w.trim();
+    if (clean) rawExcludes.push(clean);
+    return ' ';
+  });
+  rest = rest.replace(/\s+[-－]([^\s\-－|｜]+)/g, (_, w) => {
+    const clean = w.trim();
+    if (clean) rawExcludes.push(clean);
+    return ' ';
+  });
+  rest = rest.trim();
+
+  const normExcludes = rawExcludes.map(w => normStr(w)).filter(Boolean);
+  const rawBranches = rest.split(/\s*[|｜]\s*|\s+OR\s+/i).map(s => s.trim()).filter(Boolean);
+  const branches = [];
+
+  for (const br of rawBranches) {
+    const pm = br.match(/^(.+?)\s+(NEAR|BEFORE|AFTER)(?:\s*[\/:／：]\s*(\d+))?\s+(.+)$/i);
+    if (pm) {
+      branches.push({
+        type: 'proximity',
+        order: pm[2].toLowerCase(),
+        dist: Math.max(1, Math.min(200, Number(pm[3]) || 20)),
+        left: pm[1].trim(),
+        right: pm[4].trim(),
+        raw: br
+      });
+      continue;
+    }
+    const wc = parseWildcardTokens(br);
+    if (wc) {
+      branches.push({ type: 'wildcard', tokens: wc.tokens, litLen: wc.litLen, raw: br });
+      continue;
+    }
+    branches.push({ type: 'plain', raw: br });
+  }
+
+  const isCompound = normExcludes.length > 0 || branches.length > 1 || branches.some(b => b.type !== 'plain');
+  return { raw: src, rawExcludes, normExcludes, branches, isCompound };
+}
+
+function pageExcluded(pg, normExcludes) {
+  return !!(normExcludes && normExcludes.length && normExcludes.some(ex => pg.norm.includes(ex)));
+}
+
+function findTermSpans(hay, rawTerm) {
+  const wc = parseWildcardTokens(rawTerm);
+  const out = [];
+  if (wc && wc.litLen >= 1) {
+    const pat = wc.tokens.map(t => {
+      if (t.kind === 'lit') return escapeRegex(t.norm);
+      if (t.kind === 'any1') return '.';
+      return `.{0,${t.max}}?`;
+    }).join('');
+    let re;
+    try { re = new RegExp(pat, 'g'); } catch (e) { return out; }
+    let m;
+    while ((m = re.exec(hay)) !== null) {
+      out.push([m.index, m.index + m[0].length]);
+      if (out.length >= 400) break;
+      if (m[0].length === 0) re.lastIndex = m.index + 1;
+    }
+    return out;
+  }
+  const needle = normStr(rawTerm);
+  if (!needle) return out;
+  let pos = 0;
+  const nl = needle.length;
+  while (true) {
+    const idx = hay.indexOf(needle, pos);
+    if (idx === -1) break;
+    out.push([idx, idx + nl]);
+    if (out.length >= 400) break;
+    pos = idx + Math.max(1, nl);
+  }
+  return out;
+}
+
+function searchInEdition(edId, query, maxHits = 24, normExcludes = []) {
+  const pages = PAGES_INDEX[edId] || [];
+  const streams = CHAPTER_STREAMS[edId] || [];
   const qNorm = normStr(query);
   const qLen = qNorm.length;
   if (qLen < 2 || !pages.length) return [];
@@ -812,33 +2054,35 @@ function searchInEdition(edId, query, maxHits = 4) {
   const hits = [];
 
   if (qLen <= 5) {
-    for (let idx = 0; idx < pages.length; idx++) {
-      const pg = pages[idx];
-      const nxt = (idx + 1 < pages.length && pages[idx + 1].pno === pg.pno + 1) ? pages[idx + 1] : null;
-      const combNorm = pg.norm + (nxt ? nxt.norm.slice(0, 18) : '');
-      const combOrig = pg.orig + (nxt ? nxt.orig.slice(0, 18) : '');
-
+    const qClean = query.replace(PUNCT_RE, '');
+    for (const st of streams) {
       let pos = 0;
       while (true) {
-        const f = combNorm.indexOf(qNorm, pos);
-        if (f === -1 || f >= pg.norm.length) break;
+        const f = st.norm.indexOf(qNorm, pos);
+        if (f === -1) break;
         const endI = f + qLen;
-        const sliceEnd = Math.min(endI, pg.norm.length);
-        const cBoxes = [];
-        const qClean = query.replace(PUNCT_RE, '');
-        for (let k = f; k < sliceEnd; k++) {
-          const origCh = pg.orig[k];
-          const qCh = qClean[k - f] || '';
-          const isVar = (origCh !== qCh && (CMAP[origCh] || origCh) === (CMAP[qCh] || qCh) && origCh !== qCh);
-          cBoxes.push({ c: origCh, xywh: getBox(pg.flat, k), v: origCh !== qCh });
+        if (!windowExcluded(st, f, endI, normExcludes)) {
+          const hit = packStreamHit(
+            edMeta, st, f, endI,
+            (p) => {
+              const loc = streamPosToPage(st, p);
+              const origCh = loc ? loc.pg.orig[loc.k] : '';
+              const qCh = qClean[p - f] || '';
+              return { v: origCh !== qCh };
+            },
+            1.0
+          );
+          if (hit) hits.push(hit);
         }
-        hits.push(packHit(edMeta, pg, f, endI, combOrig, cBoxes, 1.0, f, sliceEnd));
-        if (hits.length >= Math.max(maxHits * 3, 12)) break;
+        if (hits.length >= Math.max(maxHits * 3, 60)) break;
         pos = f + qLen;
       }
-      if (hits.length >= Math.max(maxHits * 3, 12)) break;
+      if (hits.length >= Math.max(maxHits * 3, 60)) break;
     }
-    hits.sort((a, b) => ((b.chapter > 0 ? 1 : 0) - (a.chapter > 0 ? 1 : 0)) || (a.page_no - b.page_no) || (a.char_start - b.char_start));
+    hits.sort((a, b) => {
+      const ac = (a.chapter || 0) > 0 ? 0 : 1, bc = (b.chapter || 0) > 0 ? 0 : 1;
+      return (ac - bc) || ((a.chapter || 0) - (b.chapter || 0)) || (a.page_no - b.page_no) || (a.char_start - b.char_start);
+    });
     return hits.slice(0, maxHits);
   }
 
@@ -885,6 +2129,11 @@ function searchInEdition(edId, query, maxHits = 4) {
       const absS = s + subS, absE = s + subE;
       if (absE <= absS) continue;
 
+      if (normExcludes && normExcludes.length) {
+        const wStr = combNorm.slice(Math.max(0, absS - 50), Math.min(combNorm.length, absE + 50));
+        if (normExcludes.some(ex => ex && wStr.includes(ex))) continue;
+      }
+
       const nP1 = Math.max(0, Math.min(absE, pg.norm.length) - absS);
       const nP2 = Math.max(0, absE - Math.max(absS, pg.norm.length));
       const targetPg = (nP1 >= nP2 || !nxt) ? pg : nxt;
@@ -899,19 +2148,19 @@ function searchInEdition(edId, query, maxHits = 4) {
       const cBoxes = [];
       for (let k = absS; k < absE; k++) {
         const origCh = combOrig[k];
-        // 若简繁归一相同且非异文词，只在异文或特殊俗字处标金框
-        const isDiff = !exactSet.has(k - absS) && (CMAP[origCh] !== CMAP[qClean[k - absS] || '']);
         if (targetPg.pno === pg.pno && k < pg.norm.length) {
-          cBoxes.push({ c: origCh, xywh: getBox(pg.flat, k), v: !exactSet.has(k - absS) });
+          cBoxes.push({ c: origCh, xywh: getBox(pg.flat, k), v: !exactSet.has(k - absS), _p: pg.pno, _k: k });
         } else if (nxt && targetPg.pno === nxt.pno && k >= pg.norm.length) {
           const nk = k - pg.norm.length;
-          if (nk < nxt.norm.length) cBoxes.push({ c: origCh, xywh: getBox(nxt.flat, nk), v: !exactSet.has(k - absS) });
+          if (nk < nxt.norm.length) cBoxes.push({ c: origCh, xywh: getBox(nxt.flat, nk), v: !exactSet.has(k - absS), _p: nxt.pno, _k: nk });
         }
       }
       if (!cBoxes.length) continue;
       const tCs = targetPg.pno === pg.pno ? Math.min(absS, Math.max(0, pg.norm.length - 1)) : Math.max(0, absS - pg.norm.length);
       const tCe = targetPg.pno === pg.pno ? Math.min(absE, pg.norm.length) : Math.max(tCs + 1, Math.min(targetPg.norm.length, absE - pg.norm.length));
-      cands.push([bestRatio, targetPg.pno, packHit(edMeta, targetPg, absS, absE, combOrig, cBoxes, bestRatio, tCs, tCe)]);
+      const rec = packHit(edMeta, targetPg, absS, absE, combOrig, cBoxes, bestRatio, tCs, tCe);
+      rec.cross_page = (nP1 > 0 && nP2 > 0);
+      cands.push([bestRatio, targetPg.pno, rec]);
     }
   }
 
@@ -929,46 +2178,98 @@ function searchInEdition(edId, query, maxHits = 4) {
   return hits;
 }
 
-function searchProximityInEdition(edId, term1, term2, maxDist = 20, maxHits = 3) {
-  const t1 = normStr(term1), t2 = normStr(term2);
-  const pages = PAGES_INDEX[edId] || [];
-  if (!t1 || !t2 || !pages.length) return [];
+function searchWildcardInEdition(edId, branch, maxHits = 24, normExcludes = []) {
+  const streams = CHAPTER_STREAMS[edId] || [];
+  if (!branch || branch.litLen < 1 || !streams.length) return [];
+  const edMeta = BUNDLE.editions.find(e => e.ed_id === edId);
+  const pat = branch.tokens.map(t => {
+    if (t.kind === 'lit') return `(${escapeRegex(t.norm)})`;
+    if (t.kind === 'any1') return '(.)';
+    return `(.{0,${t.max}}?)`;
+  }).join('');
+  let re;
+  try { re = new RegExp(pat, 'g'); } catch (e) { return []; }
+
+  const allCands = [];
+  for (const st of streams) {
+    re.lastIndex = 0;
+    const used = [];
+    let m;
+    while ((m = re.exec(st.norm)) !== null) {
+      const absS = m.index;
+      const absE = absS + m[0].length;
+      if (absE <= absS) { re.lastIndex = absS + 1; continue; }
+
+      if (!used.some(([us, ue]) => !(absE <= us || absS >= ue)) && !windowExcluded(st, absS, absE, normExcludes)) {
+        used.push([absS, absE]);
+        const metaMap = new Map();
+        let cursor = absS;
+        let wildChars = 0;
+        for (let ti = 0; ti < branch.tokens.length; ti++) {
+          const tok = branch.tokens[ti];
+          const seg = m[ti + 1] || '';
+          const isLongSkip = (tok.kind === 'anyN' && seg.length > 8);
+          if (tok.kind !== 'lit') wildChars += seg.length;
+          for (let j = 0; j < seg.length; j++) {
+            const p = cursor + j;
+            if (tok.kind === 'lit') {
+              const loc = streamPosToPage(st, p);
+              const origCh = loc ? loc.pg.orig[loc.k] : '';
+              metaMap.set(p, { v: origCh !== tok.rawClean[j] });
+            } else if (isLongSkip) {
+              metaMap.set(p, { v: false, wSkip: true });
+            } else {
+              metaMap.set(p, { v: true });
+            }
+          }
+          cursor += seg.length;
+        }
+        const score = 1.0 / (1.0 + wildChars / 25.0);
+        const hit = packStreamHit(edMeta, st, absS, absE, (p) => metaMap.get(p), score, { hit_type: 'wildcard' });
+        if (hit) allCands.push(hit);
+      }
+      if (allCands.length >= Math.max(maxHits * 4, 60)) break;
+      re.lastIndex = absS + Math.max(1, m[0].length);
+    }
+    if (allCands.length >= Math.max(maxHits * 4, 60)) break;
+  }
+  allCands.sort((a, b) => {
+    const ac = (a.chapter || 0) > 0 ? 0 : 1, bc = (b.chapter || 0) > 0 ? 0 : 1;
+    return (ac - bc) || ((a.chapter || 0) - (b.chapter || 0)) || (a.page_no - b.page_no) || (a.char_start - b.char_start);
+  });
+  return allCands.slice(0, maxHits);
+}
+
+function searchProximityInEdition(edId, term1, term2, maxDist = 20, maxHits = 24, order = 'near', normExcludes = []) {
+  const streams = CHAPTER_STREAMS[edId] || [];
+  if (!String(term1 || '').trim() || !String(term2 || '').trim() || !streams.length) return [];
   maxDist = Math.max(1, Math.min(200, Number(maxDist) || 20));
   const edMeta = BUNDLE.editions.find(e => e.ed_id === edId);
 
-  function findAll(hay, needle) {
-    const out = [];
-    let pos = 0;
-    const nl = needle.length;
-    while (true) {
-      const idx = hay.indexOf(needle, pos);
-      if (idx === -1) break;
-      out.push([idx, idx + nl]);
-      pos = idx + Math.max(1, nl);
-    }
-    return out;
-  }
-
   const allCands = [];
-  for (let idx = 0; idx < pages.length; idx++) {
-    const pg = pages[idx];
-    const plen = pg.norm.length;
-    if (!plen) continue;
-    const nxt = (idx + 1 < pages.length && pages[idx + 1].pno === pg.pno + 1) ? pages[idx + 1] : null;
-    const ext = maxDist + t1.length + t2.length + 8;
-    const combNorm = pg.norm + (nxt ? nxt.norm.slice(0, ext) : '');
-    const combOrig = pg.orig + (nxt ? nxt.orig.slice(0, ext) : '');
-
-    const occ1 = findAll(combNorm, t1);
-    const occ2 = findAll(combNorm, t2);
+  for (const st of streams) {
+    const occ1 = findTermSpans(st.norm, term1);
+    const occ2 = findTermSpans(st.norm, term2);
     if (!occ1.length || !occ2.length) continue;
 
     const pairs = [];
     for (const [s1, e1] of occ1) {
       for (const [s2, e2] of occ2) {
-        if (s1 >= plen && s2 >= plen) continue;
-        const gap = e1 <= s2 ? (s2 - e1) : (e2 <= s1 ? (s1 - e2) : 0);
-        if (gap <= maxDist) pairs.push([gap, Math.min(s1, s2), Math.max(e1, e2), s1, e1, s2, e2]);
+        let gap = -1;
+        if (order === 'before') {
+          if (e1 <= s2 && (s2 - e1) <= maxDist) gap = s2 - e1;
+        } else if (order === 'after') {
+          if (e2 <= s1 && (s1 - e2) <= maxDist) gap = s1 - e2;
+        } else {
+          gap = e1 <= s2 ? (s2 - e1) : (e2 <= s1 ? (s1 - e2) : 0);
+          if (gap > maxDist) gap = -1;
+        }
+        if (gap >= 0) {
+          const lo = Math.min(s1, s2), hi = Math.max(e1, e2);
+          if (!windowExcluded(st, lo, hi, normExcludes)) {
+            pairs.push([gap, lo, hi, s1, e1, s2, e2]);
+          }
+        }
       }
     }
     if (!pairs.length) continue;
@@ -978,26 +2279,20 @@ function searchProximityInEdition(edId, term1, term2, maxDist = 20, maxHits = 3)
     for (const [gap, lo, hi, s1, e1, s2, e2] of pairs) {
       if (used.some(([us, ue]) => !(hi <= us || lo >= ue))) continue;
       used.push([lo, hi]);
-      const cBoxes = [];
-      const termBoxes = [];
-      for (let k = lo; k < Math.min(hi, plen); k++) {
-        const pRole = (k >= s1 && k < e1) ? 1 : ((k >= s2 && k < e2) ? 2 : 0);
-        const xywh = getBox(pg.flat, k);
-        cBoxes.push({ c: pg.orig[k], xywh, p: pRole });
-        if (pRole === 1 || pRole === 2) termBoxes.push(xywh);
-      }
-      if (!termBoxes.length) continue;
-      const xs = termBoxes.flatMap(b => [b[0], b[0] + b[2]]);
-      const ys = termBoxes.flatMap(b => [b[1], b[1] + b[3]]);
-      const hit = packHit(edMeta, pg, lo, hi, combOrig, cBoxes, 1.0 / (1.0 + gap / 20.0), Math.min(lo, plen - 1), Math.min(hi, plen));
-      hit.hit_type = 'proximity';
-      hit.prox_gap = gap;
-      hit.region_xywh = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
-      allCands.push(hit);
-      if (allCands.length >= maxHits * 3) break;
+      const hit = packStreamHit(
+        edMeta, st, lo, hi,
+        (p) => ({ p: (p >= s1 && p < e1) ? 1 : ((p >= s2 && p < e2) ? 2 : 0) }),
+        1.0 / (1.0 + gap / 20.0),
+        { hit_type: 'proximity', prox_order: order, prox_gap: gap }
+      );
+      if (hit) allCands.push(hit);
+      if (allCands.length >= Math.max(maxHits * 3, 60)) break;
     }
   }
-  allCands.sort((a, b) => ((b.chapter > 0 ? 1 : 0) - (a.chapter > 0 ? 1 : 0)) || (a.prox_gap - b.prox_gap) || (a.page_no - b.page_no));
+  allCands.sort((a, b) => {
+    const ac = (a.chapter || 0) > 0 ? 0 : 1, bc = (b.chapter || 0) > 0 ? 0 : 1;
+    return (ac - bc) || ((a.chapter || 0) - (b.chapter || 0)) || (a.page_no - b.page_no) || (a.char_start - b.char_start);
+  });
   return allCands.slice(0, maxHits);
 }
 
@@ -1139,7 +2434,7 @@ function inferRangeFallback(anchorHit, dstEdId, qLen, reqCh) {
         const cbx = [];
         for (let i = s0; i < e0; i++) {
           if (cMap[i][0].pno === pBest && cMap[i][1] < tPg.norm.length) {
-            cbx.push({ c: cOrig[i], xywh: getBox(tPg.flat, cMap[i][1]), v: false, a: true });
+            cbx.push({ c: cOrig[i], xywh: getBox(tPg.flat, cMap[i][1]), v: false, a: true, _p: pBest, _k: cMap[i][1] });
           }
         }
         if (cbx.length) {
@@ -1180,7 +2475,7 @@ function inferRangeFallback(anchorHit, dstEdId, qLen, reqCh) {
     const spanW = Math.min(nLen, Math.max(4, Math.min(14, qLen)));
     const sK = Math.max(0, Math.min(nLen - spanW, Math.floor(nLen / 2) - Math.floor(spanW / 2)));
     const eK = Math.min(nLen, sK + spanW);
-    for (let k = sK; k < eK; k++) cbx.push({ c: tPg.orig[k], xywh: getBox(tPg.flat, k), v: false, a: true });
+    for (let k = sK; k < eK; k++) cbx.push({ c: tPg.orig[k], xywh: getBox(tPg.flat, k), v: false, a: true, _p: chosenPno, _k: k });
     snipL = tPg.orig.slice(Math.max(0, sK - 8), sK);
     snipM = tPg.orig.slice(sK, eK);
     snipR = tPg.orig.slice(eK, eK + 10);
@@ -1253,15 +2548,24 @@ function inferAlignedHit(anchorHit, dstEdId, qLen, targetCh = null) {
   const dstPages = PAGES_INDEX[dstEdId];
   const dstPg = dstEntry.pg;
   const prevDst = (dstEntry.idx > 0 && dstPages[dstEntry.idx - 1].pno === dstPno - 1) ? dstPages[dstEntry.idx - 1] : null;
+  const prev2Dst = (dstEntry.idx > 1 && dstPages[dstEntry.idx - 2].pno === dstPno - 2) ? dstPages[dstEntry.idx - 2] : null;
   const nextDst = (dstEntry.idx + 1 < dstPages.length && dstPages[dstEntry.idx + 1].pno === dstPno + 1) ? dstPages[dstEntry.idx + 1] : null;
+  const next2Dst = (dstEntry.idx + 2 < dstPages.length && dstPages[dstEntry.idx + 2].pno === dstPno + 2) ? dstPages[dstEntry.idx + 2] : null;
+  const isDenseDiff = dstPg.norm.length < 220;
 
   const slices = [];
-  if (prevDst && dstCs < 70 && prevDst.norm.length > 0) {
-    slices.push([prevDst, Math.max(0, prevDst.norm.length - 90), prevDst.norm.length]);
+  if (prev2Dst && isDenseDiff && dstCs < 90 && prev2Dst.norm.length > 0) {
+    slices.push([prev2Dst, Math.max(0, prev2Dst.norm.length - 100), prev2Dst.norm.length]);
   }
-  slices.push([dstPg, Math.max(0, dstCs - 90), Math.min(dstPg.norm.length, dstCe + 110)]);
-  if (nextDst && (dstSpan >= 2 || dstCe > dstPg.norm.length - 80) && nextDst.norm.length > 0) {
-    slices.push([nextDst, 0, Math.min(nextDst.norm.length, 150)]);
+  if (prevDst && (dstCs < 120 || isDenseDiff) && prevDst.norm.length > 0) {
+    slices.push([prevDst, Math.max(0, prevDst.norm.length - 130), prevDst.norm.length]);
+  }
+  slices.push([dstPg, Math.max(0, dstCs - 110), Math.min(dstPg.norm.length, dstCe + 130)]);
+  if (nextDst && (dstSpan >= 2 || dstCe > dstPg.norm.length - 120 || isDenseDiff) && nextDst.norm.length > 0) {
+    slices.push([nextDst, 0, Math.min(nextDst.norm.length, 160)]);
+  }
+  if (next2Dst && isDenseDiff && (dstSpan >= 2 || dstCe > dstPg.norm.length - 90) && next2Dst.norm.length > 0) {
+    slices.push([next2Dst, 0, Math.min(next2Dst.norm.length, 120)]);
   }
 
   let corrNorm = '', corrOrig = '';
@@ -1279,7 +2583,7 @@ function inferAlignedHit(anchorHit, dstEdId, qLen, targetCh = null) {
     const lLast = lMatch.ms[lMatch.ms.length - 1];
     const lEnd = lMatch.s + lLast.b + lLast.size;
     const rFrom = Math.max(0, lEnd - 4);
-    const rTo = Math.min(corrNorm.length, lEnd + Math.max(60, qLen * 3 + 36));
+    const rTo = Math.min(corrNorm.length, lEnd + Math.max(72, qLen * 3 + 36));
     const subR = bestAnchorWindow(rightCtx, corrNorm.slice(rFrom, rTo));
     if (subR) rMatch = { s: rFrom + subR.s, ms: subR.ms };
   } else {
@@ -1294,7 +2598,7 @@ function inferAlignedHit(anchorHit, dstEdId, qLen, targetCh = null) {
     const stepBack = Math.min(rFirst.a, 4);
     const rawGapE = rMatch.s + rFirst.b - stepBack;
     const gapE = rawGapE > gapS ? rawGapE : (rMatch.s + rFirst.b);
-    if (gapE - gapS > 0 && gapE - gapS <= Math.max(32, qLen * 3 + 12)) {
+    if (gapE - gapS > 0 && gapE - gapS <= Math.max(72, qLen * 3 + 36)) {
       spanS = gapS; spanE = gapE; precRank = 2;
     } else if (gapE === gapS) {
       spanS = Math.max(0, gapS - 2); spanE = Math.min(corrMap.length, gapS + 2); precRank = 2;
@@ -1343,7 +2647,7 @@ function inferAlignedHit(anchorHit, dstEdId, qLen, targetCh = null) {
   for (let i = spanS; i < spanE; i++) {
     const [p, k] = corrMap[i];
     if (p.pno === targetPno && k < p.norm.length) {
-      cBoxes.push({ c: corrOrig[i], xywh: getBox(p.flat, k), v: false, a: true });
+      cBoxes.push({ c: corrOrig[i], xywh: getBox(p.flat, k), v: false, a: true, _p: targetPno, _k: k });
     }
   }
   if (!cBoxes.length) return null;
@@ -1388,7 +2692,10 @@ function inferAlignedHit(anchorHit, dstEdId, qLen, targetCh = null) {
 }
 
 function editionLabel(ed) {
-  return LANG === 'ja' ? ed.ja_name.split('（')[0] : ed.zh_name;
+  if (LANG === 'ja') return ed.ja_name.split('（')[0];
+  const m = ED_META_I18N[LANG] && ED_META_I18N[LANG][ed.ed_id];
+  if (m) return m.name;
+  return ed.zh_name;
 }
 
 const MOBILE_MQ = window.matchMedia('(max-width: 820px)');
@@ -1398,9 +2705,72 @@ let LOAD_FAILED = false;
 
 function updateStageCaption() {
   const el = document.getElementById('stageCaption');
-  const {query, count} = el.dataset;
-  el.textContent = query ? I18N[LANG].stageParallel(query, Number(count)) : I18N[LANG].stageIdle;
+  const {query, count, idx, tot} = el.dataset;
+  const t = I18N[LANG];
+  if (query) {
+    el.textContent = t.stageGroup(Number(idx || 1), Number(tot || 1), query, Number(count || 0));
+  } else {
+    el.textContent = t.stageIdle;
+  }
   el.title = el.textContent;
+}
+
+function updateComparisonNav() {
+  const t = I18N[LANG];
+  const groups = (LAST_RESULTS && LAST_RESULTS.results) || [];
+  const tot = groups.length;
+  const curQi = (CUR && CUR.qi >= 0 && CUR.qi < tot) ? CUR.qi : 0;
+
+  const nav = document.getElementById('stageNavGroup');
+  if (nav) {
+    nav.hidden = tot <= 1;
+    if (tot > 1) {
+      const cntEl = document.getElementById('stagePagerCounter');
+      const prevBtn = document.getElementById('stagePrevBtn');
+      const nextBtn = document.getElementById('stageNextBtn');
+      if (cntEl) cntEl.textContent = t.pagerFmt(curQi + 1, tot);
+      if (prevBtn) { prevBtn.disabled = curQi <= 0; prevBtn.textContent = t.prevComp; }
+      if (nextBtn) { nextBtn.disabled = curQi >= tot - 1; nextBtn.textContent = t.nextComp; }
+    }
+  }
+
+  const mPrev = document.getElementById('metaPrevBtn');
+  const mNext = document.getElementById('metaNextBtn');
+  if (mPrev) { mPrev.disabled = curQi <= 0; mPrev.textContent = t.prevComp; }
+  if (mNext) { mNext.disabled = curQi >= tot - 1; mNext.textContent = t.nextComp; }
+
+  const mStat = document.getElementById('metaCompStat');
+  if (mStat && tot > 1) {
+    let directCnt = 0, alignedCnt = 0;
+    groups.forEach(r => Object.values(r.by_edition).forEach(arr => arr.forEach(h => {
+      if (h.hit_type === 'aligned') alignedCnt++;
+      else directCnt++;
+    })));
+    const totFound = (LAST_RESULTS && LAST_RESULTS.total_groups_found) || tot;
+    mStat.textContent = t.compStatMulti(curQi + 1, tot, totFound, directCnt, alignedCnt);
+  }
+
+  if (tot > 1) {
+    document.querySelectorAll('.app-entry .btn-parallel').forEach(btn => {
+      const qIdx = Number(btn.dataset.qi);
+      const nHit = Number(btn.dataset.nhit || 0);
+      if (Number.isFinite(qIdx)) {
+        btn.textContent = (qIdx === curQi) ? t.parallelActive(nHit) : t.parallelGroup(nHit);
+      }
+    });
+  }
+}
+
+function stepComparison(delta) {
+  const groups = (LAST_RESULTS && LAST_RESULTS.results) || [];
+  if (groups.length <= 1) return;
+  const curQi = (CUR && CUR.qi >= 0 && CUR.qi < groups.length) ? CUR.qi : 0;
+  const nextQi = curQi + delta;
+  if (nextQi < 0 || nextQi >= groups.length) return;
+  openParallel(nextQi);
+  syncUrl();
+  const card = document.getElementById(`entry-${nextQi}`);
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 // data-tx：元素文字；data-t：title 与 aria-label
@@ -1413,19 +2783,84 @@ function applyDataT(root) {
   });
 }
 
+function renderSyntaxDrawer() {
+  const el = document.getElementById('syntaxDrawer');
+  if (!el) return;
+  const rows = I18N[LANG].syntaxRows || [];
+  el.innerHTML = `<table class="syntax-table"><tbody>${rows.map(r => `<tr>
+    <td><span class="syntax-op">${esc(r.op)}</span></td>
+    <td>${esc(r.desc)}</td>
+    <td><span class="syntax-ex-list">${r.examples.map(ex =>
+      `<button type="button" class="syntax-ex" data-q="${esc(ex)}" onclick="runSyntaxExample(this.dataset.q)">${esc(ex)}</button>`
+    ).join('')}</span></td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function toggleSyntaxDrawer(force) {
+  SYNTAX_OPEN = typeof force === 'boolean' ? force : !SYNTAX_OPEN;
+  const btn = document.getElementById('syntaxToggleBtn');
+  const drawer = document.getElementById('syntaxDrawer');
+  if (btn) {
+    btn.classList.toggle('on', SYNTAX_OPEN);
+    btn.setAttribute('aria-expanded', String(SYNTAX_OPEN));
+    btn.textContent = SYNTAX_OPEN ? I18N[LANG].syntaxToggleOpen : I18N[LANG].syntaxToggle;
+  }
+  if (drawer) drawer.hidden = !SYNTAX_OPEN;
+}
+
+function runSyntaxExample(q) {
+  document.getElementById('queryInput').value = q;
+  toggleProxMode(false);
+  executeBatchSearch();
+}
+
+function renderBaseSelect() {
+  const sel = document.getElementById('baseEdSelect');
+  if (!sel) return;
+  const t = I18N[LANG];
+  const opts = [`<option value="auto">${esc(t.baseAuto)}</option>`];
+  if (BUNDLE && BUNDLE.editions) {
+    BUNDLE.editions.forEach(ed => {
+      opts.push(`<option value="${esc(ed.ed_id)}">${esc(editionLabel(ed))}</option>`);
+    });
+  }
+  sel.innerHTML = opts.join('');
+  sel.value = BASE_ED;
+}
+
+function onBaseEdChange(val) {
+  BASE_ED = val || 'auto';
+  if (BASE_ED !== 'auto' && BUNDLE && !SELECTED_EDS.has(BASE_ED)) {
+    SELECTED_EDS.add(BASE_ED);
+    renderWitnessPills();
+  }
+  syncUrl();
+  if (BUNDLE && document.getElementById('queryInput').value.trim()) {
+    executeBatchSearch(true);
+  }
+}
+
 function applyLangUI() {
   const t = I18N[LANG];
   document.title = t.title;
-  document.documentElement.lang = LANG === 'ja' ? 'ja' : 'zh-CN';
+  document.documentElement.lang = LANG === 'ja' ? 'ja' : LANG === 'en' ? 'en' : LANG === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans';
   document.getElementById('langZh').classList.toggle('active', LANG === 'zh');
+  document.getElementById('langZhHant').classList.toggle('active', LANG === 'zh-Hant');
   document.getElementById('langJa').classList.toggle('active', LANG === 'ja');
+  document.getElementById('langEn').classList.toggle('active', LANG === 'en');
+  const mLink = document.getElementById('manualLink');
+  if (mLink) mLink.href = `manual.html?lang=${encodeURIComponent(LANG)}`;
   applyDataT(document);
+  const synBtn = document.getElementById('syntaxToggleBtn');
+  if (synBtn) synBtn.textContent = SYNTAX_OPEN ? t.syntaxToggleOpen : t.syntaxToggle;
+  renderSyntaxDrawer();
+  renderBaseSelect();
   document.getElementById('queryInput').placeholder = t.placeholder;
   document.getElementById('proxTermInput').placeholder = t.proxPlaceholder;
   document.getElementById('boxBtn').textContent = SHOW_BOXES ? t.boxOn : t.boxOff;
-  if (window.HLMChangelog) HLMChangelog.setLang(LANG);
   if (window.HLMEditionInfo) HLMEditionInfo.setLang(LANG);
   updateStageCaption();
+  updateComparisonNav();
 
   document.getElementById('presetBar').innerHTML = t.presets.map((lbl, i) =>
     `<button class="preset-chip" onclick="loadPreset(${i})">${esc(lbl)}</button>`
@@ -1449,7 +2884,16 @@ function applyLangUI() {
   }
 }
 
+function trackEvent(name, data) {
+  try {
+    if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(name, data || {});
+    }
+  } catch (e) {}
+}
+
 function setLang(l) {
+  if (l !== LANG) trackEvent('lang_switch', { from: LANG, to: l });
   LANG = l;
   applyLangUI();
   syncUrl();
@@ -1463,6 +2907,10 @@ function syncUrl() {
     const dist = PROX_MODE && t2 ? (document.getElementById('proxDistInput').value || '20') : '';
     if (q) p.set('q', q);
     if (t2) { p.set('t2', t2); p.set('dist', dist); }
+    if (LAST_RESULTS && LAST_RESULTS.results && LAST_RESULTS.results.length > 1 && CUR && CUR.qi > 0) {
+      p.set('hit', String(CUR.qi + 1));
+    }
+    if (BASE_ED && BASE_ED !== 'auto') p.set('base', BASE_ED);
     p.set('lang', LANG);
     history.replaceState(null, '', location.pathname + '?' + p.toString());
     if (window.parent && window.parent !== window) {
@@ -1511,11 +2959,10 @@ function loadPreset(i) {
 
 function switchDrawer(mode) {
   document.getElementById('tabSearchBtn').classList.toggle('active', mode === 'search');
-  const te = document.getElementById('tabEntityBtn');
-  if (te) te.classList.toggle('active', mode === 'entity');
   document.getElementById('tabShelfBtn').classList.toggle('active', mode === 'shelf');
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  document.getElementById('pane-' + mode).classList.add('active');
+  const target = document.getElementById('pane-' + mode) || document.getElementById('pane-search');
+  target.classList.add('active');
 }
 
 function setMobileView(view) {
@@ -1550,7 +2997,11 @@ function toggleBoxes() {
 
 document.addEventListener('keydown', (e) => {
   const tag = document.activeElement.tagName;
-  if ((e.key === 'b' || e.key === 'B') && !e.metaKey && !e.ctrlKey && !e.altKey && !['TEXTAREA', 'INPUT'].includes(tag)) toggleBoxes();
+  if (e.metaKey || e.ctrlKey || e.altKey || ['TEXTAREA', 'INPUT'].includes(tag)) return;
+  if (document.querySelector('dialog[open]')) return;
+  if (e.key === 'b' || e.key === 'B') toggleBoxes();
+  else if (e.key === '[') stepComparison(-1);
+  else if (e.key === ']') stepComparison(1);
 });
 
 let PENDING_SHELF_ED = null;
@@ -1643,9 +3094,12 @@ async function boot() {
   const bibReady = window.HLMEditionInfo ? HLMEditionInfo.init('./data/editions_metadata.json') : Promise.resolve(null);
   const entReady = window.HLMEntity ? HLMEntity.init('./data/authority_entities.json') : Promise.resolve(null);
   try {
-    const res = await fetch('./data/showcase_bundle.json', { cache: 'no-cache' });
+    const res = await fetch('./data/core_meta.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     BUNDLE = await res.json();
+    BUNDLE.pages = BUNDLE.pages || {};
+    BUNDLE.segments = BUNDLE.segments || {};
+    BUNDLE.alignments = BUNDLE.alignments || {};
     await Promise.all([bibReady, entReady]);
   } catch (e) {
     LOAD_FAILED = true;
@@ -1662,29 +3116,28 @@ async function boot() {
   }
 
   const qs = new URLSearchParams(location.search);
-  const edsParam = (qs.get('eds') || '').split(',').map(s => s.trim()).filter(Boolean);
-  const validEds = edsParam.filter(id => BUNDLE.editions.some(e => e.ed_id === id));
+  const validEds = parseEdsParam(qs.get('eds') || '');
+  const baseParam = (qs.get('base') || '').trim();
+  if (baseParam && BUNDLE.editions.some(e => e.ed_id === baseParam)) {
+    BASE_ED = baseParam;
+  }
 
   BUNDLE.editions.forEach(ed => {
     if (validEds.length) {
       if (validEds.includes(ed.ed_id)) SELECTED_EDS.add(ed.ed_id);
-    } else {
+    } else if (!DEFAULT_UNSELECTED.has(ed.ed_id)) {
       SELECTED_EDS.add(ed.ed_id);
     }
-    const rawPages = BUNDLE.pages[ed.ed_id] || [];
-    PAGES_INDEX[ed.ed_id] = rawPages.map((r, idx) => {
-      const norm = normStr(r[4]);
-      const bgs = new Set();
-      for (let i = 0; i < norm.length - 1; i++) bgs.add(norm.slice(i, i + 2));
-      const pgObj = { pno: r[0], w: r[1], h: r[2], banxin: r[3], norm, orig: r[5], flat: r[6], bigrams: bgs };
-      PAGE_BY_NO[`${ed.ed_id}:${r[0]}`] = { idx, pg: pgObj };
-      return pgObj;
-    });
+    if (BASE_ED !== 'auto' && ed.ed_id === BASE_ED) SELECTED_EDS.add(ed.ed_id);
+    PAGES_INDEX[ed.ed_id] = [];
+    CHAPTER_STREAMS[ed.ed_id] = [];
   });
+  await ensureEditionText([...SELECTED_EDS]);
 
   const rawQ0 = qs.get('q');
   const q0 = (rawQ0 || '').split(/[\r\n]+/).map(s => s.trim()).find(Boolean) || '';
   const t2_0 = qs.get('t2');
+  const initHit = Math.max(1, parseInt(qs.get('hit') || '1', 10) || 1);
   if (q0) document.getElementById('queryInput').value = q0;
   if (qs.get('alias') === '1') toggleAliasMode(true);
   if (t2_0) {
@@ -1699,21 +3152,15 @@ async function boot() {
   applyLangUI();
   const atList = HLMCite.parseAtList ? HLMCite.parseAtList(location.search) : [];
   const at = atList[0] || HLMCite.parseAt(location.search);     // 引用链接：支持单本或多本 (?at=ed:p:xywh;...)
-  if (window.HLMChangelog) {
-    HLMChangelog.init({ url: './data/releases.json?v=20261223b', badgeEl: document.getElementById('verBtn'), lang: LANG, isDeepLink: !!at || document.body.classList.contains('is-embedded') });
+  if (at || q0) {
+    trackEvent('deep_link_open', {
+      kind: at ? 'at_coord' : 'query_link',
+      has_eds: Boolean(qs.get('eds')),
+      has_hit: Boolean(qs.get('hit')),
+      lang: LANG
+    });
   }
-  const initPane = qs.get('pane');
   const initEd = qs.get('ed');
-  if (initPane === 'entity' || PENDING_ENTITY_PANE) {
-    PENDING_ENTITY_PANE = false;
-    switchDrawer('entity');
-  }
-  if (PENDING_ENTITY_SEARCH) {
-    const req = PENDING_ENTITY_SEARCH;
-    PENDING_ENTITY_SEARCH = null;
-    window.runEntitySearchDirect(req.q, req.expandAliases);
-    return;
-  }
   if (PENDING_SHELF_ED || initEd) {
     const edKey = PENDING_SHELF_ED || initEd;
     const ed = BUNDLE.editions.find(e => e.ed_id === edKey);
@@ -1725,7 +3172,7 @@ async function boot() {
     document.getElementById('apparatusList').innerHTML = `<div class="notice">${esc(I18N[LANG].citedNote)}</div>`;
     document.getElementById('windowsGrid').innerHTML = '';
   } else {
-    executeBatchSearch(true);
+    executeBatchSearch(true, initHit);
   }
   if (atList.length) openCitedLeaf(atList);
   else if (at) openCitedLeaf(at);
@@ -1740,10 +3187,61 @@ function renderWitnessPills() {
   }).join('');
 }
 
+function removeOpenEditionWin(edId) {
+  const idx = VIEWERS.findIndex(v => v._meta && v._meta.ed_id === edId);
+  if (idx >= 0) {
+    const v = VIEWERS[idx];
+    const win = v._meta && v._meta.win;
+    try { v.destroy(); } catch (e) {}
+    VIEWERS.splice(idx, 1);
+    if (win && win.parentNode) win.parentNode.removeChild(win);
+  }
+  if (CUR) {
+    CUR.picks = CUR.picks.filter(p => p.edId !== edId);
+    const caption = document.getElementById('stageCaption');
+    if (caption.dataset.query) {
+      caption.dataset.count = String(CUR.picks.length);
+      updateStageCaption();
+    }
+    if (CUR.activeEd === edId && CUR.picks.length) {
+      setActiveWin(CUR.picks[0].edId, false);
+    } else {
+      renderWinTabs();
+    }
+  }
+  if (LAST_RESULTS && LAST_RESULTS.results) {
+    LAST_RESULTS.results.forEach(item => {
+      if (item.by_edition && Object.prototype.hasOwnProperty.call(item.by_edition, edId)) {
+        delete item.by_edition[edId];
+      }
+    });
+    renderApparatus(LAST_RESULTS);
+  }
+  setTimeout(refocusAll, 120);
+}
+
+function closeEditionWin(edId) {
+  if (SELECTED_EDS.has(edId)) {
+    if (SELECTED_EDS.size <= 1) return;
+    SELECTED_EDS.delete(edId);
+    renderWitnessPills();
+  }
+  removeOpenEditionWin(edId);
+}
+
 function toggleWit(edId) {
-  if (SELECTED_EDS.has(edId) && SELECTED_EDS.size > 1) SELECTED_EDS.delete(edId);
-  else SELECTED_EDS.add(edId);
-  renderWitnessPills();
+  if (SELECTED_EDS.has(edId)) {
+    if (SELECTED_EDS.size <= 1) return;
+    SELECTED_EDS.delete(edId);
+    renderWitnessPills();
+    removeOpenEditionWin(edId);
+  } else {
+    SELECTED_EDS.add(edId);
+    renderWitnessPills();
+    if (LAST_RESULTS && document.getElementById('queryInput').value.trim()) {
+      executeBatchSearch(true);
+    }
+  }
 }
 
 function renderCatalog() {
@@ -1754,8 +3252,9 @@ function renderCatalog() {
     <button type="button" class="cat-info-btn" onclick="openBibModal('jiaxu')">${esc(t.bibAllBtn)}</button>
   </div>` : '';
   document.getElementById('catalogList').innerHTML = banner + BUNDLE.editions.map(ed => {
-    const title = LANG === 'ja' ? ed.ja_name : ed.zh_name;
-    const desc = LANG === 'ja' ? ed.ja_desc : ed.zh_desc;
+    const m = ED_META_I18N[LANG] && ED_META_I18N[LANG][ed.ed_id];
+    const title = LANG === 'ja' ? ed.ja_name : (m ? m.name : ed.zh_name);
+    const desc = LANG === 'ja' ? ed.ja_desc : (m ? m.desc : ed.zh_desc);
     const brief = hasBib ? HLMEditionInfo.briefHtml(ed.ed_id, LANG) : '';
     const bibBtn = hasBib ? `<button type="button" class="cat-info-btn" onclick="openBibModal('${ed.ed_id}')">${esc(t.bibBtn)}</button>` : '';
     const miradorUrl = `https://projectmirador.org/embed/?iiif-content=${encodeURIComponent(ed.manifest_url)}`;
@@ -1781,164 +3280,238 @@ function openBibModal(edId) {
   HLMEditionInfo.open(edId, LANG, { mode: 'public', manifestUrl: manifestByEd[edId], manifestByEd });
 }
 
-function executeBatchSearch(initial) {
+async function executeBatchSearch(initial, targetHitIdx) {
   if (!BUNDLE) return;
   const q1 = document.getElementById('queryInput').value.trim();
   const t2 = PROX_MODE ? document.getElementById('proxTermInput').value.trim() : '';
   if (!q1) {
     LAST_RESULTS = null;
     document.getElementById('apparatusList').innerHTML = `<div class="notice">${esc(I18N[LANG].emptyInput)}</div>`;
+    updateComparisonNav();
     document.getElementById('queryInput').focus();
     return;
   }
   if (initial !== true) syncUrl();
+  const mySeq = ++SEARCH_SEQ;
 
   const t0 = performance.now();
-  const results = [];
-  if (PROX_MODE && t2) {
-    const dist = Math.max(1, Math.min(200, parseInt(document.getElementById('proxDistInput').value || '20', 10) || 20));
-    const byEd = {};
-    let total = 0;
-    for (const ed of BUNDLE.editions) {
-      if (!SELECTED_EDS.has(ed.ed_id)) continue;
-      const hs = searchProximityInEdition(ed.ed_id, q1, t2, dist, 3);
-      byEd[ed.ed_id] = hs;
-      total += hs.length;
-    }
-    results.push({ query: `${q1} …(≤${dist}字)… ${t2}`, target_chapter: null, total_hits: total, by_edition: byEd });
-  } else {
-    const q = q1;
-    const matchedEnt = window.HLMEntity ? HLMEntity.lookupByQuery(q) : null;
-    const expandedTerms = (ALIAS_MODE && matchedEnt && matchedEnt.search_aliases && matchedEnt.search_aliases.length)
-      ? Array.from(new Set([q, ...matchedEnt.search_aliases.filter(Boolean)]))
-      : [q];
-    const isAliasExpanded = expandedTerms.length > 1;
-    const byEd = {};
-    let anchors = [];
-    const qLen = normStr(q).length;
-    const fetchMax = qLen >= 5 ? 4 : 3;
+  const selectedEdIds = BUNDLE.editions.map(e => e.ed_id).filter(id => SELECTED_EDS.has(id));
+  if (selectedEdIds.some(id => !LOADED_TEXT_EDS.has(id))) {
+    document.getElementById('apparatusList').innerHTML = `<div class="notice">${esc(I18N[LANG].loadingData)}</div>`;
+    try { await ensureEditionText(selectedEdIds); } catch (e) { showLoadError(); return; }
+    if (mySeq !== SEARCH_SEQ) return;
+  }
+  const collectHitChapters = (hbe) => {
+    const chs = new Set();
+    Object.values(hbe).forEach(arr => (arr || []).forEach(h => {
+      if (Number.isFinite(h.chapter) && h.chapter >= 0) chs.add(h.chapter);
+      if (h.chapter === 17) chs.add(18);
+      if (h.chapter === 18) chs.add(17);
+    }));
+    return [...chs];
+  };
+  let results = [];
+  let totalGroupsFound = 0;
 
-    if (isAliasExpanded) {
-      for (const ed of BUNDLE.editions) {
-        if (!SELECTED_EDS.has(ed.ed_id)) continue;
+  if (PROX_MODE && t2) {
+    const spec1 = parseQuerySpec(q1);
+    const leftTerm = (spec1.branches[0] && spec1.branches[0].raw) || q1;
+    const dist = Math.max(1, Math.min(200, parseInt(document.getElementById('proxDistInput').value || '20', 10) || 20));
+    const hitsByEd = {};
+    for (const edId of selectedEdIds) {
+      hitsByEd[edId] = searchProximityInEdition(edId, leftTerm, t2, dist, 24, 'near', spec1.normExcludes);
+    }
+    await ensureAlignShards(collectHitChapters(hitsByEd));
+    if (mySeq !== SEARCH_SEQ) return;
+    const cl = clusterHitsIntoComparisons(hitsByEd, {
+      query: `${q1} …(≤${dist}字)… ${t2}`,
+      rawExcludes: spec1.rawExcludes,
+      normExcludes: spec1.normExcludes,
+      allowAlign: true,
+      baseEd: BASE_ED,
+      maxGroups: 20,
+      selectedEdIds
+    });
+    results = cl.groups;
+    totalGroupsFound = cl.totalFound;
+  } else {
+    const spec = parseQuerySpec(q1);
+    if (spec.isCompound) {
+      if (!spec.branches.length || (spec.branches.length === 1 && spec.branches[0].type === 'wildcard' && spec.branches[0].litLen < 1)) {
+        LAST_RESULTS = null;
+        document.getElementById('apparatusList').innerHTML = `<div class="notice">${esc(I18N[LANG].wildcardInvalid)}</div>`;
+        updateComparisonNav();
+        return;
+      }
+      const hitsByEd = {};
+      const multiBranch = spec.branches.length > 1;
+      for (const edId of selectedEdIds) {
         const rawHits = [];
-        for (const term of expandedTerms) {
-          if (normStr(term).length < 2) continue;
-          const hs = searchInEdition(ed.ed_id, term, fetchMax);
+        for (const br of spec.branches) {
+          let hs = [];
+          if (br.type === 'proximity') {
+            hs = searchProximityInEdition(edId, br.left, br.right, br.dist, 24, br.order, spec.normExcludes);
+          } else if (br.type === 'wildcard') {
+            if (br.litLen >= 1) hs = searchWildcardInEdition(edId, br, 24, spec.normExcludes);
+          } else {
+            hs = searchInEdition(edId, br.raw, 24, spec.normExcludes);
+          }
           hs.forEach(h => {
-            if (term !== q) h.matched_alias = term;
+            if (multiBranch) h.matched_branch = br.raw;
             rawHits.push(h);
           });
         }
-        rawHits.sort((a, b) => (b.score - a.score) || ((a.matched_alias ? 1 : 0) - (b.matched_alias ? 1 : 0)));
+        rawHits.sort((a, b) => {
+          const ac = (a.chapter || 0) > 0 ? 0 : 1, bc = (b.chapter || 0) > 0 ? 0 : 1;
+          return (ac - bc) || ((a.chapter || 0) - (b.chapter || 0)) || (a.page_no - b.page_no) || ((a.char_start || 0) - (b.char_start || 0));
+        });
         const dedup = [];
         const seenPos = new Set();
         for (const h of rawHits) {
-          const pk = `${h.page_no}:${Math.round((h.region_xywh ? h.region_xywh[1] : 0) / 40)}`;
+          const pk = `${h.page_no}:${Math.round((h.char_start || 0) / 4)}`;
           if (seenPos.has(pk)) continue;
           seenPos.add(pk);
           dedup.push(h);
-          if (dedup.length >= 3) break;
+          if (dedup.length >= 24) break;
         }
-        byEd[ed.ed_id] = dedup;
+        hitsByEd[edId] = dedup;
       }
-      let total = 0;
-      Object.values(byEd).forEach(arr => { total += arr.length; });
-      results.push({
-        query: q,
-        entity_id: matchedEnt ? matchedEnt.id : null,
-        expanded_aliases: expandedTerms,
-        target_chapter: null,
-        total_hits: total,
-        by_edition: byEd
+      await ensureAlignShards(collectHitChapters(hitsByEd));
+      if (mySeq !== SEARCH_SEQ) return;
+      const refBranch = spec.branches.find(b => b.type !== 'proximity') || spec.branches[0];
+      const cl = clusterHitsIntoComparisons(hitsByEd, {
+        query: q1,
+        refQuery: refBranch.raw,
+        rawExcludes: spec.rawExcludes,
+        normExcludes: spec.normExcludes,
+        allowAlign: true,
+        baseEd: BASE_ED,
+        maxGroups: 20,
+        selectedEdIds
       });
+      results = cl.groups;
+      totalGroupsFound = cl.totalFound;
     } else {
-      for (const ed of BUNDLE.editions) {
-        if (!SELECTED_EDS.has(ed.ed_id)) continue;
-        const hs = searchInEdition(ed.ed_id, q, fetchMax);
-        byEd[ed.ed_id] = hs;
-        if (hs.length) anchors.push(...hs);
-      }
+      const q = q1;
+      const matchedEnt = window.HLMEntity ? HLMEntity.lookupByQuery(q) : null;
+      const expandedTerms = (ALIAS_MODE && matchedEnt && matchedEnt.search_aliases && matchedEnt.search_aliases.length)
+        ? Array.from(new Set([q, ...matchedEnt.search_aliases.filter(Boolean)]))
+        : [q];
+      const isAliasExpanded = expandedTerms.length > 1;
+      const qLen = normStr(q).length;
+      const fetchMax = qLen >= 6 ? 4 : 24;
 
-      let targetCh = null;
-      if (qLen >= 5 && anchors.length) {
-        const votes = {};
-        for (const ed of BUNDLE.editions) {
-          const hs = (byEd[ed.ed_id] || []).filter(h => (h.chapter || 0) > 0 && h.score >= 0.65);
-          if (!hs.length) continue;
-          const topH = hs.reduce((a, b) => b.score > a.score ? b : a);
-          const ck = (topH.chapter === 17 || topH.chapter === 18) ? 17 : topH.chapter;
-          (votes[ck] ||= []).push(topH.score);
+      if (isAliasExpanded) {
+        const hitsByEd = {};
+        for (const edId of selectedEdIds) {
+          const rawHits = [];
+          for (const term of expandedTerms) {
+            if (normStr(term).length < 2) continue;
+            const hs = searchInEdition(edId, term, fetchMax);
+            hs.forEach(h => {
+              if (term !== q) h.matched_alias = term;
+              rawHits.push(h);
+            });
+          }
+          rawHits.sort((a, b) => (b.score - a.score) || ((a.matched_alias ? 1 : 0) - (b.matched_alias ? 1 : 0)));
+          const dedup = [];
+          const seenPos = new Set();
+          for (const h of rawHits) {
+            const pk = `${h.page_no}:${Math.round((h.char_start || 0) / 8)}`;
+            if (seenPos.has(pk)) continue;
+            seenPos.add(pk);
+            dedup.push(h);
+            if (dedup.length >= 24) break;
+          }
+          hitsByEd[edId] = dedup;
         }
-        const ranked = Object.entries(votes).sort((a, b) => {
-          const sa = a[1].reduce((x, y) => x + y, 0), sb = b[1].reduce((x, y) => x + y, 0);
-          return (sb - sa) || (b[1].length - a[1].length) || (Math.max(...b[1]) - Math.max(...a[1]));
+        await ensureAlignShards(collectHitChapters(hitsByEd));
+        if (mySeq !== SEARCH_SEQ) return;
+        const cl = clusterHitsIntoComparisons(hitsByEd, {
+          query: q,
+          refQuery: q,
+          entityId: matchedEnt ? matchedEnt.id : null,
+          expandedAliases: expandedTerms,
+          allowAlign: true,
+          baseEd: BASE_ED,
+          maxGroups: 20,
+          selectedEdIds
         });
-        if (ranked.length) {
-          const [bestCkStr, bestScores] = ranked[0];
-          const totW = Object.values(votes).flat().reduce((x, y) => x + y, 0);
-          const sumBest = bestScores.reduce((x, y) => x + y, 0);
-          const hiCnt = bestScores.filter(s => s >= 0.75).length;
-          if ((bestScores.length >= 2 && (sumBest >= totW * 0.5 || hiCnt >= 2)) || (ranked.length === 1 && Math.max(...bestScores) >= 0.8)) {
-            targetCh = Number(bestCkStr);
-          }
-        }
-      }
-
-      if (targetCh !== null) {
-        const filteredAnchors = [];
-        for (const ed of BUNDLE.editions) {
-          if (!byEd[ed.ed_id]) continue;
-          const cur = byEd[ed.ed_id];
-          let kept;
-          if (!editionHasChapter(ed.ed_id, targetCh)) {
-            kept = cur.filter(h => h.score >= 0.92).slice(0, 3);
-          } else {
-            const sameCh = cur.filter(h => chaptersCompatible(h.chapter || 0, targetCh));
-            kept = sameCh.length ? sameCh.slice(0, 3) : cur.filter(h => h.score >= 0.92).slice(0, 3);
-          }
-          byEd[ed.ed_id] = kept;
-          filteredAnchors.push(...kept.filter(h => (h.chapter || 0) > 0 && chaptersCompatible(h.chapter || 0, targetCh)));
-        }
-        anchors = filteredAnchors;
+        results = cl.groups;
+        totalGroupsFound = cl.totalFound;
       } else {
-        for (const ed of BUNDLE.editions) {
-          if (byEd[ed.ed_id]) byEd[ed.ed_id] = byEd[ed.ed_id].slice(0, 3);
+        const hitsByEd = {};
+        for (const edId of selectedEdIds) {
+          hitsByEd[edId] = searchInEdition(edId, q, fetchMax);
         }
+        await ensureAlignShards(collectHitChapters(hitsByEd));
+        if (mySeq !== SEARCH_SEQ) return;
+        const cl = clusterHitsIntoComparisons(hitsByEd, {
+          query: q,
+          refQuery: q,
+          entityId: matchedEnt ? matchedEnt.id : null,
+          allowAlign: true,
+          baseEd: BASE_ED,
+          maxGroups: 20,
+          selectedEdIds
+        });
+        results = cl.groups;
+        totalGroupsFound = cl.totalFound;
       }
-
-      if (anchors.length && BUNDLE.alignments) {
-        anchors.sort((a, b) => b.score - a.score);
-        for (const ed of BUNDLE.editions) {
-          if (!SELECTED_EDS.has(ed.ed_id) || (byEd[ed.ed_id] && byEd[ed.ed_id].length)) continue;
-          let bestInf = null;
-          for (const anc of anchors) {
-            const inf = inferAlignedHit(anc, ed.ed_id, qLen, targetCh);
-            if (inf && (!bestInf || inf._rank > bestInf._rank)) bestInf = inf;
-          }
-          if (bestInf) {
-            delete bestInf._rank;
-            byEd[ed.ed_id] = [bestInf];
-          }
-        }
-      }
-      let total = 0;
-      Object.values(byEd).forEach(arr => { total += arr.length; });
-      results.push({ query: q, entity_id: matchedEnt ? matchedEnt.id : null, target_chapter: targetCh, total_hits: total, by_edition: byEd });
     }
   }
+  await hydrateResultBoxes(results);
+  if (mySeq !== SEARCH_SEQ) return;
   const elapsed = (performance.now() - t0).toFixed(1);
-  LAST_RESULTS = { query_count: results.length, elapsed_ms: elapsed, results };
+  LAST_RESULTS = { query_count: results.length, total_groups_found: totalGroupsFound, elapsed_ms: elapsed, results };
+  (() => {
+    const rawCombined = (PROX_MODE && t2) ? `${q1} NEAR ${t2}` : q1;
+    let query_mode = 'exact';
+    if (/\b(?:BEFORE|AFTER)(?:\/\d+)?\b/i.test(rawCombined)) query_mode = 'before';
+    else if ((PROX_MODE && t2) || /\bNEAR(?:\/\d+)?\b/i.test(rawCombined)) query_mode = 'near';
+    else if (/\||(?:^|\s)OR(?:\s|$)/i.test(rawCombined)) query_mode = 'or';
+    else if (/(?:^|\s)-\S|(?:^|\s)NOT(?:\s|$)/i.test(rawCombined)) query_mode = 'exclude';
+    else if (/[?*？＊]/.test(rawCombined)) query_mode = 'wildcard';
+    let direct_hits = 0, aligned_hits = 0;
+    results.forEach(r => Object.values(r.by_edition || {}).forEach(arr => arr.forEach(h => {
+      if (h.hit_type === 'aligned') aligned_hits++;
+      else direct_hits++;
+    })));
+    trackEvent('search', {
+      query: rawCombined.slice(0, 40),
+      query_mode,
+      groups: results.length,
+      direct_hits,
+      aligned_hits,
+      zero_hit: !results.some(r => r.total_hits > 0),
+      editions_count: selectedEdIds.length,
+      base_mode: BASE_ED || 'auto',
+      lang: LANG
+    });
+  })();
   CUR = null;
   renderApparatus(LAST_RESULTS);
-  document.getElementById('apparatusList').scrollTop = 0;
   const firstHit = results.findIndex(r => r.total_hits > 0);
-  if (firstHit >= 0) openParallel(firstHit);
-  else { destroyViewers(); document.getElementById('windowsGrid').innerHTML = `<div class="stage-placeholder">${esc(I18N[LANG].noHit)}</div>`; }
+  let startIdx = firstHit;
+  if (targetHitIdx && targetHitIdx >= 1 && targetHitIdx <= results.length && results[targetHitIdx - 1].total_hits > 0) {
+    startIdx = targetHitIdx - 1;
+  }
+  if (startIdx >= 0) {
+    openParallel(startIdx);
+    const card = document.getElementById(`entry-${startIdx}`);
+    if (startIdx > 0 && card) card.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+    else document.getElementById('apparatusList').scrollTop = 0;
+  } else {
+    destroyViewers();
+    document.getElementById('windowsGrid').innerHTML = `<div class="stage-placeholder">${esc(I18N[LANG].noHit)}</div>`;
+    updateComparisonNav();
+  }
 }
 
 function renderApparatus(data) {
   const t = I18N[LANG];
+  const isMulti = data.results.length > 1;
+  const curQi = (CUR && CUR.qi >= 0 && CUR.qi < data.results.length) ? CUR.qi : 0;
   let directCnt = 0, alignedCnt = 0;
   data.results.forEach(r => {
     Object.values(r.by_edition).forEach(arr => arr.forEach(h => {
@@ -1946,46 +3519,66 @@ function renderApparatus(data) {
       else directCnt++;
     }));
   });
+  const totFound = data.total_groups_found || data.results.length;
+  const statText = isMulti
+    ? t.compStatMulti(curQi + 1, data.results.length, totFound, directCnt, alignedCnt)
+    : t.statFmt(data.query_count, directCnt, alignedCnt);
+  const pagerHtml = isMulti ? `<span class="meta-pager">
+      <button type="button" class="meta-pager-btn" id="metaPrevBtn" onclick="stepComparison(-1)" ${curQi <= 0 ? 'disabled' : ''}>${esc(t.prevComp)}</button>
+      <button type="button" class="meta-pager-btn" id="metaNextBtn" onclick="stepComparison(1)" ${curQi >= data.results.length - 1 ? 'disabled' : ''}>${esc(t.nextComp)}</button>
+    </span>` : '';
   const exportHtml = (directCnt + alignedCnt) ? `<span class="export-links">
-      <button class="btn-parallel" onclick="HLMCite.open(citeResults(), LANG)" title="${esc(t.citeTip)}">${esc(t.citeBtn)}</button>
+      ${pagerHtml}
+      <button class="btn-parallel" onclick="openCiteModal()" title="${esc(t.citeTip)}">${esc(t.citeBtn)}</button>
       ${esc(t.exportLabel)}
       <button class="link-btn" onclick="exportCSV()" title="${esc(t.exportCsvTip)}">CSV</button>
       <button class="link-btn" onclick="exportWebAnnotation()" title="${esc(t.exportAnnoTip)}">JSON-LD</button></span>` : '';
-  let html = `<div class="meta-strip"><span>${esc(t.statFmt(data.query_count, directCnt, alignedCnt))}</span>${exportHtml}</div>`;
+  let html = `<div class="meta-strip"><span id="metaCompStat">${esc(statText)}</span>${exportHtml}</div>`;
 
   const fmtCtx = (s) => (window.HLMEntity && HLMEntity.allData()) ? HLMEntity.annotatePlainText(s || '') : esc(s || '');
 
   data.results.forEach((item, qi) => {
     const eds = BUNDLE.editions.filter(ed => item.by_edition[ed.ed_id]);
-    const nHitEd = eds.filter(ed => item.by_edition[ed.ed_id].length).length;
-    const idxStr = String(qi + 1).padStart(2, '0');
+    const hitEds = eds.filter(ed => item.by_edition[ed.ed_id].length);
+    const missEds = eds.filter(ed => !item.by_edition[ed.ed_id].length);
+    const nHitEd = hitEds.length;
+    const idxStr = isMulti ? t.compIdx(qi + 1) : String(qi + 1).padStart(2, '0');
+    const headTitle = (isMulti && item.group_title) ? item.group_title : item.query;
+    const chVal = item.group_chapter != null ? item.group_chapter : item.target_chapter;
+    const chPill = (chVal != null && (isMulti || chVal > 0)) ? `<span class="app-ch-tag">${esc(t.chLabel(chVal))}</span>` : '';
     const matchedEnt = window.HLMEntity ? (HLMEntity.get(item.entity_id) || HLMEntity.lookupByQuery(item.query)) : null;
-    const entBtn = matchedEnt
+    const entBtn = (!isMulti && matchedEnt)
       ? `<button type="button" class="btn-parallel" style="background:#fcfaf5;color:#9e2a22;border:1px solid rgba(168,50,40,0.36);margin-right:6px;" onclick="HLMEntity.openModal('${esc(matchedEnt.id)}')">${esc(t.refBtn(matchedEnt.name))}</button>`
       : '';
-    const aliasNote = (item.expanded_aliases && item.expanded_aliases.length > 1)
+    const aliasNote = (!isMulti && item.expanded_aliases && item.expanded_aliases.length > 1)
       ? `<div style="padding:5px 14px;font-size:11.5px;color:var(--cinnabar);background:rgba(168,50,40,0.05);border-bottom:1px solid rgba(42,35,29,0.08);">${esc(t.aliasExpanded(item.expanded_aliases))}</div>`
       : '';
+    const exclNote = (qi === 0 && item.raw_excludes && item.raw_excludes.length)
+      ? `<div style="padding:6px 14px 0;"><span class="meta-filter-tag">${esc(t.excludedNote(item.raw_excludes))}</span></div>`
+      : '';
+    const btnTxt = isMulti ? (qi === curQi ? t.parallelActive(nHitEd) : t.parallelGroup(nHitEd)) : t.parallelBtn(nHitEd);
 
     html += `<div class="app-entry" id="entry-${qi}">
       <div class="app-head">
         <div class="app-lemma">
-          <span class="app-idx">${idxStr}</span>
-          <span class="app-qtext" title="${esc(item.query)}">${esc(item.query)}</span>
+          <span class="app-idx">${esc(idxStr)}</span>
+          ${chPill}
+          <span class="app-qtext" title="${esc(headTitle)}">${esc(headTitle)}</span>
         </div>
-        <div style="display:flex;align-items:center;">${entBtn}${nHitEd ? `<button class="btn-parallel" onclick="openParallel(${qi})">${esc(t.parallelBtn(nHitEd))}</button>` : ''}</div>
-      </div>${aliasNote}`;
+        <div style="display:flex;align-items:center;">${entBtn}${nHitEd ? `<button class="btn-parallel" data-qi="${qi}" data-nhit="${nHitEd}" onclick="openParallel(${qi})">${esc(btnTxt)}</button>` : ''}</div>
+      </div>${aliasNote}${exclNote}`;
 
     if (!nHitEd) {
       html += `<div class="notice" style="padding:11px 14px">${esc(t.noHit)}</div>`;
     } else {
       html += `<table class="rdg-table"><tbody>`;
-      eds.forEach(ed => {
+      const renderEds = isMulti ? hitEds : eds;
+      renderEds.forEach(ed => {
         const shortWit = editionLabel(ed).replace(/本$/, '');
         const arr = item.by_edition[ed.ed_id];
         if (!arr.length) {
           const chMiss = (item.target_chapter && !editionHasChapter(ed.ed_id, item.target_chapter))
-            ? (LANG === 'ja' ? `該当なし（第${item.target_chapter}回欠）` : `未检出（此本缺第 ${item.target_chapter} 回）`)
+            ? t.missingCh(item.target_chapter)
             : t.missing;
           html += `<tr class="rdg-row is-missing">
             <td class="rdg-wit"><span class="wit-stamp is-missing">${esc(shortWit)}</span></td>
@@ -1996,11 +3589,16 @@ function renderApparatus(data) {
         arr.forEach((h, hi) => {
           const isAl = h.hit_type === 'aligned';
           const stampCls = isAl ? 'wit-stamp is-aligned' : 'wit-stamp';
-          const viaName = LANG === 'ja' ? (h.via_ja_name || '').split('（')[0] : (h.via_zh_name || '');
+          const viaEd = BUNDLE.editions.find(b => b.ed_id === h.via_ed_id) || BUNDLE.editions.find(b => b.zh_name === h.via_zh_name);
+          const viaName = viaEd ? editionLabel(viaEd)
+            : (LANG === 'ja' ? (h.via_ja_name || '').split('（')[0] : (h.via_zh_name || ''));
           let badgeHtml = '';
           let midHtml = '';
           if (h.hit_type === 'proximity') {
-            badgeHtml = `<span class="rdg-prox-badge">${esc(t.proxBadge(h.prox_gap))}</span>`;
+            const pBadgeTxt = h.prox_order === 'before' ? t.proxBeforeBadge(h.prox_gap)
+              : (h.prox_order === 'after' ? t.proxAfterBadge(h.prox_gap) : t.proxBadge(h.prox_gap));
+            badgeHtml = (h.matched_branch ? `<span class="rdg-branch-badge">${esc(t.branchBadge(h.matched_branch))}</span>` : '')
+              + `<span class="rdg-prox-badge">${esc(pBadgeTxt)}</span>`;
             midHtml = h.char_boxes.map(cb => {
               if (cb.p === 1) return `<span class="ch-prox1">${esc(cb.c)}</span>`;
               if (cb.p === 2) return `<span class="ch-prox2">${esc(cb.c)}</span>`;
@@ -2016,35 +3614,50 @@ function renderApparatus(data) {
                 badgeText = t.alignBadge(viaName, h.via_page);
               }
             }
-            badgeHtml = (h.matched_alias ? `<span class="rdg-align-badge" style="border-color:rgba(168,50,40,0.42);color:var(--cinnabar);background:rgba(168,50,40,0.06);">別称「${esc(h.matched_alias)}」</span>` : '')
+            badgeHtml = (h.matched_branch ? `<span class="rdg-branch-badge">${esc(t.branchBadge(h.matched_branch))}</span>` : '')
+              + (h.matched_alias ? `<span class="rdg-align-badge" style="border-color:rgba(168,50,40,0.42);color:var(--cinnabar);background:rgba(168,50,40,0.06);">別称「${esc(h.matched_alias)}」</span>` : '')
               + (badgeText ? `<span class="rdg-align-badge">${esc(badgeText)}</span>` : '');
-            midHtml = h.char_boxes.map(cb =>
-              (isAl || cb.a) ? `<span class="ch-aligned">${esc(cb.c)}</span>`
-                : (cb.v ? `<span class="ch-diff">${esc(cb.c)}</span>` : `<span>${esc(cb.c)}</span>`)
-            ).join('');
+            midHtml = h.char_boxes.map(cb => {
+              if (cb.wSkip) return `<span>${esc(cb.c)}</span>`;
+              return (isAl || cb.a) ? `<span class="ch-aligned">${esc(cb.c)}</span>`
+                : (cb.v ? `<span class="ch-diff">${esc(cb.c)}</span>` : `<span>${esc(cb.c)}</span>`);
+            }).join('');
           }
           const bxHtml = h.banxin ? `<span class="rdg-banxin">${esc(h.banxin)}</span>` : '';
-          const chTag = h.chapter != null ? (h.chapter > 0 ? ` · 第${h.chapter}回` : (LANG === 'ja' ? ' · 序目' : ' · 序目')) : '';
+          const chTag = (!isMulti && h.chapter != null) ? ` · ${t.chLabel(h.chapter)}` : '';
+          const baseBadge = (ed.ed_id === item.base_ed && nHitEd > 1) ? `<span class="wit-base-badge">${esc(t.baseBadge)}</span>` : '';
+          const xpageBadge = h.cross_page ? `<span class="rdg-xpage-badge">${esc(t.xpageBadge)}</span>` : '';
 
           html += `<tr class="rdg-row" tabindex="0" role="button" data-key="${qi}:${ed.ed_id}:${hi}"
               onclick="openHit(${qi}, '${ed.ed_id}', ${hi})"
               onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }">
             <td class="rdg-wit">
-              <span class="${stampCls}">${esc(shortWit)}</span>
+              <span class="${stampCls}">${esc(shortWit)}</span>${baseBadge}
               <span class="wit-folio">${esc(t.folioFmt(h.page_no) + chTag)}</span>
             </td>
             <td class="rdg-text">
-              ${badgeHtml}<span class="ctx">${fmtCtx(h.context_left)}</span>${midHtml}<span class="ctx">${fmtCtx(h.context_right)}</span>${bxHtml}
+              ${xpageBadge}${badgeHtml}<span class="ctx">${fmtCtx(h.context_left)}</span>${midHtml}<span class="ctx">${fmtCtx(h.context_right)}</span>${bxHtml}
             </td>
           </tr>`;
         });
       });
       html += `</tbody></table>`;
+      if (isMulti && missEds.length) {
+        const missList = missEds.map(ed => {
+          const shortWit = editionLabel(ed).replace(/本$/, '');
+          if (item.target_chapter && !editionHasChapter(ed.ed_id, item.target_chapter)) {
+            return t.missItemCh(shortWit, item.target_chapter);
+          }
+          return shortWit;
+        });
+        html += `<div class="app-miss-foot">${esc(t.missSummary(missList))}</div>`;
+      }
     }
     html += `</div>`;
   });
   document.getElementById('apparatusList').innerHTML = html;
   if (CUR) markActiveEntry(CUR.qi, CUR.focusKey);
+  updateComparisonNav();
 }
 
 // 当前右侧打开的内容：{ qi, picks: [{ edId, hi, hit, viewerId }], activeEd, focusKey }
@@ -2059,12 +3672,15 @@ function destroyViewers() {
   const caption = document.getElementById('stageCaption');
   delete caption.dataset.query;
   delete caption.dataset.count;
+  delete caption.dataset.idx;
+  delete caption.dataset.tot;
   updateStageCaption();
   VIEWERS.forEach(v => { try { v.destroy(); } catch (e) {} });
   VIEWERS = [];
   CUR = null;
   document.getElementById('windowsGrid').innerHTML = '';
   document.getElementById('winTabs').innerHTML = '';
+  updateComparisonNav();
 }
 
 function renderWinTabs() {
@@ -2108,8 +3724,16 @@ function openParallel(qi, pick) {
 
   destroyViewers();
   const grid = document.getElementById('windowsGrid');
-  const qShort = item.query.length > 30 ? item.query.slice(0, 30) + '…' : item.query;
-  Object.assign(document.getElementById('stageCaption').dataset, { query: qShort, count: picks.length });
+  const totGroups = (LAST_RESULTS && LAST_RESULTS.results) ? LAST_RESULTS.results.length : 1;
+  const rawTitle = (totGroups > 1 && item.group_title) ? item.group_title : item.query;
+  const qShort = rawTitle.length > 26 ? rawTitle.slice(0, 26) + '…' : rawTitle;
+  const chPrefix = (totGroups > 1 && item.group_chapter != null) ? `${I18N[LANG].chLabel(item.group_chapter)} · ` : '';
+  Object.assign(document.getElementById('stageCaption').dataset, {
+    query: chPrefix + qShort,
+    count: picks.length,
+    idx: qi + 1,
+    tot: totGroups
+  });
   updateStageCaption();
   CUR = { qi, picks, activeEd: pick ? pick.edId : picks[0].edId, focusKey };
   picks.forEach((p, i) => {
@@ -2117,6 +3741,7 @@ function openParallel(qi, pick) {
     p.viewerId = mountWin(grid, p.hit, i, { zoomClose });
   });
   setActiveWin(CUR.activeEd, !!pick);
+  updateComparisonNav();
 }
 
 // 点击结果行：保持诸本并观，原位聚焦并放大到所搜句段（再次点击可顺次切换跨栏/分段特写）
@@ -2225,14 +3850,54 @@ function openBookLeaf(edId, pno) {
   if (isMobile()) setMobileView('stage');
 }
 
-// 引用时每个底本取一处命中：当前正在看的那一句，用右侧窗口里打开的那一处
+function parseEdsParam(raw) {
+  const s = (raw || '').trim();
+  if (!s) return [];
+  if (s.toLowerCase() === 'all') return BUNDLE.editions.map(e => e.ed_id);
+  const out = [];
+  const add = id => { if (id && !out.includes(id)) out.push(id); };
+  s.split(',').map(x => x.trim()).filter(Boolean).forEach(tok => {
+    const rm = /^(\d+)-(\d+)$/.exec(tok);
+    if (rm) {
+      const a = parseInt(rm[1], 10), b = parseInt(rm[2], 10);
+      for (let i = Math.min(a, b); i <= Math.max(a, b); i++) {
+        if (BUNDLE.editions[i - 1]) add(BUNDLE.editions[i - 1].ed_id);
+      }
+      return;
+    }
+    if (/^\d+$/.test(tok)) {
+      const idx = parseInt(tok, 10) - 1;
+      if (BUNDLE.editions[idx]) add(BUNDLE.editions[idx].ed_id);
+      return;
+    }
+    if (BUNDLE.editions.some(e => e.ed_id === tok)) add(tok);
+  });
+  return out;
+}
+
+function openCiteModal() {
+  trackEvent('cite_open', {
+    groups: LAST_RESULTS ? LAST_RESULTS.results.length : 0,
+    editions_count: SELECTED_EDS.size,
+    lang: LANG
+  });
+  HLMCite.open(citeResults(), LANG);
+}
+
+// 引用时仅引用当前屏幕上正在查看的那一组多版本对比，并带上 hit 序号便于链接直达
 function citeResults() {
-  return LAST_RESULTS.results.map((item, qi) => {
-    if (!CUR || CUR.qi !== qi) return item;
+  if (!LAST_RESULTS || !LAST_RESULTS.results.length) return [];
+  const tot = LAST_RESULTS.results.length;
+  const baseEd = (BASE_ED && BASE_ED !== 'auto') ? BASE_ED : '';
+  if (CUR && CUR.qi >= 0 && LAST_RESULTS.results[CUR.qi]) {
+    const item = LAST_RESULTS.results[CUR.qi];
     const by = Object.assign({}, item.by_edition);
     CUR.picks.forEach(p => { if (by[p.edId] && by[p.edId][p.hi]) by[p.edId] = [by[p.edId][p.hi]]; });
-    return { query: item.query, by_edition: by };
-  });
+    return [{ query: item.query, hit_idx: CUR.qi + 1, total_groups: tot, base_ed: baseEd, by_edition: by }];
+  }
+  return LAST_RESULTS.results.map((item, qi) => ({
+    query: item.query, hit_idx: qi + 1, total_groups: tot, base_ed: baseEd, by_edition: item.by_edition
+  }));
 }
 
 function openCitedLeaf(atOrList) {
@@ -2283,8 +3948,8 @@ function computeHitRects(viewer, hit, edMeta) {
   const overviewRect = toVp(rx - padX, ry - padY, rw + padX * 2, rh + padY * 2);
 
   const activeBoxes = hit.hit_type === 'proximity'
-    ? hit.char_boxes.filter(b => b.p !== 0)
-    : hit.char_boxes;
+    ? hit.char_boxes.filter(b => b.p !== 0 && !b.wSkip)
+    : hit.char_boxes.filter(b => !b.wSkip);
   const srcBoxes = activeBoxes.length ? activeBoxes : hit.char_boxes;
 
   const segments = [];
@@ -2363,6 +4028,7 @@ function mountWin(grid, hit, idx, opts = {}) {
   win.innerHTML = `
     <div class="win-hud">
       <div class="win-label">
+        <button type="button" class="win-close" data-t="closeWin" onclick="event.stopPropagation(); closeEditionWin('${hit.ed_id}')">×</button>
         <span class="win-ed">${esc(editionLabel(ed))}</span>
         ${isAl ? `<span class="win-align-pill" data-tx="${isRange ? 'rangeHud' : 'alignHud'}" data-t="legAlignedFull"></span>` : ''}
         <span class="win-banxin">${hit.banxin ? esc(hit.banxin) : ''}</span>
@@ -2421,7 +4087,7 @@ function mountWin(grid, hit, idx, opts = {}) {
     viewer._meta.pendingZoomClose = false;
     if (!h0) return;
     (h0.char_boxes || []).forEach(cb => {
-      if (h0.hit_type === 'proximity' && cb.p === 0) return;
+      if ((h0.hit_type === 'proximity' && cb.p === 0) || cb.wSkip) return;
       const [x, y, w, h] = cb.xywh;
       const el = document.createElement('div');
       if (h0.hit_type === 'proximity') {
@@ -2475,9 +4141,15 @@ function clipWin(id) {
       vpRect = [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)];
     }
   } catch (e) {}
-  const mid = ed.mid || m.ed_id;
+  const mid = ed.pub_id || ed.mid || m.ed_id;
   const citeKey = `${mid}-p${String(pno).padStart(4, '0')}`;
   const imgUrl = `${BUNDLE.cos_base}/images/${m.ed_id}/page_${String(pno).padStart(4, '0')}.jpg`;
+  trackEvent('clip_open', {
+    ed: m.ed_id,
+    page: pno,
+    hit_type: (m.currentHit && m.currentHit.hit_type) || 'browse',
+    lang: LANG
+  });
   HLMClip.open({
     ed_id: m.ed_id,
     short_name: editionLabel(ed),
@@ -2562,30 +4234,43 @@ function jumpLeaf(id, edId, target) {
   v.open({ type: 'image', url: `${BUNDLE.cos_base}/images/${edId}/page_${String(pno).padStart(4, '0')}.jpg`, buildPyramid: false });
 }
 
-// 导出符合 W3C / IIIF v3 国际标准的 Web Annotation JSON-LD！
+// 导出符合 W3C Web Annotation Data Model 与 IIIF Presentation API 3.0 的 JSON-LD
 function exportWebAnnotation() {
   if (!LAST_RESULTS) return;
+  trackEvent('export_w3c', { groups: LAST_RESULTS.results.length, editions_count: SELECTED_EDS.size, lang: LANG });
+  const baseUri = (BUNDLE.public_iiif_base || 'https://oushiei120.github.io/hongloumeng-iiif-demo/guji').replace(/\/$/, '');
   const items = [];
   LAST_RESULTS.results.forEach((qItem, qi) => {
     Object.values(qItem.by_edition).forEach(arr => {
       arr.forEach((h, hi) => {
         const [x, y, w, hgt] = h.region_xywh;
         const isAl = h.hit_type === 'aligned';
+        const edMeta = BUNDLE.editions.find(e => e.ed_id === h.ed_id) || {};
         items.push({
-          id: `urn:hlm-pilot:anno:${qi + 1}:${h.ed_id}:p${h.page_no}:${hi + 1}`,
+          id: `${baseUri}/annotations/search/g${qi + 1}-${h.ed_id}-p${h.page_no}-${hi + 1}`,
           type: "Annotation",
           motivation: isAl ? "linking" : "highlighting",
           body: [
             { type: "TextualBody", value: h.matched_text, language: "zh-Hant", purpose: "transcribing" },
             {
               type: "TextualBody",
-              value: isAl ? `Query: ${qItem.query} (Inferred corresponding leaf via ${h.via_zh_name} p.${h.via_page} context anchor)` : `Query: ${qItem.query}`,
+              value: isAl ? `Query: ${qItem.query} (Aligned via ${h.via_zh_name} p.${h.via_page} context anchor)` : `Query: ${qItem.query}`,
+              language: "en",
               purpose: "commenting"
             }
           ],
           target: {
             source: h.canvas_id,
-            partOf: { id: h.manifest_url, type: "Manifest", label: { zh: [h.zh_name], ja: [h.ja_name] } },
+            partOf: {
+              id: h.manifest_url,
+              type: "Manifest",
+              label: {
+                "zh-Hans": [edMeta.zh_name || h.zh_name],
+                "zh-Hant": [edMeta.zh_hant_name || h.zh_name],
+                "ja": [edMeta.ja_name || h.ja_name],
+                "en": [edMeta.en_name || h.ed_id]
+              }
+            },
             selector: { type: "FragmentSelector", conformsTo: "http://www.w3.org/TR/media-frags/", value: `xywh=pixel:${x},${y},${w},${hgt}` }
           }
         });
@@ -2593,8 +4278,11 @@ function exportWebAnnotation() {
     });
   });
   const annoPage = {
-    "@context": "http://iiif.io/api/presentation/3/context.json",
-    id: "urn:hlm-pilot:annotation-page:search-export",
+    "@context": [
+      "http://www.w3.org/ns/anno.jsonld",
+      "http://iiif.io/api/presentation/3/context.json"
+    ],
+    id: `${baseUri}/annotations/search-export.jsonld`,
     type: "AnnotationPage",
     items
   };
@@ -2607,7 +4295,8 @@ function exportWebAnnotation() {
 
 function exportCSV() {
   if (!LAST_RESULTS) return;
-  const rows = [['Query', 'Edition', 'Material_ID', 'Match_Mode', 'Leaf_Page', 'Banxin_Folio', 'Score', 'Context_Before', 'Matched_Transcription', 'Context_After', 'IIIF_Canvas_Target']];
+  trackEvent('export_csv', { groups: LAST_RESULTS.results.length, editions_count: SELECTED_EDS.size, lang: LANG });
+  const rows = [['Query', 'Edition', 'Edition_ID', 'Match_Mode', 'Facsimile_Page', 'Banxin_OCR_Raw', 'Score', 'Context_Before', 'Matched_Transcription', 'Context_After', 'IIIF_Canvas_Target']];
   LAST_RESULTS.results.forEach(qItem => {
     Object.values(qItem.by_edition).forEach(arr => {
       arr.forEach(h => {

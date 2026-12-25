@@ -40,6 +40,38 @@
       approx: '近似匹配',
       noHitTip: '当前页无命中标框，默认按「当前视窗」裁切。',
     },
+    'zh-Hant': {
+      title: '單本引證切片',
+      scope: '裁切範圍',
+      s_medium: '適中',
+      s_tight: '緊湊',
+      s_viewport: '目前視窗',
+      s_full: '整葉',
+      style: '標框樣式',
+      b_char: '單字細框',
+      b_region: '句段外框',
+      b_wash: '淺紅底高亮',
+      b_none: '無框純原圖',
+      caption: '學術題籤',
+      capOn: '顯示',
+      capOff: '隱藏',
+      copyImg: '複製圖片',
+      copiedImg: '已複製圖片',
+      copyImgFail: '目前環境不支援直接複製圖片，請點「下載 PNG」',
+      download: '下載 PNG',
+      copyQuote: '複製引文',
+      copiedQuote: '已複製引文',
+      close: '關閉',
+      loading: '正在載入原葉影像…',
+      loadFail: '原葉影像載入失敗，請重試或檢查影像來源。',
+      tainted: '目前影像來源跨網域限制了畫布匯出，請改用同源影像或檢查 CORS 設定。',
+      ch: n => `第${n}回`,
+      pg: n => `影印 p.${n}`,
+      aligned: '推定對應',
+      range: '推算區間',
+      approx: '近似比對',
+      noHitTip: '目前頁面無命中標框，預設按「目前視窗」裁切。',
+    },
     ja: {
       title: '単本引用切り抜き',
       scope: '切り抜き範囲',
@@ -71,6 +103,38 @@
       range: '推定範囲',
       approx: '近似一致',
       noHitTip: 'この葉に一致枠がないため、「表示範囲」で切り抜きます。',
+    },
+    en: {
+      title: 'Facsimile Leaf Clip',
+      scope: 'Crop Scope',
+      s_medium: 'Medium',
+      s_tight: 'Tight',
+      s_viewport: 'Current View',
+      s_full: 'Full Leaf',
+      style: 'Box Style',
+      b_char: 'Char Boxes',
+      b_region: 'Passage Box',
+      b_wash: 'Soft Wash',
+      b_none: 'Clean Image',
+      caption: 'Caption Bar',
+      capOn: 'Show',
+      capOff: 'Hide',
+      copyImg: 'Copy Image',
+      copiedImg: 'Image Copied',
+      copyImgFail: 'Direct image copy is unavailable here. Click "Download PNG" instead.',
+      download: 'Download PNG',
+      copyQuote: 'Copy Citation',
+      copiedQuote: 'Citation Copied',
+      close: 'Close',
+      loading: 'Loading facsimile leaf…',
+      loadFail: 'Failed to load the facsimile image. Please retry.',
+      tainted: 'Canvas export is blocked by cross-origin (CORS) restrictions.',
+      ch: n => `Ch. ${n}`,
+      pg: n => `p.${n}`,
+      aligned: 'aligned fallback',
+      range: 'est. range',
+      approx: 'approx. match',
+      noHitTip: 'No highlight boxes on this leaf; defaulting to "Current View".',
     },
   };
 
@@ -490,7 +554,11 @@
       } else if (curSpec.hit && typeof curSpec.hit.score === 'number' && curSpec.hit.score < 0.8 && curSpec.hit.hit_type !== 'proximity') {
         tags.push(t.approx);
       }
-      const leftText = `《${curSpec.short_name}》 · ${tags.join(' · ')}`;
+      const leftText = curLang === 'en'
+        ? `${curSpec.short_name} · ${tags.join(' · ')}`
+        : curLang === 'ja'
+        ? `『${curSpec.short_name}』 · ${tags.join(' · ')}`
+        : `《${curSpec.short_name}》 · ${tags.join(' · ')}`;
 
       const serifFont = '"Source Han Serif SC", "Songti SC", "Hiragino Mincho ProN", serif';
       const monoFont = '"SF Mono", ui-monospace, Menlo, monospace';
@@ -531,11 +599,16 @@
     if (spec.chapter) parts.push(t.ch(spec.chapter));
     parts.push(t.pg(spec.page_no));
     const key = spec.cite_key || `${spec.material_id || spec.ed_id}-p${String(spec.page_no).padStart(4, '0')}`;
-    const txt = spec.hit && spec.hit.matched_text ? `：「${spec.hit.matched_text}」` : '';
-    const note = spec.hit && spec.hit.hit_type === 'aligned'
-      ? `（${spec.hit.align_precision === 'range' ? t.range : t.aligned}）`
+    const isEn = curLang === 'en';
+    const txt = spec.hit && spec.hit.matched_text
+      ? (isEn ? `: "${spec.hit.matched_text}"` : `：「${spec.hit.matched_text}」`)
       : '';
-    return `${spec.short_name} ${parts.join(' ')}（${key}）${note}${txt}`;
+    const note = spec.hit && spec.hit.hit_type === 'aligned'
+      ? (isEn ? ` (${spec.hit.align_precision === 'range' ? t.range : t.aligned})` : `（${spec.hit.align_precision === 'range' ? t.range : t.aligned}）`)
+      : '';
+    return isEn
+      ? `${spec.short_name}, ${parts.join(', ')} (${key})${note}${txt}`
+      : `${spec.short_name} ${parts.join(' ')}（${key}）${note}${txt}`;
   }
 
   function flashBtn(btn, doneText, origText) {

@@ -3,10 +3,10 @@
 
   const I18N = {
     zh: {
-      modalTitle: '版本书志详情 · 十二种早期版本总谱',
+      modalTitle: '版本书志详情 · 九部核心版本（附三种参考）',
       close: '关闭',
-      originalSec: '一、原抄本 / 原刻本本体书志',
-      localSec: '二、本库所据数字化影印底本（与本体区分著录）',
+      originalSec: '一、原抄本 / 原刻本本体书志（IFLA LRM: Item / Expression）',
+      localSec: '二、本系统数字化影印载体（IFLA LRM: Manifestation）',
       fRepo: '现存藏馆',
       fDate: '推算年代',
       fBasis: '断代依据与争议',
@@ -24,19 +24,49 @@
       statusSearchable: '可逐字检索',
       statusLocalOnly: '本地可阅原图',
       statusPending: '原刻待收集',
-      statusPublic: '公开示范已接入',
-      statusRefOnly: '书志参考（未公开）',
+      statusPublic: '已全本接入',
+      statusRefOnly: '参考书志（未入检）',
       briefSep: ' · ',
       noFacFile: '待收集（暂未入库原刻影印PDF）',
       briefPrefixRepo: '藏馆：',
       briefPrefixDate: '年代：',
       briefPrefixLine: '系统：',
     },
+    'zh-Hant': {
+      modalTitle: '版本書誌詳情 · 九部核心版本（附三種參考）',
+      close: '關閉',
+      originalSec: '一、原抄本 / 原刻本本體書誌（IFLA LRM: Item / Expression）',
+      localSec: '二、本系統數位化影印載體（IFLA LRM: Manifestation）',
+      fRepo: '現存藏館',
+      fDate: '推算年代',
+      fBasis: '斷代依據與爭議',
+      fExtant: '現存回數',
+      fInterp: '配補與殘損',
+      fLineage: '版本系統與親緣',
+      fProv: '流傳與遞藏',
+      fFormat: '版式與批語',
+      fFacs: '常見權威影印本',
+      fNotes: '學術註記與待核項',
+      fLocalFile: '本機檔案',
+      fPureRange: '純清代原葉區間',
+      fTotalPages: (n) => `PDF 共 ${n.toLocaleString()} 頁`,
+      manifestLink: 'IIIF v3 Manifest ↗',
+      statusSearchable: '可逐字檢索',
+      statusLocalOnly: '本機可閱原圖',
+      statusPending: '原刻待收集',
+      statusPublic: '已全本接入',
+      statusRefOnly: '參考書誌（未入檢）',
+      briefSep: ' · ',
+      noFacFile: '待收集（暫未入庫原刻影印PDF）',
+      briefPrefixRepo: '藏館：',
+      briefPrefixDate: '年代：',
+      briefPrefixLine: '系統：',
+    },
     ja: {
-      modalTitle: '版本書誌詳細 ・ 早期十二種版本一覧',
+      modalTitle: '版本書誌詳細 ・ 核心九種（附・参考三種）',
       close: '閉じる',
-      originalSec: '一、原鈔本・原刊本 本体の書誌',
-      localSec: '二、本庫所拠デジタル影印底本（本体と区別して著録）',
+      originalSec: '一、原鈔本・原刊本 本体の書誌（IFLA LRM: Item / Expression）',
+      localSec: '二、本システム影印デジタル表現（IFLA LRM: Manifestation）',
       fRepo: '所蔵機関',
       fDate: '成立・書写年代',
       fBasis: '年代比定の根拠と議論',
@@ -54,15 +84,50 @@
       statusSearchable: '全文単字検索可',
       statusLocalOnly: '原葉閲覧対応',
       statusPending: '原刻未収集',
-      statusPublic: '公開パイロット収録',
-      statusRefOnly: '書誌参照（非公開）',
+      statusPublic: '全本収録済',
+      statusRefOnly: '書誌参照（検索対象外）',
       briefSep: ' ・ ',
       noFacFile: '未収集（原刻影印PDF未収録）',
       briefPrefixRepo: '所蔵：',
       briefPrefixDate: '年代：',
       briefPrefixLine: '系統：',
+    },
+    en: {
+      modalTitle: 'Edition Bibliography · 9 Core Editions (+ 3 Reference)',
+      close: 'Close',
+      originalSec: 'I. Original Manuscript / Print Metadata (IFLA LRM: Item / Expression)',
+      localSec: 'II. Digitized Facsimile Manifestation (IFLA LRM: Manifestation)',
+      fRepo: 'Repository',
+      fDate: 'Estimated Date',
+      fBasis: 'Dating Basis & Debate',
+      fExtant: 'Extant Chapters',
+      fInterp: 'Supplied / Lost Leaves',
+      fLineage: 'Lineage & Affinity',
+      fProv: 'Provenance',
+      fFormat: 'Format & Commentary',
+      fFacs: 'Standard Facsimiles',
+      fNotes: 'Scholarly Notes',
+      fLocalFile: 'Local PDF',
+      fPureRange: 'Original Leaf Range',
+      fTotalPages: (n) => `${n.toLocaleString()} PDF pp.`,
+      manifestLink: 'IIIF v3 Manifest ↗',
+      statusSearchable: 'Full-text searchable',
+      statusLocalOnly: 'Local facsimile ready',
+      statusPending: 'Pending acquisition',
+      statusPublic: 'Full edition live',
+      statusRefOnly: 'Reference only',
+      briefSep: ' · ',
+      noFacFile: 'Pending acquisition (no facsimile PDF archived yet).',
+      briefPrefixRepo: 'Held: ',
+      briefPrefixDate: 'Date: ',
+      briefPrefixLine: 'Lineage: ',
     }
   };
+
+  function normLang(l) {
+    if (l === 'ja' || l === 'en' || l === 'zh-Hant') return l;
+    return 'zh';
+  }
 
   let DATA = null;
   let BY_ED = {};
@@ -193,14 +258,30 @@
     return (DATA && DATA.editions) || [];
   }
 
+  function pickField(ed, base, lang) {
+    if (lang === 'ja') return ed[base + '_ja'] || ed[base] || ed[base + '_zh'] || '';
+    if (lang === 'en') return ed[base + '_en'] || ed[base + '_zh_hant'] || ed[base] || ed[base + '_zh'] || '';
+    if (lang === 'zh-Hant') return ed[base + '_zh_hant'] || ed[base] || ed[base + '_zh'] || '';
+    return ed[base] || ed[base + '_zh'] || '';
+  }
+
   function briefHtml(edId, lang) {
     const ed = BY_ED[edId];
     if (!ed) return '';
-    const isJa = lang === 'ja';
-    const t = I18N[isJa ? 'ja' : 'zh'];
-    const repo = isJa ? (ed.repo_short_ja || ed.repository_ja) : (ed.repo_short_zh || ed.repository_zh);
-    const dt = isJa ? (ed.date_short_ja || ed.dated_period_ja) : (ed.date_short_zh || ed.dated_period);
-    const ln = isJa ? (ed.lineage_short_ja || ed.edition_lineage_ja) : (ed.lineage_short_zh || ed.edition_lineage);
+    const lng = normLang(lang);
+    const t = I18N[lng];
+    const repo = lng === 'ja' ? (ed.repo_short_ja || ed.repository_ja)
+      : lng === 'en' ? (ed.repo_short_en || ed.repository_en || ed.repository_zh)
+      : lng === 'zh-Hant' ? (ed.repo_short_zh_hant || ed.repo_short_zh || ed.repository_zh)
+      : (ed.repo_short_zh || ed.repository_zh);
+    const dt = lng === 'ja' ? (ed.date_short_ja || ed.dated_period_ja)
+      : lng === 'en' ? (ed.date_short_en || ed.dated_period_en || ed.dated_period)
+      : lng === 'zh-Hant' ? (ed.date_short_zh_hant || ed.date_short_zh || ed.dated_period)
+      : (ed.date_short_zh || ed.dated_period);
+    const ln = lng === 'ja' ? (ed.lineage_short_ja || ed.edition_lineage_ja)
+      : lng === 'en' ? (ed.lineage_short_en || ed.edition_lineage_en || ed.edition_lineage)
+      : lng === 'zh-Hant' ? (ed.lineage_short_zh_hant || ed.lineage_short_zh || ed.edition_lineage)
+      : (ed.lineage_short_zh || ed.edition_lineage);
     return `<div class="cat-bib">`
       + `<span>${esc(t.briefPrefixRepo + repo)}</span>`
       + `<span class="bib-sep">·</span><span>${esc(t.briefPrefixDate + dt)}</span>`
@@ -215,7 +296,7 @@
         : `<span class="hlm-ed-tag muted">${esc(t.statusRefOnly)}</span>`;
     }
     if (!ed.in_local_shelf) return `<span class="hlm-ed-tag muted">${esc(t.statusPending)}</span>`;
-    if (['jiaxu', 'jimao', 'gengchen', 'shuxu', 'zheng', 'qixu', 'menggao'].includes(ed.ed_id)) {
+    if (['jiaxu', 'jimao', 'gengchen', 'shuxu', 'zheng', 'qixu', 'menggao', 'jiachen', 'chengjia'].includes(ed.ed_id)) {
       return `<span class="hlm-ed-tag">${esc(t.statusSearchable)}</span>`;
     }
     return `<span class="hlm-ed-tag muted">${esc(t.statusLocalOnly)}</span>`;
@@ -223,8 +304,8 @@
 
   function renderModal() {
     if (!DATA || !DLG) return;
-    const isJa = LANG === 'ja';
-    const t = I18N[isJa ? 'ja' : 'zh'];
+    const lng = normLang(LANG);
+    const t = I18N[lng];
     const list = DATA.editions || [];
     const ed = BY_ED[CUR_ED] || list[0];
     if (!ed) return;
@@ -236,7 +317,11 @@
     const mode = CUR_OPTS.mode || 'local';
     const tabsEl = DLG.querySelector('.hlm-edinfo-tabs');
     tabsEl.innerHTML = list.map(item => {
-      const lbl = (isJa ? item.short_name_ja : item.short_name_zh).replace(/（.*?）/, '');
+      const rawLbl = lng === 'ja' ? item.short_name_ja
+        : lng === 'en' ? item.short_name_en
+        : lng === 'zh-Hant' ? (item.short_name_zh_hant || item.short_name_zh)
+        : item.short_name_zh;
+      const lbl = String(rawLbl || '').replace(/（.*?）/, '').replace(/ manuscript$/i, '');
       const muted = mode === 'public' ? !item.in_public_demo : !item.in_local_shelf;
       return `<button type="button" class="hlm-ed-tab ${item.ed_id === ed.ed_id ? 'active' : ''} ${muted ? 'is-muted' : ''}" data-ed="${esc(item.ed_id)}">`
         + `<span class="ed-num">${esc(item.id)}</span><span>${esc(lbl)}</span>`
@@ -254,35 +339,50 @@
       };
     });
 
-    const repo = isJa ? ed.repository_ja : ed.repository_zh;
-    const dt = isJa ? ed.dated_period_ja : ed.dated_period;
-    const basis = isJa ? ed.dating_basis_ja : ed.dating_basis;
-    const extant = isJa ? ed.chapters_extant_ja : ed.chapters_extant;
-    const interp = isJa ? ed.interpolated_chapters_ja : ed.interpolated_chapters;
-    const lineage = isJa ? ed.edition_lineage_ja : ed.edition_lineage;
-    const prov = isJa ? ed.provenance_summary_ja : ed.provenance_summary;
-    const fmt = isJa ? ed.physical_format_ja : ed.physical_format;
-    const facs = (isJa ? ed.reference_facsimiles_ja : ed.reference_facsimiles) || [];
-    const notes = isJa ? ed.scholarly_notes_ja : ed.scholarly_notes;
+    const repo = lng === 'ja' ? ed.repository_ja
+      : lng === 'en' ? (ed.repository_en || ed.repository_zh)
+      : lng === 'zh-Hant' ? (ed.repository_zh_hant || ed.repository_zh)
+      : ed.repository_zh;
+    const dt = pickField(ed, 'dated_period', lng);
+    const basis = pickField(ed, 'dating_basis', lng);
+    const extant = pickField(ed, 'chapters_extant', lng);
+    const interp = pickField(ed, 'interpolated_chapters', lng);
+    const lineage = pickField(ed, 'edition_lineage', lng);
+    const prov = pickField(ed, 'provenance_summary', lng);
+    const fmt = pickField(ed, 'physical_format', lng);
+    const facs = (lng === 'ja' ? ed.reference_facsimiles_ja
+      : lng === 'en' ? ed.reference_facsimiles_en
+      : lng === 'zh-Hant' ? ed.reference_facsimiles_zh_hant
+      : ed.reference_facsimiles) || ed.reference_facsimiles || [];
+    const notes = pickField(ed, 'scholarly_notes', lng);
     const fac = ed.local_facsimile || {};
-    const facNotes = (isJa ? fac.notes_ja : fac.notes_zh) || t.noFacFile;
+    const facNotes = (lng === 'ja' ? fac.notes_ja
+      : lng === 'en' ? fac.notes_en
+      : lng === 'zh-Hant' ? fac.notes_zh_hant
+      : fac.notes_zh) || fac.notes_zh || t.noFacFile;
+    const pureRange = (lng === 'en' ? fac.pure_range_en : lng === 'zh-Hant' ? fac.pure_range_zh_hant : fac.pure_range) || fac.pure_range || '';
+    const canon = lng === 'zh-Hant' ? (ed.canonical_title_zh_hant || ed.canonical_title) : ed.canonical_title;
     const manUrl = CUR_OPTS.manifestUrl || (CUR_OPTS.manifestByEd && CUR_OPTS.manifestByEd[ed.ed_id]) || '';
+    const edNote = lng === 'ja' ? DATA.editorial_note_ja
+      : lng === 'en' ? (DATA.editorial_note_en || DATA.editorial_note_zh)
+      : lng === 'zh-Hant' ? (DATA.editorial_note_zh_hant || DATA.editorial_note_zh)
+      : DATA.editorial_note_zh;
 
     const body = DLG.querySelector('.hlm-edinfo-body');
     body.innerHTML = `
       <div class="hlm-ed-head">
         <h3 class="hlm-ed-canon">
-          <span>${esc(ed.canonical_title)}</span>
-          <span class="hlm-ed-mid">${esc(ed.material_id)}</span>
+          <span>${esc(canon)}</span>
+          <span class="hlm-ed-mid">${esc(ed.pub_id || ed.id)}</span>
           ${statusTag(ed, t, mode)}
         </h3>
         <div class="hlm-ed-subnames">
-          中：${esc(ed.short_name_zh)} ｜ 日：${esc(ed.short_name_ja)} ｜ EN：${esc(ed.short_name_en)}
+          简：${esc(ed.short_name_zh)} ｜ 繁：${esc(ed.short_name_zh_hant || ed.short_name_zh)} ｜ 日：${esc(ed.short_name_ja)} ｜ EN：${esc(ed.short_name_en)}
         </div>
       </div>
       <div class="hlm-ed-sec"><span>${esc(t.originalSec)}</span></div>
       <dl class="hlm-ed-dl">
-        <dt>${esc(t.fRepo)}</dt><dd>${esc(repo)}${ed.repository_en ? ` <span style="color:#786f64">(${esc(ed.repository_en)})</span>` : ''}</dd>
+        <dt>${esc(t.fRepo)}</dt><dd>${esc(repo)}${lng !== 'en' && ed.repository_en ? ` <span style="color:#786f64">(${esc(ed.repository_en)})</span>` : ''}${Array.isArray(ed.providers) && ed.providers.length ? ' ' + ed.providers.map(p => `<a href="${esc(p.id)}" target="_blank" rel="noopener" style="font-size:11px;color:#8c261d;text-decoration:none;border:1px solid rgba(140,38,29,0.28);padding:0 5px;border-radius:3px;margin-left:4px;">Wikidata ↗</a>`).join('') : ''}</dd>
         <dt>${esc(t.fDate)}</dt><dd>${esc(dt)}</dd>
         <dt>${esc(t.fBasis)}</dt><dd>${esc(basis)}</dd>
         <dt>${esc(t.fExtant)}</dt><dd>${esc(extant)}</dd>
@@ -298,17 +398,17 @@
         <div>${esc(facNotes)}</div>
         <div class="hlm-ed-localmeta">
           ${fac.total_pages ? `<span>${esc(t.fTotalPages(fac.total_pages))}</span>` : ''}
-          ${fac.pure_range ? `<span>${esc(t.fPureRange)}: ${esc(fac.pure_range)}</span>` : ''}
-          ${fac.file ? `<span>${esc(t.fLocalFile)}: ${esc(fac.file)}</span>` : ''}
+          ${(fac.pure_range || '') ? `<span>${esc(t.fPureRange)}: ${esc(pureRange)}</span>` : ''}
           ${manUrl ? `<a href="${esc(manUrl)}" target="_blank" rel="noopener">${esc(t.manifestLink)}</a>` : ''}
+          <a href="./data/bibframe.jsonld" target="_blank" rel="noopener">BIBFRAME 2.0 ↗</a>
         </div>
       </div>
-      <p class="hlm-ed-foot">${esc(isJa ? DATA.editorial_note_ja : DATA.editorial_note_zh)}</p>
+      <p class="hlm-ed-foot">${esc(edNote)}</p>
     `;
   }
 
   async function open(edId, lang, opts) {
-    if (lang) LANG = lang === 'ja' ? 'ja' : 'zh';
+    if (lang) LANG = normLang(lang);
     CUR_ED = edId || 'jiaxu';
     CUR_OPTS = Object.assign({ edId: CUR_ED }, opts || {});
     ensureStyle();
@@ -328,7 +428,7 @@
   }
 
   function setLang(lang) {
-    LANG = lang === 'ja' ? 'ja' : 'zh';
+    LANG = normLang(lang);
     if (DLG && DLG.open) renderModal();
   }
 

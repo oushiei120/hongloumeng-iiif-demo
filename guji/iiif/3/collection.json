@@ -1,109 +1,226 @@
 {
   "@context": "http://iiif.io/api/presentation/3/context.json",
-  "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/collection.json",
+  "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/collection.json",
   "type": "Collection",
   "label": {
-    "zh-CN": [
-      "《红楼梦》清代脂评钞本善本影像集（Pilot Showcase IIIF v3）"
+    "zh-Hans": [
+      "《红楼梦》早期九部核心版本影印影像集（IIIF v3）"
+    ],
+    "zh-Hant": [
+      "《紅樓夢》早期九部核心版本影印影像集（IIIF v3）"
     ],
     "ja": [
-      "『紅樓夢』清代脂評古鈔本善本画像コレクション（先行公開パイロット版 IIIF v3）"
+      "『紅楼夢』早期九種核心版本影印画像コレクション（IIIF v3）"
+    ],
+    "en": [
+      "Nine Core Early Editions of Dream of the Red Chamber (IIIF v3)"
     ]
+  },
+  "summary": {
+    "zh-Hans": [
+      "收录甲戌、己卯、庚辰、舒序、郑藏、戚序（有正大字本）、杨藏·梦稿、甲辰及程甲本九部核心版本，共 12,630 页影印图像。"
+    ],
+    "zh-Hant": [
+      "收錄甲戌、己卯、庚辰、舒序、鄭藏、戚序（有正大字本）、楊藏·夢稿、甲辰及程甲本九部核心版本，共 12,630 頁影印圖像。"
+    ],
+    "ja": [
+      "甲戌・己卯・庚辰・舒序・鄭蔵・戚序（有正大字本）・楊蔵夢稿・甲辰・程甲の9種核心版本、計 12,630 画像を収録。"
+    ],
+    "en": [
+      "Includes 9 core early editions (12,630 digitized facsimile pages total) for scholarly collation."
+    ]
+  },
+  "rights": "http://rightsstatements.org/vocab/CNE/1.0/",
+  "requiredStatement": {
+    "label": {
+      "zh-Hans": [
+        "著录与使用说明"
+      ],
+      "zh-Hant": [
+        "著錄與使用說明"
+      ],
+      "ja": [
+        "書誌・利用条件注記"
+      ],
+      "en": [
+        "Attribution & Use Statement"
+      ]
+    },
+    "value": {
+      "zh-Hans": [
+        "清代古籍文本本体属公有领域。本清单所载数字化影印图像源自公开影印出版物（著作权状态未经逐页最终评估，RightsStatements.org: CNE/1.0），仅用于非营利古籍比勘与学术研究。引用时请同时注明原书藏馆与所据影印版次。"
+      ],
+      "zh-Hant": [
+        "清代古籍文本本體屬公有領域。本清單所載數位化影印圖像源自公開影印出版物（著作權狀態未經逐頁最終評估，RightsStatements.org: CNE/1.0），僅用於非營利古籍比勘與學術研究。引用時請同時註明原書藏館與所據影印版次。"
+      ],
+      "ja": [
+        "清代古籍テキスト自体はパブリックドメインに属します。本マニフェスト収載のデジタル影印画像は公開影印出版物由来のため（権利状態未評価 RightsStatements.org: CNE/1.0）、非営利の学術校勘・研究目的に限ってご利用ください。引用時は所蔵機関と影印版次を併記してください。"
+      ],
+      "en": [
+        "Underlying Qing-era texts are in the public domain. Digitized images derive from published facsimiles (Copyright Not Evaluated, RightsStatements.org: CNE/1.0) and are provided strictly for non-commercial scholarly collation. Cite both holding institution and facsimile edition."
+      ]
+    }
   },
   "items": [
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/jiaxu/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/jiaxu/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "甲戌本"
+        "zh-Hans": [
+          "001 甲戌本（489 页 / 16 回）"
+        ],
+        "zh-Hant": [
+          "001 甲戌本（489 頁 / 16 回）"
         ],
         "ja": [
-          "甲戌本（乾隆19年鈔本）"
+          "001 甲戌本（489 画像 / 16 回）"
+        ],
+        "en": [
+          "001 Jiaxu MS (489 pp. / 16 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/jimao/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/jimao/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "己卯本"
+        "zh-Hans": [
+          "002 己卯本（996 页 / 45 回）"
+        ],
+        "zh-Hant": [
+          "002 己卯本（996 頁 / 45 回）"
         ],
         "ja": [
-          "己卯本（怡親王府系鈔本）"
+          "002 己卯本（996 画像 / 45 回）"
+        ],
+        "en": [
+          "002 Jimao MS (996 pp. / 45 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/gengchen/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/gengchen/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "庚辰本"
+        "zh-Hans": [
+          "003 庚辰本（955 页 / 78 回）"
+        ],
+        "zh-Hant": [
+          "003 庚辰本（955 頁 / 78 回）"
         ],
         "ja": [
-          "庚辰本（北京大学図書館蔵本）"
+          "003 庚辰本（955 画像 / 78 回）"
+        ],
+        "en": [
+          "003 Gengchen MS (955 pp. / 78 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/shuxu/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/shuxu/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "舒序本"
+        "zh-Hans": [
+          "004 舒序本（1,242 页 / 40 回）"
+        ],
+        "zh-Hant": [
+          "004 舒序本（1,242 頁 / 40 回）"
         ],
         "ja": [
-          "舒序本（乾隆54年舒元煒序本）"
+          "004 舒序本（1,242 画像 / 40 回）"
+        ],
+        "en": [
+          "004 Shuxu MS (1,242 pp. / 40 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/zheng/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/zheng/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "郑藏本"
+        "zh-Hans": [
+          "005 郑藏本（62 页 / 2 回）"
+        ],
+        "zh-Hant": [
+          "005 鄭藏本（62 頁 / 2 回）"
         ],
         "ja": [
-          "鄭蔵本（鄭振鐸旧蔵残鈔本）"
+          "005 鄭蔵本（62 画像 / 2 回）"
+        ],
+        "en": [
+          "005 Zheng MS (62 pp. / 2 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/qixu/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/qixu/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "戚序本"
+        "zh-Hans": [
+          "006 戚序本（1,595 页 / 80 回）"
+        ],
+        "zh-Hant": [
+          "006 戚序本（1,595 頁 / 80 回）"
         ],
         "ja": [
-          "戚序本（有正書局大字本系）"
+          "006 戚序本（1,595 画像 / 80 回）"
+        ],
+        "en": [
+          "006 Qixu (Youzheng) (1,595 pp. / 80 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/menggao/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/menggao/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "杨藏本·梦稿本"
+        "zh-Hans": [
+          "007 杨藏本·梦稿本（1,364 页 / 120 回）"
+        ],
+        "zh-Hant": [
+          "007 楊藏本·夢稿本（1,364 頁 / 120 回）"
         ],
         "ja": [
-          "楊蔵本・夢稿本（百廿回鈔本）"
+          "007 楊蔵本・夢稿本（1,364 画像 / 120 回）"
+        ],
+        "en": [
+          "007 Menggao MS (1,364 pp. / 120 chs.)"
         ]
       }
     },
     {
-      "id": "https://oushiei120.github.io/hongloumeng-iiif-demo/guji/iiif/3/jiachen/manifest.json",
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/jiachen/manifest.json",
       "type": "Manifest",
       "label": {
-        "zh-CN": [
-          "甲辰本"
+        "zh-Hans": [
+          "008 甲辰本（2,693 页 / 80 回）"
+        ],
+        "zh-Hant": [
+          "008 甲辰本（2,693 頁 / 80 回）"
         ],
         "ja": [
-          "甲辰本（夢覚主人序本）"
+          "008 甲辰本（2,693 画像 / 80 回）"
+        ],
+        "en": [
+          "008 Jiachen MS (2,693 pp. / 80 chs.)"
+        ]
+      }
+    },
+    {
+      "id": "https://dhhongloumeng-1314383219.cos.ap-guangzhou.myqcloud.com/guji/iiif/3/chengjia/manifest.json",
+      "type": "Manifest",
+      "label": {
+        "zh-Hans": [
+          "009 程甲本（3,234 页 / 120 回）"
+        ],
+        "zh-Hant": [
+          "009 程甲本（3,234 頁 / 120 回）"
+        ],
+        "ja": [
+          "009 程甲本（3,234 画像 / 120 回）"
+        ],
+        "en": [
+          "009 Cheng A (1791) (3,234 pp. / 120 chs.)"
         ]
       }
     }
