@@ -48,16 +48,16 @@
     },
     "value": {
       "zh-Hans": [
-        "清代古籍文本本体属公有领域。本清单所载数字化影印图像源自公开影印出版物（著作权状态未经逐页最终评估，RightsStatements.org: CNE/1.0），仅用于非营利古籍比勘与学术研究。引用时请同时注明原书藏馆与所据影印版次。"
+        "清代古籍文本本体属公有领域。本清单所载数字化影印图像整理自网络公开流传影印本，著作权状态标记为 RightsStatements.org CNE/1.0（版权未评估）；本项目仅供非营利古籍比勘与学术研究，如涉权利异议请联系仓库撤除。引用时请同时注明原件藏馆与所据影印版次。"
       ],
       "zh-Hant": [
-        "清代古籍文本本體屬公有領域。本清單所載數位化影印圖像源自公開影印出版物（著作權狀態未經逐頁最終評估，RightsStatements.org: CNE/1.0），僅用於非營利古籍比勘與學術研究。引用時請同時註明原書藏館與所據影印版次。"
+        "清代古籍文本本體屬公有領域。本清單所載數位化影印圖像整理自網路公開流傳影印本，著作權狀態標記為 RightsStatements.org CNE/1.0（版權未評估）；本項目僅供非營利古籍比勘與學術研究，如涉權利異議請聯繫倉庫撤除。引用時請同時註明原件藏館與所據影印版次。"
       ],
       "ja": [
-        "清代古籍テキスト自体はパブリックドメインに属します。本マニフェスト収載のデジタル影印画像は公開影印出版物由来のため（権利状態未評価 RightsStatements.org: CNE/1.0）、非営利の学術校勘・研究目的に限ってご利用ください。引用時は所蔵機関と影印版次を併記してください。"
+        "清代古籍テキスト自体はパブリックドメインに属します。本マニフェスト収載画像は公開流通影印本由来であり RightsStatements.org CNE/1.0（著作権未評価）を付しています。非営利の学術校勘目的で提供しており、権利上の疑義がある場合はリポジトリへご連絡ください。"
       ],
       "en": [
-        "Underlying Qing-era texts are in the public domain. Digitized images derive from published facsimiles (Copyright Not Evaluated, RightsStatements.org: CNE/1.0) and are provided strictly for non-commercial scholarly collation. Cite both holding institution and facsimile edition."
+        "Underlying Qing texts are in the public domain. Digitized images derive from circulated facsimiles and carry RightsStatements.org CNE/1.0 (Copyright Not Evaluated). Provided for non-commercial scholarly collation; contact the repository for rights inquiries. Cite both original holding and facsimile edition."
       ]
     }
   },

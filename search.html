@@ -590,12 +590,18 @@
           <div class="preset-bar" id="presetBar"></div>
         </div>
         <div class="wit-block">
-          <div class="wit-head-row">
+          <div class="wit-head-row" style="flex-wrap:wrap;gap:6px;">
             <span class="field-label" data-tx="witLabel"></span>
-            <label class="base-select-wrap">
-              <span data-tx="baseLabel"></span>
-              <select id="baseEdSelect" class="base-select" onchange="onBaseEdChange(this.value)"></select>
-            </label>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
+              <label class="base-select-wrap">
+                <span data-tx="chFilterLabel"></span>
+                <select id="chFilterSelect" class="base-select" onchange="onChFilterChange(this.value)"></select>
+              </label>
+              <label class="base-select-wrap">
+                <span data-tx="baseLabel"></span>
+                <select id="baseEdSelect" class="base-select" onchange="onBaseEdChange(this.value)"></select>
+              </label>
+            </div>
           </div>
           <div class="witness-bar" id="witnessBar"></div>
         </div>
@@ -702,6 +708,11 @@ const I18N = {
     baseLabel: "基准：",
     baseAuto: "自动联合基准（推荐）",
     baseBadge: "基准",
+    chFilterLabel: "回次：",
+    chFilterAll: "全部回次",
+    chFilterOpt: (n) => `第${n}回`,
+    syncEstBadge: (shortName, p) => `推定·随${shortName} p.${p}`,
+    syncEstTip: (fullName, p) => `联动翻页 · 据${fullName} p.${p} 邻近段落推定`,
     xpageBadge: "跨页",
     wildcardInvalid: "通配检索请至少包含 1 个有效汉字（如 似?非? 或 病如*三分）。",
     syntaxRows: [
@@ -840,6 +851,11 @@ const I18N = {
     baseLabel: "基準：",
     baseAuto: "自動聯合基準（推薦）",
     baseBadge: "基準",
+    chFilterLabel: "回次：",
+    chFilterAll: "全部回次",
+    chFilterOpt: (n) => `第${n}回`,
+    syncEstBadge: (shortName, p) => `推定·隨${shortName} p.${p}`,
+    syncEstTip: (fullName, p) => `聯動翻頁 · 據${fullName} p.${p} 鄰近段落推定`,
     xpageBadge: "跨頁",
     wildcardInvalid: "通配檢索請至少包含 1 個有效漢字（如 似?非? 或 病如*三分）。",
     syntaxRows: [
@@ -976,6 +992,11 @@ const I18N = {
     baseLabel: "基準：",
     baseAuto: "自動統合基準（推奨）",
     baseBadge: "基準",
+    chFilterLabel: "回次：",
+    chFilterAll: "全回次",
+    chFilterOpt: (n) => `第${n}回`,
+    syncEstBadge: (shortName, p) => `推定・${shortName} p.${p}`,
+    syncEstTip: (fullName, p) => `連動送り・${fullName} p.${p} 近傍段落より推定`,
     xpageBadge: "跨葉",
     wildcardInvalid: "ワイルドカード検索は漢字を1字以上含めてください（例：似?非?、病如*三分）。",
     syntaxRows: [
@@ -1114,6 +1135,11 @@ const I18N = {
     baseLabel: "Base: ",
     baseAuto: "Auto-union base (recommended)",
     baseBadge: "Base",
+    chFilterLabel: "Ch.: ",
+    chFilterAll: "All Chs.",
+    chFilterOpt: (n) => `Ch. ${n}`,
+    syncEstBadge: (shortName, p) => `Est.→${shortName} p.${p}`,
+    syncEstTip: (fullName, p) => `Estimated sync from nearby segment of ${fullName} p.${p}`,
     xpageBadge: "Cross-leaf",
     wildcardInvalid: "Wildcard queries need at least 1 CJK character (e.g. 似?非? or 病如*三分).",
     syntaxRows: [
@@ -1263,6 +1289,7 @@ let PAGES_INDEX = {};
 let PAGE_BY_NO = {};
 let CHAPTER_STREAMS = {};
 let BASE_ED = 'auto';
+let CH_FILTER = 0;
 const BASE_PRIORITY = ['gengchen', 'qixu', 'shuxu', 'jimao', 'jiaxu', 'menggao', 'jiachen', 'chengjia', 'zheng'];
 const DEFAULT_UNSELECTED = new Set(['jiachen', 'chengjia']);
 const LOADED_TEXT_EDS = new Set();
@@ -1351,17 +1378,25 @@ async function ensureAlignShards(chapters) {
     if (ALIGN_INFLIGHT[ch]) return ALIGN_INFLIGHT[ch];
     const pad = String(ch).padStart(3, '0');
     ALIGN_INFLIGHT[ch] = fetch(`./data/align/ch_${pad}.json`)
-      .then(r => r.ok ? r.json() : { seg: {}, al: {} })
+      .then(r => {
+        if (r.status === 404) return { seg: {}, al: {} };
+        if (!r.ok) throw new Error('align shard ' + ch);
+        return r.json();
+      })
       .then(obj => {
         for (const [kp, segs] of Object.entries(obj.seg || {})) {
           const [eid, pstr] = kp.split(':');
           BUNDLE.segments[eid] = BUNDLE.segments[eid] || {};
-          BUNDLE.segments[eid][pstr] = segs;
+          const prev = BUNDLE.segments[eid][pstr] || [];
+          const byIdx = new Map();
+          prev.forEach(s => byIdx.set(s[0], s));
+          (segs || []).forEach(s => byIdx.set(s[0], s));
+          BUNDLE.segments[eid][pstr] = [...byIdx.values()].sort((a, b) => a[0] - b[0]);
         }
         Object.assign(BUNDLE.alignments, obj.al || {});
         LOADED_ALIGN_CHS.add(ch);
       })
-      .catch(() => { LOADED_ALIGN_CHS.add(ch); })
+      .catch(() => {})
       .finally(() => { delete ALIGN_INFLIGHT[ch]; });
     return ALIGN_INFLIGHT[ch];
   }));
@@ -1383,7 +1418,11 @@ async function ensureBoxShards(edChPairs) {
     if (BOX_INFLIGHT[key]) return BOX_INFLIGHT[key];
     const pad = String(ch).padStart(3, '0');
     BOX_INFLIGHT[key] = fetch(`./data/boxes/${eid}/ch_${pad}.json`)
-      .then(r => r.ok ? r.json() : {})
+      .then(r => {
+        if (r.status === 404) return {};
+        if (!r.ok) throw new Error('box shard ' + key);
+        return r.json();
+      })
       .then(bdict => {
         for (const [pstr, flat] of Object.entries(bdict || {})) {
           const ent = PAGE_BY_NO[`${eid}:${pstr}`];
@@ -1391,7 +1430,7 @@ async function ensureBoxShards(edChPairs) {
         }
         LOADED_BOX_KEYS.add(key);
       })
-      .catch(() => { LOADED_BOX_KEYS.add(key); })
+      .catch(() => {})
       .finally(() => { delete BOX_INFLIGHT[key]; });
     return BOX_INFLIGHT[key];
   }));
@@ -2110,6 +2149,7 @@ function searchInEdition(edId, query, maxHits = 24, normExcludes = []) {
   if (qLen <= 5) {
     const qClean = query.replace(PUNCT_RE, '');
     for (const st of streams) {
+      if (CH_FILTER > 0 && !chaptersCompatible(st.ch, CH_FILTER)) continue;
       let pos = 0;
       while (true) {
         const f = st.norm.indexOf(qNorm, pos);
@@ -2146,19 +2186,36 @@ function searchInEdition(edId, query, maxHits = 24, normExcludes = []) {
 
   const scored = [];
   for (let idx = 0; idx < pages.length; idx++) {
-    let hitCnt = 0;
     const pg = pages[idx];
+    if (CH_FILTER > 0) {
+      const pChs = pageChs(edId, pg.pno).filter(c => c > 0);
+      if (!pChs.some(c => chaptersCompatible(c, CH_FILTER))) continue;
+    }
+    let hitCnt = 0;
     qBigrams.forEach(bg => { if (pg.bigrams.has(bg)) hitCnt++; });
     if (hitCnt > 0) scored.push([hitCnt, idx]);
   }
   scored.sort((a, b) => b[0] - a[0]);
 
   const cands = [];
+  const chRows = (BUNDLE && BUNDLE.chapters && BUNDLE.chapters[edId]) || [];
   for (const [, idx] of scored.slice(0, 18)) {
     const pg = pages[idx];
-    const nxt = (idx + 1 < pages.length && pages[idx + 1].pno === pg.pno + 1) ? pages[idx + 1] : null;
-    const combNorm = pg.norm + (nxt ? nxt.norm.slice(0, 75) : '');
-    const combOrig = pg.orig + (nxt ? nxt.orig.slice(0, 75) : '');
+    const rawNxt = (idx + 1 < pages.length && pages[idx + 1].pno === pg.pno + 1) ? pages[idx + 1] : null;
+    // 严格限制同回内拼接下一页，防止把上一回结尾与下一回回目拼成跨回假命中
+    let nxt = null;
+    let nxtLimit = 75;
+    if (rawNxt) {
+      const pgCh = getChapter(edId, pg.pno, Math.max(0, pg.norm.length - 1));
+      const nxtCh0 = getChapter(edId, rawNxt.pno, 0);
+      if (pgCh > 0 && chaptersCompatible(pgCh, nxtCh0)) {
+        nxt = rawNxt;
+        const row = chRows.find(r => r[0] === pgCh);
+        if (row && row[3] === nxt.pno) nxtLimit = Math.min(75, Math.max(0, row[4] + 1));
+      }
+    }
+    const combNorm = pg.norm + (nxt && nxtLimit > 0 ? nxt.norm.slice(0, nxtLimit) : '');
+    const combOrig = pg.orig + (nxt && nxtLimit > 0 ? nxt.orig.slice(0, nxtLimit) : '');
 
     const win = Math.min(combNorm.length, Math.max(qLen + 10, Math.floor(qLen * 1.38)));
     const step = Math.max(1, Math.floor(qLen / 5));
@@ -2246,6 +2303,7 @@ function searchWildcardInEdition(edId, branch, maxHits = 24, normExcludes = []) 
 
   const allCands = [];
   for (const st of streams) {
+    if (CH_FILTER > 0 && !chaptersCompatible(st.ch, CH_FILTER)) continue;
     re.lastIndex = 0;
     const used = [];
     let m;
@@ -2302,6 +2360,7 @@ function searchProximityInEdition(edId, term1, term2, maxDist = 20, maxHits = 24
 
   const allCands = [];
   for (const st of streams) {
+    if (CH_FILTER > 0 && !chaptersCompatible(st.ch, CH_FILTER)) continue;
     const occ1 = findTermSpans(st.norm, term1);
     const occ2 = findTermSpans(st.norm, term2);
     if (!occ1.length || !occ2.length) continue;
@@ -2882,6 +2941,27 @@ function renderBaseSelect() {
   sel.value = BASE_ED;
 }
 
+function renderChFilter() {
+  const sel = document.getElementById('chFilterSelect');
+  if (!sel) return;
+  const t = I18N[LANG];
+  const opts = [`<option value="0">${esc(t.chFilterAll)}</option>`];
+  for (let c = 1; c <= 120; c++) {
+    opts.push(`<option value="${c}">${esc(t.chFilterOpt(c))}</option>`);
+  }
+  sel.innerHTML = opts.join('');
+  sel.value = String(CH_FILTER || 0);
+}
+
+function onChFilterChange(val) {
+  const n = parseInt(val || '0', 10);
+  CH_FILTER = (Number.isFinite(n) && n >= 1 && n <= 120) ? n : 0;
+  syncUrl();
+  if (BUNDLE && document.getElementById('queryInput').value.trim()) {
+    executeBatchSearch(true);
+  }
+}
+
 function onBaseEdChange(val) {
   BASE_ED = val || 'auto';
   if (BASE_ED !== 'auto' && BUNDLE && !SELECTED_EDS.has(BASE_ED)) {
@@ -2909,6 +2989,7 @@ function applyLangUI() {
   if (synBtn) synBtn.textContent = SYNTAX_OPEN ? t.syntaxToggleOpen : t.syntaxToggle;
   renderSyntaxDrawer();
   renderBaseSelect();
+  renderChFilter();
   document.getElementById('queryInput').placeholder = t.placeholder;
   document.getElementById('proxTermInput').placeholder = t.proxPlaceholder;
   document.getElementById('boxBtn').textContent = SHOW_BOXES ? t.boxOn : t.boxOff;
@@ -2967,10 +3048,11 @@ function syncUrl() {
       p.set('hit', String(CUR.qi + 1));
     }
     if (BASE_ED && BASE_ED !== 'auto') p.set('base', BASE_ED);
+    if (CH_FILTER > 0) p.set('ch', String(CH_FILTER));
     p.set('lang', LANG);
     history.replaceState(null, '', location.pathname + '?' + p.toString());
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: 'syncSearchUrl', q, t2, dist, lang: LANG }, '*');
+      window.parent.postMessage({ type: 'syncSearchUrl', q, t2, dist, ch: CH_FILTER > 0 ? String(CH_FILTER) : '', lang: LANG }, '*');
     }
   } catch (e) {}
 }
@@ -3080,6 +3162,7 @@ function clearWinSyncState(win) {
   delete win.dataset.syncEd;
   delete win.dataset.syncPno;
   delete win.dataset.syncCh;
+  delete win.dataset.syncEst;
 }
 
 function editionShort(ed) {
@@ -3103,11 +3186,13 @@ function renderWinSyncPill(win, state, payload = {}) {
     const srcEd = BUNDLE && BUNDLE.editions.find(e => e.ed_id === payload.edId);
     const srcShort = srcEd ? editionShort(srcEd) : (payload.edId || '');
     const srcFull = srcEd ? editionLabel(srcEd) : (payload.edId || '');
-    text = t.syncBadge(srcShort, payload.pno);
-    tip = t.syncBadgeTip(srcFull, payload.pno);
+    const isEst = Boolean(payload.estimated);
+    text = isEst ? t.syncEstBadge(srcShort, payload.pno) : t.syncBadge(srcShort, payload.pno);
+    tip = isEst ? t.syncEstTip(srcFull, payload.pno) : t.syncBadgeTip(srcFull, payload.pno);
     win.dataset.syncState = 'ok';
     win.dataset.syncEd = payload.edId || '';
     win.dataset.syncPno = String(payload.pno || '');
+    win.dataset.syncEst = isEst ? '1' : '';
     delete win.dataset.syncCh;
   } else if (state === 'missCh') {
     text = t.syncMissCh(payload.ch);
@@ -3117,6 +3202,7 @@ function renderWinSyncPill(win, state, payload = {}) {
     win.dataset.syncCh = String(payload.ch || '');
     delete win.dataset.syncEd;
     delete win.dataset.syncPno;
+    delete win.dataset.syncEst;
   } else if (state === 'missPage') {
     text = t.syncMissPage;
     tip = text;
@@ -3125,6 +3211,7 @@ function renderWinSyncPill(win, state, payload = {}) {
     delete win.dataset.syncEd;
     delete win.dataset.syncPno;
     delete win.dataset.syncCh;
+    delete win.dataset.syncEst;
   } else {
     return;
   }
@@ -3144,7 +3231,7 @@ function renderWinSyncPill(win, state, payload = {}) {
 function refreshWinSyncPillLang(win) {
   const st = win && win.dataset.syncState;
   if (!st) return;
-  if (st === 'ok') renderWinSyncPill(win, 'ok', { edId: win.dataset.syncEd, pno: Number(win.dataset.syncPno) });
+  if (st === 'ok') renderWinSyncPill(win, 'ok', { edId: win.dataset.syncEd, pno: Number(win.dataset.syncPno), estimated: win.dataset.syncEst === '1' });
   else if (st === 'missCh') renderWinSyncPill(win, 'missCh', { ch: Number(win.dataset.syncCh) });
   else if (st === 'missPage') renderWinSyncPill(win, 'missPage');
 }
@@ -3283,6 +3370,10 @@ async function boot() {
   const baseParam = (qs.get('base') || '').trim();
   if (baseParam && BUNDLE.editions.some(e => e.ed_id === baseParam)) {
     BASE_ED = baseParam;
+  }
+  const chParam = parseInt(qs.get('ch') || '0', 10);
+  if (Number.isFinite(chParam) && chParam >= 1 && chParam <= 120) {
+    CH_FILTER = chParam;
   }
 
   BUNDLE.editions.forEach(ed => {
@@ -3641,8 +3732,9 @@ async function executeBatchSearch(initial, targetHitIdx) {
       else direct_hits++;
     })));
     trackEvent('search', {
-      query: rawCombined.slice(0, 40),
+      query_len: rawCombined.length,
       query_mode,
+      ch_filter: CH_FILTER > 0 ? CH_FILTER : 0,
       groups: results.length,
       direct_hits,
       aligned_hits,
@@ -4041,13 +4133,35 @@ function parseEdsParam(raw) {
   return out;
 }
 
+function currentViewCiteResults() {
+  if (!VIEWERS.length) return { viewResults: [], flipped: false };
+  const by = {};
+  let flipped = false;
+  VIEWERS.forEach(v => {
+    const m = v._meta;
+    if (!m || !m.ed_id) return;
+    const win = m.win;
+    if (win && win.dataset && win.dataset.syncState === 'missCh') return;
+    const pno = Number(m.currentPageNo);
+    if (!Number.isFinite(pno) || pno < 1) return;
+    if (!m.currentHit || Number(m.currentHit.page_no) !== pno) flipped = true;
+    const hit = m.currentHit && Number(m.currentHit.page_no) === pno
+      ? m.currentHit
+      : { ed_id: m.ed_id, page_no: pno, region_xywh: null, matched_text: '', hit_type: 'manual' };
+    by[m.ed_id] = [hit];
+  });
+  const viewResults = Object.keys(by).length ? [{ query: '', by_edition: by }] : [];
+  return { viewResults, flipped };
+}
+
 function openCiteModal() {
   trackEvent('cite_open', {
     groups: LAST_RESULTS ? LAST_RESULTS.results.length : 0,
     editions_count: SELECTED_EDS.size,
     lang: LANG
   });
-  HLMCite.open(citeResults(), LANG);
+  const vc = currentViewCiteResults();
+  HLMCite.open(citeResults(), LANG, vc);
 }
 
 // 引用时仅引用当前屏幕上正在查看的那一组多版本对比，并带上 hit 序号便于链接直达
@@ -4078,7 +4192,8 @@ function openCitedLeaf(atOrList) {
       canvas_w: pg.w || ed.sample_w, canvas_h: pg.h || ed.sample_h,
       img_url: `${BUNDLE.cos_base}/images/${ed.ed_id}/page_${String(item.page).padStart(4, '0')}.jpg`,
       manifest_url: ed.manifest_url,
-      char_boxes: [{ c: '', xywh: item.xywh, v: false }], region_xywh: item.xywh
+      char_boxes: item.xywh ? [{ c: '', xywh: item.xywh, v: false }] : [],
+      region_xywh: item.xywh || null
     };
     picks.push({ edId: item.ed, hi: 0, hit });
   });
@@ -4369,7 +4484,11 @@ function stepLeaf(id, edId, d) {
 
 function resolveAlignedPageForSync(srcEd, srcPno, leaderChs, dstEd) {
   const primaryCh = leaderChs.length ? leaderChs[0] : 0;
-  if (primaryCh > 0 && !leaderChs.some(c => editionHasChapter(dstEd, c))) {
+  // 无回号页（空白、插图或序目未归回页）不借用邻页，避免受加载历史影响发生错误跟跳
+  if (primaryCh <= 0) {
+    return { status: 'unaligned' };
+  }
+  if (!leaderChs.some(c => editionHasChapter(dstEd, c))) {
     return { status: 'missing_ch', ch: primaryCh };
   }
   const srcSegMap = (BUNDLE && BUNDLE.segments && BUNDLE.segments[srcEd]) || {};
@@ -4379,7 +4498,7 @@ function resolveAlignedPageForSync(srcEd, srcPno, leaderChs, dstEd) {
     const np = srcPno + delta;
     if (np < 1) continue;
     const nChs = pageChs(srcEd, np).filter(c => c > 0);
-    if (!leaderChs.length || nChs.some(c => leaderChs.some(lc => chaptersCompatible(c, lc)))) {
+    if (nChs.some(c => leaderChs.some(lc => chaptersCompatible(c, lc)))) {
       probePages.push(np);
     }
   }
@@ -4392,20 +4511,21 @@ function resolveAlignedPageForSync(srcEd, srcPno, leaderChs, dstEd) {
       const val = alMap[`${srcEd}:${p}:${segIdx}:${dstEd}`];
       if (!val) continue;
       const dstPage = val[0];
+      const sharedNgrams = Number(val[4] || 0);
       const conf = Number(val[5] || 0);
       if (!Number.isFinite(dstPage) || dstPage < 1) continue;
-      if (leaderChs.length) {
-        const dstChs = pageChs(dstEd, dstPage).filter(c => c > 0);
-        if (dstChs.length && !dstChs.some(dc => leaderChs.some(lc => chaptersCompatible(dc, lc)))) {
-          continue;
-        }
+      const dstChs = pageChs(dstEd, dstPage).filter(c => c > 0);
+      if (dstChs.length && !dstChs.some(dc => leaderChs.some(lc => chaptersCompatible(dc, lc)))) {
+        continue;
       }
-      cands.push({ segIdx, page: dstPage, conf });
+      cands.push({ segIdx, page: dstPage, sharedNgrams, conf });
     }
     if (cands.length) {
-      const hi = cands.filter(c => c.conf >= 0.35);
-      const chosen = hi.length ? hi[0] : cands.reduce((a, b) => b.conf > a.conf ? b : a);
-      return { status: 'ok', page: chosen.page, conf: chosen.conf, viaPage: p };
+      // 优先选取本页最早的非插补对齐段（shared_ngrams > 0），否则回退至最早可用段并标示推定
+      const direct = cands.filter(c => c.sharedNgrams > 0);
+      const chosen = direct.length ? direct[0] : cands[0];
+      const estimated = (p !== srcPno) || (chosen.sharedNgrams <= 0);
+      return { status: 'ok', page: chosen.page, conf: chosen.conf, viaPage: p, estimated };
     }
   }
   return { status: 'unaligned' };
@@ -4426,10 +4546,11 @@ async function syncFollowers(leaderEdId, leaderPno) {
     if (res.status === 'missing_ch') {
       renderWinSyncPill(fwin, 'missCh', { ch: res.ch });
     } else if (res.status === 'ok') {
+      const syncPayload = { edId: leaderEdId, pno: leaderPno, estimated: res.estimated };
       if (fv._meta.currentPageNo === res.page) {
-        renderWinSyncPill(fwin, 'ok', { edId: leaderEdId, pno: leaderPno });
+        renderWinSyncPill(fwin, 'ok', syncPayload);
       } else {
-        jumpLeaf(fv.id, dstEd, res.page, { silentSync: true, syncFrom: { edId: leaderEdId, pno: leaderPno } });
+        jumpLeaf(fv.id, dstEd, res.page, { silentSync: true, syncFrom: syncPayload });
       }
     } else {
       renderWinSyncPill(fwin, 'missPage');
@@ -4478,62 +4599,63 @@ function jumpLeaf(id, edId, target, opts = {}) {
   }
 }
 
-// 导出符合 W3C Web Annotation Data Model 与 IIIF Presentation API 3.0 的 JSON-LD
+function fnv1aHex(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+// 导出符合 W3C Web Annotation Data Model 的 JSON-LD（每条标注以查询与坐标哈希生成唯一标识）
 function exportWebAnnotation() {
   if (!LAST_RESULTS) return;
   trackEvent('export_w3c', { groups: LAST_RESULTS.results.length, editions_count: SELECTED_EDS.size, lang: LANG });
   const baseUri = (BUNDLE.public_iiif_base || 'https://oushiei120.github.io/hongloumeng-iiif-demo/guji').replace(/\/$/, '');
   const items = [];
+  const sigParts = [];
   LAST_RESULTS.results.forEach((qItem, qi) => {
     Object.values(qItem.by_edition).forEach(arr => {
       arr.forEach((h, hi) => {
-        const [x, y, w, hgt] = h.region_xywh;
+        const [x, y, w, hgt] = h.region_xywh.map(Math.round);
         const isAl = h.hit_type === 'aligned';
-        const edMeta = BUNDLE.editions.find(e => e.ed_id === h.ed_id) || {};
+        const sig = fnv1aHex(`${qItem.query}|${h.ed_id}|${h.page_no}|${x},${y},${w},${hgt}|${h.hit_type}|${hi}`);
+        sigParts.push(sig);
         items.push({
-          id: `${baseUri}/annotations/search/g${qi + 1}-${h.ed_id}-p${h.page_no}-${hi + 1}`,
+          id: `${baseUri}/annotations/search/${h.ed_id}-p${h.page_no}-${sig}`,
           type: "Annotation",
           motivation: isAl ? "linking" : "highlighting",
           body: [
-            { type: "TextualBody", value: h.matched_text, language: "zh-Hant", purpose: "transcribing" },
+            { type: "TextualBody", value: h.matched_text, language: "zh-Hant", purpose: "describing" },
             {
               type: "TextualBody",
-              value: isAl ? `Query: ${qItem.query} (Aligned via ${h.via_zh_name} p.${h.via_page} context anchor)` : `Query: ${qItem.query}`,
+              value: isAl
+                ? `OCR candidate region for query "${qItem.query}" (aligned via ${h.via_zh_name} p.${h.via_page}; verify original facsimile)`
+                : `OCR candidate region for query "${qItem.query}" (verify original facsimile)`,
               language: "en",
               purpose: "commenting"
             }
           ],
           target: {
             source: h.canvas_id,
-            partOf: {
-              id: h.manifest_url,
-              type: "Manifest",
-              label: {
-                "zh-Hans": [edMeta.zh_name || h.zh_name],
-                "zh-Hant": [edMeta.zh_hant_name || h.zh_name],
-                "ja": [edMeta.ja_name || h.ja_name],
-                "en": [edMeta.en_name || h.ed_id]
-              }
-            },
             selector: { type: "FragmentSelector", conformsTo: "http://www.w3.org/TR/media-frags/", value: `xywh=pixel:${x},${y},${w},${hgt}` }
           }
         });
       });
     });
   });
+  const pageSig = fnv1aHex(sigParts.join(',') || String(Date.now()));
   const annoPage = {
-    "@context": [
-      "http://www.w3.org/ns/anno.jsonld",
-      "http://iiif.io/api/presentation/3/context.json"
-    ],
-    id: `${baseUri}/annotations/search-export.jsonld`,
+    "@context": "http://www.w3.org/ns/anno.jsonld",
+    id: `${baseUri}/annotations/export-${pageSig}.jsonld`,
     type: "AnnotationPage",
     items
   };
   const blob = new Blob([JSON.stringify(annoPage, null, 2)], { type: 'application/ld+json;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'hongloumeng-iiif-annotations.jsonld';
+  a.download = `hongloumeng-annotations-${pageSig}.jsonld`;
   a.click();
 }
 

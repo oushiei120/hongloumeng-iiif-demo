@@ -335,10 +335,10 @@ const DOCS = {
       <section class="sec" id="sec-compare">
         <h2><span class="sec-num">04</span>多版本对比、基准模式与快捷键</h2>
         <ul>
-          <li><strong>多版本对比自动分组：</strong>对于出现多处的查询（如人物共现或通配词），系统把各抄本同回同位命中自动聚为一组「多版本对比」，按原书顺序排列；右侧顶栏与左侧结果顶部同步显示 <code>第 X / Y 处对比</code>。</li>
-          <li><strong>自动联合基准 vs. 固定单一基准：</strong>默认采用「自动联合基准（推荐）」，全部勾选版本联合检索再推选每组锚点，避免因单本缺回漏召；也可在「基准：」下拉框中固定以某一抄本（如庚辰本）作为唯一基准。</li>
-          <li><strong>视图与窗口联动：</strong>支持「诸本并观」「双窗对读」「单页细读」三种布局；拖拽左右分栏分隔线可调宽度（双击复位）；点窗口左上角 <code>×</code> 会同步取消左侧勾选。</li>
-          <li><strong>常用快捷键：</strong><kbd>Enter</kbd> 执行检索；<kbd>[</kbd> / <kbd>]</kbd> 切换上一处 / 下一处对比；<kbd>B</kbd> 显示或隐藏定位框；窗口内 <kbd>‹</kbd> / <kbd>›</kbd> 翻页、<kbd>⌖</kbd> 回到命中位置。</li>
+          <li><strong>多版本对比自动分组与回次筛选：</strong>对于出现多处的查询（如人物共现或通配词），系统把各版本同回同位命中自动聚为一组「多版本对比」，按原书顺序排列；右侧顶栏与左侧结果顶部同步显示 <code>第 X / Y 处对比</code>。可在「回次：」下拉框限定单个回次（如第 23 回）避免高频词被前文占满。</li>
+          <li><strong>自动联合基准 vs. 固定单一基准：</strong>默认采用「自动联合基准（推荐）」，全部勾选版本联合检索再推选每组锚点，避免因单本缺回漏召；也可在「基准：」下拉框中固定以某一版本（如庚辰本）作为唯一基准。</li>
+          <li><strong>联动翻页与视图切换：</strong>工具栏「联动翻页：关 / 开」（快捷键 <kbd>S</kbd>，默认关闭）开启后，任一窗口翻页时其余已开窗口按跨本对齐表自动跟跳；同页不重载无闪烁，缺回版本原地不动并标示缺回，无回号空白页不乱跳。支持「诸本并观」「双窗对读」「单页细读」三种布局；拖拽左右分栏分隔线可调宽度（双击复位）；点窗口左上角 <code>×</code> 会同步取消左侧勾选。</li>
+          <li><strong>常用快捷键：</strong><kbd>Enter</kbd> 执行检索；<kbd>[</kbd> / <kbd>]</kbd> 切换上一处 / 下一处对比；<kbd>S</kbd> 开关联动翻页；<kbd>B</kbd> 显示或隐藏定位框；窗口内 <kbd>‹</kbd> / <kbd>›</kbd> 翻页、<kbd>⌖</kbd> 回到命中位置。</li>
         </ul>
       </section>
 
@@ -375,10 +375,11 @@ const DOCS = {
             <tbody>
               <tr><td><code>?q=</code></td><td><code>病如西子胜三分</code></td><td>自动填入并执行主检索框查询（支持所有复合语法）</td></tr>
               <tr><td><code>&amp;lang=</code></td><td><code>zh</code> / <code>zh-Hant</code> / <code>ja</code> / <code>en</code></td><td>指定界面语言（亦兼容 <code>zh-TW</code>、<code>zh-HK</code>、<code>zh-CN</code>）</td></tr>
-              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-8</code></td><td>以短编号范围指定勾选的底本（1甲戌 2己卯 3庚辰 4舒序 5郑藏 6戚序 7梦稿 8甲辰）</td></tr>
+              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-9</code></td><td>以短编号范围指定勾选的底本（1甲戌 2己卯 3庚辰 4舒序 5郑藏 6戚序 7梦稿 8甲辰 9程甲）</td></tr>
+              <tr><td><code>&amp;ch=</code></td><td><code>23</code></td><td>将检索范围限定在指定回次（1–120）</td></tr>
               <tr><td><code>&amp;hit=</code></td><td><code>4</code></td><td>当命中多处对比时，直接定位到第 N 处对比组</td></tr>
-              <tr><td><code>&amp;base=</code></td><td><code>gengchen</code></td><td>指定固定单一基准抄本 ID（默认 <code>auto</code> 自动联合基准）</td></tr>
-              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>逐本精确坐标直达链接，多本可用英文分号 <code>;</code> 串联</td></tr>
+              <tr><td><code>&amp;base=</code></td><td><code>gengchen</code></td><td>指定固定单一基准版本 ID（默认 <code>auto</code> 自动联合基准）</td></tr>
+              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>固定版本、页码与坐标直达链接（多本用英文分号 <code>;</code> 串联；省略坐标则打开整页），正式引用默认采用此格式以防漂移</td></tr>
             </tbody>
           </table>
         </div>
@@ -388,21 +389,21 @@ const DOCS = {
         <h2><span class="sec-num">08</span>核心底本范围、局限与开源许可</h2>
         <div class="table-wrap">
           <table class="tbl">
-            <thead><tr><th>编号</th><th>版本简称</th><th>性质与存回口径</th><th>当前接入状态</th></tr></thead>
+            <thead><tr><th>编号</th><th>版本简称</th><th>性质与存回口径</th><th>影印页数与接入状态</th></tr></thead>
             <tbody>
-              <tr><td><code>001</code></td><td>甲戌本</td><td>清代抄本，存 16 回（1–8、13–16、25–28）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>002</code></td><td>己卯本</td><td>清代抄本，原抄 41 回又两半回（影印本另含配补 64、67 回）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>003</code></td><td>庚辰本</td><td>清代抄本，存 78 回（缺 64、67）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>004</code></td><td>舒序本</td><td>清代抄本，存 40 回（1–40）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>005</code></td><td>郑藏本</td><td>清代抄本，存 2 回（23–24，31 叶 = 62 面）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>006</code></td><td>戚序本</td><td>1975 影印有正大字石印本（属脂本系统），存 80 回</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>007</code></td><td>杨藏本·梦稿本</td><td>清代抄本，存 120 回（含配补回及后四十回）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>008</code></td><td>甲辰本</td><td>清代抄本，存 80 回（p.2695 注明末段据蒙府补）</td><td>全本 581 回已入检（含 IIIF v3）</td></tr>
-              <tr><td><code>009</code></td><td>程甲本</td><td>乾隆辛亥（1791）萃文书屋木活字原刻本，120 回</td><td>全本 3,234 页已入检（含 IIIF v3）</td></tr>
+              <tr><td><code>001</code></td><td>甲戌本</td><td>清代抄本（黑白影印），存 16 回（1–8、13–16、25–28）</td><td>489 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>002</code></td><td>己卯本</td><td>清代抄本整理影印（据 1980 上古《凡例》清除陶洙补抄/过录批改），原抄 41 回又两半回，另收嘉庆钞补 64、67 回</td><td>996 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>003</code></td><td>庚辰本</td><td>清代抄本（双开合拍），存 78 回（缺 64、67；17/18 原未分）</td><td>955 幅双开图已入检（IIIF v3）</td></tr>
+              <tr><td><code>004</code></td><td>舒序本</td><td>清代抄本，存 40 回（1–40）</td><td>1,242 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>005</code></td><td>郑藏本</td><td>清代残抄本，存 2 回（23–24）</td><td>62 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>006</code></td><td>戚序本</td><td>1975 影印有正大字石印本（出版说明记有描改与删减部分眉批），存 80 回</td><td>1,595 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>007</code></td><td>杨藏本·梦稿本</td><td>清代抄本，存 120 回（含 12 回程本抄配及后四十回）</td><td>1,364 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>008</code></td><td>甲辰本</td><td>清代抄本，存 80 回（p.2695 右侧明印其后文字据蒙府本补）</td><td>2,693 页全本已入检（IIIF v3）</td></tr>
+              <tr><td><code>009</code></td><td>程甲本</td><td>乾隆五十六年（1791）萃文书屋木活字印本，120 回</td><td>3,234 页全本已入检（IIIF v3）</td></tr>
             </tbody>
           </table>
         </div>
-        <p><strong>使用局限与许可：</strong>网页示范包当前公开第 1–3 回与第 23–24 回（共 12,630 页）；文字为 OCR 初稿，尚未逐页人工精校，遇墨污、涂改与夹批仍需人工目视原图核实。程序代码采用 <strong>MIT License</strong> 开源，整理文档与数据说明采用 <strong>CC BY-SA 4.0</strong> 开放许可。</p>
+        <p><strong>使用范围、局限与许可：</strong>系统 ver1.0 全量收录以上九种影印材料共 <strong>12,630 张影印图像</strong>（含 581 条版本内回次导航记录，按回静态分片载入）。底层文字为机器 OCR 初稿，未经逐页人工精校，遇墨污、涂改、夹批与整理配补页须目视原图并参照书志注记核实。程序代码采用 <strong>MIT License</strong> 开源，原创手册、元数据与索引说明采用 <strong>CC BY-SA 4.0</strong>，影印图像标记为 <strong>RightsStatements.org CNE/1.0</strong>（版权未评估，仅供非营利学术比勘）。</p>
       </section>
       <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
@@ -543,10 +544,11 @@ const DOCS = {
             <tbody>
               <tr><td><code>?q=</code></td><td><code>病如西子勝三分</code></td><td>自動填入並執行主檢索框查詢（支援所有複合語法）</td></tr>
               <tr><td><code>&amp;lang=</code></td><td><code>zh</code> / <code>zh-Hant</code> / <code>ja</code> / <code>en</code></td><td>指定介面語言（亦相容 <code>zh-TW</code>、<code>zh-HK</code>、<code>zh-CN</code>）</td></tr>
-              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-8</code></td><td>以短編號範圍指定勾選底本（1甲戌 2己卯 3庚辰 4舒序 5鄭藏 6戚序 7夢稿 8甲辰）</td></tr>
+              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-9</code></td><td>以短編號範圍指定勾選底本（1甲戌 2己卯 3庚辰 4舒序 5鄭藏 6戚序 7夢稿 8甲辰 9程甲）</td></tr>
+              <tr><td><code>&amp;ch=</code></td><td><code>23</code></td><td>將檢索範圍限定於指定回次（1–120）</td></tr>
               <tr><td><code>&amp;hit=</code></td><td><code>4</code></td><td>當命中多處對比時，直接定位到第 N 處對比組</td></tr>
-              <tr><td><code>&amp;base=</code></td><td><code>gengchen</code></td><td>指定固定單一基準抄本 ID（預設 <code>auto</code> 自動聯合基準）</td></tr>
-              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>逐本精確座標直達連結，多本可用英文分號 <code>;</code> 串聯</td></tr>
+              <tr><td><code>&amp;base=</code></td><td><code>gengchen</code></td><td>指定固定單一基準版本 ID（預設 <code>auto</code> 自動聯合基準）</td></tr>
+              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>固定版本、頁碼與座標直達連結（多本以 <code>;</code> 串聯；省略座標即開啟整頁），正式引用預設採用此格式</td></tr>
             </tbody>
           </table>
         </div>
@@ -556,21 +558,21 @@ const DOCS = {
         <h2><span class="sec-num">08</span>核心底本範圍、局限與開源許可</h2>
         <div class="table-wrap">
           <table class="tbl">
-            <thead><tr><th>編號</th><th>版本簡稱</th><th>性質與存回口徑</th><th>目前接入狀態</th></tr></thead>
+            <thead><tr><th>編號</th><th>版本簡稱</th><th>性質與存回口徑</th><th>影印頁數與接入狀態</th></tr></thead>
             <tbody>
-              <tr><td><code>001</code></td><td>甲戌本</td><td>清代抄本，存 16 回（1–8、13–16、25–28）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>002</code></td><td>己卯本</td><td>清代抄本，原抄 41 回又兩半回（影印本另含配補 64、67 回）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>003</code></td><td>庚辰本</td><td>清代抄本，存 78 回（缺 64、67）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>004</code></td><td>舒序本</td><td>清代抄本，存 40 回（1–40）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>005</code></td><td>鄭藏本</td><td>清代抄本，存 2 回（23–24，31 葉 = 62 面）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>006</code></td><td>戚序本</td><td>1975 影印有正大字石印本（屬脂本系統），存 80 回</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>007</code></td><td>楊藏本·夢稿本</td><td>清代抄本，存 120 回（含配補回及後四十回）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>008</code></td><td>甲辰本</td><td>清代抄本，存 80 回（p.2695 註明末段據蒙府補）</td><td>全本 581 回已入檢（含 IIIF v3）</td></tr>
-              <tr><td><code>009</code></td><td>程甲本</td><td>乾隆辛亥（1791）萃文書屋木活字原刻本，120 回</td><td>全本 3,234 頁已入檢（含 IIIF v3）</td></tr>
+              <tr><td><code>001</code></td><td>甲戌本</td><td>清代抄本（黑白影印），存 16 回（1–8、13–16、25–28）</td><td>489 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>002</code></td><td>己卯本</td><td>清代抄本整理影印（據 1980 上古《凡例》清除陶洙補抄與過錄批改），原抄 41 回又兩半回，另收嘉慶鈔補 64、67 回</td><td>996 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>003</code></td><td>庚辰本</td><td>清代抄本（雙開合拍），存 78 回（缺 64、67；17/18 原未分）</td><td>955 幅雙開圖已入檢（IIIF v3）</td></tr>
+              <tr><td><code>004</code></td><td>舒序本</td><td>清代抄本，存 40 回（1–40）</td><td>1,242 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>005</code></td><td>鄭藏本</td><td>清代殘抄本，存 2 回（23–24）</td><td>62 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>006</code></td><td>戚序本</td><td>1975 影印有正大字石印本（出版說明記有描改與刪減部分眉批），存 80 回</td><td>1,595 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>007</code></td><td>楊藏本·夢稿本</td><td>清代抄本，存 120 回（含 12 回程本抄配及後四十回）</td><td>1,364 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>008</code></td><td>甲辰本</td><td>清代抄本，存 80 回（p.2695 右側明印其後文字據蒙府本補）</td><td>2,693 頁全本已入檢（IIIF v3）</td></tr>
+              <tr><td><code>009</code></td><td>程甲本</td><td>乾隆五十六年（1791）萃文書屋木活字印本，120 回</td><td>3,234 頁全本已入檢（IIIF v3）</td></tr>
             </tbody>
           </table>
         </div>
-        <p><strong>使用局限與許可：</strong>網頁示範包目前公開第 1–3 回與第 23–24 回（共 12,630 頁）；文字為 OCR 初稿，引用時請以原圖為準。程式碼採 <strong>MIT License</strong>，文件採 <strong>CC BY-SA 4.0</strong>。</p>
+        <p><strong>使用範圍、局限與許可：</strong>ver1.0 全量收錄以上九種影印材料共 <strong>12,630 張影印圖像</strong>（581 條版本內回次導航記錄），另支援聯動翻頁（快速鍵 <kbd>S</kbd>）與回次篩選。文字為 OCR 初稿，引用時請以原圖為準。程式碼採 <strong>MIT License</strong>，原創文件與索引說明採 <strong>CC BY-SA 4.0</strong>，影像標記 <strong>RightsStatements.org CNE/1.0</strong>。</p>
       </section>
       <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
@@ -672,8 +674,8 @@ const DOCS = {
         <ul>
           <li><strong>対照グループの自動統合：</strong>複数箇所がヒットする検索は同回・同位置ごとにグループ化され、<code>第 X / Y 件対照</code> で前後移動できます。</li>
           <li><strong>自動統合基準 vs. 固定基準：</strong>既定は全選択本から最適アンカーを選ぶ「自動統合基準」。特定の底本（例：庚辰本）を固定することもできます。</li>
-          <li><strong>レイアウトと操作：</strong>「諸本並列」「二窓対照」「一葉精覧」、左欄リサイズ、窓の <code>×</code> と左選択の連動に対応。</li>
-          <li><strong>ショートカット：</strong><kbd>Enter</kbd> 検索、<kbd>[</kbd> / <kbd>]</kbd> 前後の対照組、<kbd>B</kbd> 字枠表示切替、<kbd>‹</kbd> / <kbd>›</kbd> 葉送り、<kbd>⌖</kbd> 該当箇所へ戻る。</li>
+          <li><strong>レイアウトと連動送り：</strong>「諸本並列」「二窓対照」「一葉精覧」、左欄リサイズ、窓の <code>×</code> 連動に対応。「連動送り：切 / 入」（<kbd>S</kbd> キー・既定オフ）をオンにすると、任意の窓でページ送りした際、他版本が対応ページへ自動追従します（欠回本・空白頁は元位置を維持）。</li>
+          <li><strong>ショートカット：</strong><kbd>Enter</kbd> 検索、<kbd>[</kbd> / <kbd>]</kbd> 前後の対照組、<kbd>S</kbd> 連動送り切替、<kbd>B</kbd> 字枠表示切替、<kbd>‹</kbd> / <kbd>›</kbd> ページ送り、<kbd>⌖</kbd> 該当箇所へ戻る。</li>
         </ul>
       </section>
 
@@ -710,10 +712,11 @@ const DOCS = {
             <tbody>
               <tr><td><code>?q=</code></td><td><code>病如西子勝三分</code></td><td>語句や複合構文を自動入力して検索実行</td></tr>
               <tr><td><code>&amp;lang=</code></td><td><code>zh</code> / <code>zh-Hant</code> / <code>ja</code> / <code>en</code></td><td>表示言語を指定</td></tr>
-              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-8</code></td><td>対象底本を番号範囲で指定（1甲戌〜8甲辰）</td></tr>
+              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-9</code></td><td>対象底本を番号範囲で指定（1甲戌〜9程甲）</td></tr>
+              <tr><td><code>&amp;ch=</code></td><td><code>23</code></td><td>検索対象を指定回次（1–120）に絞り込む</td></tr>
               <tr><td><code>&amp;hit=</code></td><td><code>4</code></td><td>複数対照のうち N 番目を直接開く</td></tr>
               <tr><td><code>&amp;base=</code></td><td><code>gengchen</code></td><td>固定基準底本 ID を指定（既定 <code>auto</code>）</td></tr>
-              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>座標付き直接リンク（<code>;</code> 区切りで複数本可）</td></tr>
+              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>座標固定リンク（<code>;</code> 区切りで複数本可・座標省略時は全頁表示）。正式引用の既定形式</td></tr>
             </tbody>
           </table>
         </div>
@@ -723,21 +726,21 @@ const DOCS = {
         <h2><span class="sec-num">08</span>収録底本一覧とライセンス</h2>
         <div class="table-wrap">
           <table class="tbl">
-            <thead><tr><th>ID</th><th>略称</th><th>種別・現存状況</th><th>状態</th></tr></thead>
+            <thead><tr><th>ID</th><th>略称</th><th>種別・現存状況</th><th>収録画像数</th></tr></thead>
             <tbody>
-              <tr><td><code>001</code></td><td>甲戌本</td><td>清代鈔本・16回（1–8、13–16、25–28）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>002</code></td><td>己卯本</td><td>清代鈔本・原鈔41回半2箇所（影印に補配64・67回を含む）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>003</code></td><td>庚辰本</td><td>清代鈔本・78回（64・67欠）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>004</code></td><td>舒序本</td><td>清代鈔本・40回（1–40）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>005</code></td><td>鄭蔵本</td><td>清代鈔本・2回（23–24、31丁＝62頁）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>006</code></td><td>戚序本</td><td>1975影印有正大字石印本（脂本系）・80回</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>007</code></td><td>楊蔵本・夢稿本</td><td>清代鈔本・120回（補配・後40回を含む）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>008</code></td><td>甲辰本</td><td>清代鈔本・80回（p.2695 に蒙府本補記）</td><td>全文 OCR 済・全量公開版収録</td></tr>
-              <tr><td><code>009</code></td><td>程甲本</td><td>乾隆辛亥（1791）萃文書屋木活字原刊・120回</td><td>全本 3,234 画像収録済（IIIF v3）</td></tr>
+              <tr><td><code>001</code></td><td>甲戌本</td><td>清代鈔本（モノクロ影印）・16回（1–8、13–16、25–28）</td><td>489 画像（IIIF v3）</td></tr>
+              <tr><td><code>002</code></td><td>己卯本</td><td>清代鈔本整理影印（1980上古『凡例』により陶洙補写・過録批語除去）・原鈔41回余＋嘉慶補写64・67回</td><td>996 画像（IIIF v3）</td></tr>
+              <tr><td><code>003</code></td><td>庚辰本</td><td>清代鈔本（見開き撮影）・78回（64・67欠、17/18原未分）</td><td>955 見開き画像（IIIF v3）</td></tr>
+              <tr><td><code>004</code></td><td>舒序本</td><td>清代鈔本・40回（1–40）</td><td>1,242 画像（IIIF v3）</td></tr>
+              <tr><td><code>005</code></td><td>鄭蔵本</td><td>清代残鈔本・2回（23–24）</td><td>62 画像（IIIF v3）</td></tr>
+              <tr><td><code>006</code></td><td>戚序本</td><td>1975影印有正大字石印本（整理注記あり）・80回</td><td>1,595 画像（IIIF v3）</td></tr>
+              <tr><td><code>007</code></td><td>楊蔵本・夢稿本</td><td>清代鈔本・120回（程本補写12回・後40回を含む）</td><td>1,364 画像（IIIF v3）</td></tr>
+              <tr><td><code>008</code></td><td>甲辰本</td><td>清代鈔本・80回（p.2695 以降蒙府本補綴）</td><td>2,693 画像（IIIF v3）</td></tr>
+              <tr><td><code>009</code></td><td>程甲本</td><td>乾隆56年（1791）萃文書屋木活字印本・120回</td><td>3,234 画像（IIIF v3）</td></tr>
             </tbody>
           </table>
         </div>
-        <p>全量公開版範囲は第1〜3回・第23〜24回（計12,630葉）。コードは <strong>MIT License</strong>、文書は <strong>CC BY-SA 4.0</strong> で公開します。</p>
+        <p>ver1.0 は上記 9 資料・計 <strong>12,630 画像</strong>（581 回次ナビゲーション）を全量公開しています。コードは <strong>MIT License</strong>、自作解説文書・書誌メタデータは <strong>CC BY-SA 4.0</strong>、影印画像は <strong>RightsStatements.org CNE/1.0</strong>（非営利学術利用向け）とします。</p>
       </section>
       <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
@@ -839,34 +842,34 @@ const DOCS = {
         <ul>
           <li><strong>Automatic Grouping:</strong> Multi-hit queries cluster matching leaves by chapter and position into ordered comparison sets (<code>Comparison X / Y</code>).</li>
           <li><strong>Auto-Union vs. Fixed Base:</strong> Auto-union searches all selected witnesses first so no single witness's lacuna drops hits; switch <strong>Base:</strong> to lock a single reference edition (e.g., Gengchen MS).</li>
-          <li><strong>Layouts &amp; Controls:</strong> Parallel, 2-Up, and Single views; resizable left drawer; closing a window (<code>×</code>) unchecks it on the left.</li>
-          <li><strong>Shortcuts:</strong> <kbd>Enter</kbd> search, <kbd>[</kbd> / <kbd>]</kbd> prev/next comparison set, <kbd>B</kbd> toggle boxes, <kbd>‹</kbd> / <kbd>›</kbd> turn leaf, <kbd>⌖</kbd> refocus hit.</li>
+          <li><strong>Layouts &amp; Synced Page Turning:</strong> Parallel, 2-Up, and Single views; resizable drawer; closing a window (<code>×</code>) unchecks it on the left. Toggle <strong>Sync: Off / On</strong> (<kbd>S</kbd>, default off) so turning a page in any window automatically jumps other open editions to their aligned facsimile page (missing chapters and unassigned blank pages stay put).</li>
+          <li><strong>Shortcuts:</strong> <kbd>Enter</kbd> search, <kbd>[</kbd> / <kbd>]</kbd> prev/next comparison set, <kbd>S</kbd> toggle synced turning, <kbd>B</kbd> toggle boxes, <kbd>‹</kbd> / <kbd>›</kbd> turn page, <kbd>⌖</kbd> refocus hit.</li>
         </ul>
       </section>
 
       <section class="sec" id="sec-cite">
-        <h2><span class="sec-num">05</span>Citations &amp; Client-Side Leaf Clipping</h2>
-        <p><strong>Cite Modal:</strong> Toggle editions to cite and switch among 5 formats: <code>Merged Footnote</code> (default: single compact footnote + one <code>?q=...&amp;eds=...&amp;hit=...</code> link), <code>Per-Edition</code> (with <code>?at=</code> coordinate links), <code>Markdown</code>, <code>BibTeX</code>, and <code>Cite Keys</code> (e.g., <code>001-p0101</code>).</p>
-        <p><strong>Leaf Clipping (<code>✂ Clip</code>):</strong> Pure client-side Canvas tool rendering the facsimile crop, boxes, and bibliographic caption bar to PNG (4 crop scopes × 4 box styles). One-click Copy Image, Download PNG, or Copy Citation.</p>
+        <h2><span class="sec-num">05</span>Citations &amp; Client-Side Page Clipping</h2>
+        <p><strong>Cite Modal:</strong> Switch between <code>Search Result Group</code> and <code>Currently Viewed Pages</code>, toggle editions, and copy in 5 formats: <code>Merged Footnote</code> (default: edition, chapter, facsimile page + fixed coordinate link <code>?at=</code> without turning OCR strings into textual variants), <code>Per-Edition</code>, <code>Markdown</code>, <code>BibTeX</code>, and <code>Cite Keys</code> (e.g., <code>001-p0101</code>).</p>
+        <p><strong>Page Clipping (<code>✂ Clip</code>):</strong> Pure client-side Canvas tool rendering the facsimile crop, boxes, and bibliographic caption bar to PNG (4 crop scopes × 4 box styles). One-click Copy Image, Download PNG, or Copy Citation.</p>
         <figure class="fig">
           <img src="manual_assets/03_cite_and_clip.png" alt="Clip and Cite dialogs" />
-          <figcaption>Figure 3. Left: Leaf Clip PNG modal (001-p0101 Jiaxu MS). Right: Cite modal with merged footnote and deep link.</figcaption>
+          <figcaption>Figure 3. Left: Page Clip PNG modal (001-p0101 Jiaxu MS). Right: Cite modal with merged footnote and fixed coordinate link.</figcaption>
         </figure>
       </section>
 
       <section class="sec" id="sec-bib">
-        <h2><span class="sec-num">06</span>12-Edition Bibliography &amp; Open Exports</h2>
-        <p>Open the <strong>Editions (8)</strong> tab and click <strong>Metadata</strong> to browse structured bibliography for 12 early witnesses, separating <strong>Original MS/Print Metadata</strong> from <strong>Digitized Facsimile Copy</strong>.</p>
+        <h2><span class="sec-num">06</span>Edition Bibliography &amp; Open Exports</h2>
+        <p>Open the <strong>Editions (9)</strong> tab and click <strong>Metadata</strong> to browse structured bibliography for 9 core indexed editions (+ 3 reference entries), separating <strong>Original MS/Print Metadata</strong> from <strong>Digitized Facsimile Copy</strong>.</p>
         <p>Export search results as Excel-ready <strong>CSV</strong> or <strong>W3C Web Annotation (JSON-LD)</strong>. Facsimile collections are served as <strong>IIIF Presentation v3</strong> manifests compatible with Mirador 3.</p>
         <figure class="fig">
-          <img src="manual_assets/05_edition_info.png" alt="12-edition bibliography modal" />
+          <img src="manual_assets/05_edition_info.png" alt="Edition bibliography modal" />
           <figcaption>Figure 4. Structured bibliography modal distinguishing original holdings from digitized facsimiles.</figcaption>
         </figure>
       </section>
 
       <section class="sec" id="sec-i18n">
         <h2><span class="sec-num">07</span>4-Language Interface &amp; URL Deep Links</h2>
-        <p>Both the search app and this manual support <strong>Simplified Chinese (<code>zh</code>), Traditional Chinese (<code>zh-Hant</code>), Japanese (<code>ja</code>), and English (<code>en</code>)</strong> across all menus, tooltips, modals, citation exports, and leaf captions.</p>
+        <p>Both the search app and this manual support <strong>Simplified Chinese (<code>zh</code>), Traditional Chinese (<code>zh-Hant</code>), Japanese (<code>ja</code>), and English (<code>en</code>)</strong> across all menus, tooltips, modals, citation exports, and captions.</p>
         <figure class="fig">
           <img src="manual_assets/04_multilingual_ui.png" alt="Four-language UI showcase" />
           <figcaption>Figure 5. Live 4-language interface (SC, TC, JA, and EN).</figcaption>
@@ -877,10 +880,11 @@ const DOCS = {
             <tbody>
               <tr><td><code>?q=</code></td><td><code>病如西子胜三分</code></td><td>Pre-fill and execute query (supports full syntax)</td></tr>
               <tr><td><code>&amp;lang=</code></td><td><code>zh</code> / <code>zh-Hant</code> / <code>ja</code> / <code>en</code></td><td>Force interface language (accepts <code>zh-TW</code>, <code>zh-HK</code>, <code>zh-CN</code>)</td></tr>
-              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-8</code></td><td>Compact edition range (1=Jiaxu … 8=Jiachen)</td></tr>
+              <tr><td><code>&amp;eds=</code></td><td><code>1-4,6-9</code></td><td>Compact edition range (1=Jiaxu … 9=Cheng A)</td></tr>
+              <tr><td><code>&amp;ch=</code></td><td><code>23</code></td><td>Restrict search to a single chapter (1–120)</td></tr>
               <tr><td><code>&amp;hit=</code></td><td><code>4</code></td><td>Open the Nth comparison set directly</td></tr>
               <tr><td><code>&amp;base=</code></td><td><code>gengchen</code></td><td>Lock a fixed base edition ID (default <code>auto</code>)</td></tr>
-              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>Direct coordinate link (chain multiple with <code>;</code>)</td></tr>
+              <tr><td><code>?at=</code></td><td><code>jiaxu:101:x,y,w,h</code></td><td>Fixed coordinate link (chain multiple with <code>;</code>; omit box for whole page). Default format for scholarly citations</td></tr>
             </tbody>
           </table>
         </div>
@@ -890,21 +894,21 @@ const DOCS = {
         <h2><span class="sec-num">08</span>Core Editions, Scope &amp; License</h2>
         <div class="table-wrap">
           <table class="tbl">
-            <thead><tr><th>ID</th><th>Edition</th><th>Type &amp; Extant Chapters</th><th>Status</th></tr></thead>
+            <thead><tr><th>ID</th><th>Edition</th><th>Type &amp; Extant Chapters</th><th>Digitized Pages</th></tr></thead>
             <tbody>
-              <tr><td><code>001</code></td><td>Jiaxu MS</td><td>Qing MS, 16 chs. (1–8, 13–16, 25–28)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>002</code></td><td>Jimao MS</td><td>Qing MS, 41.5+ original chs. (+ supplied 64, 67)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>003</code></td><td>Gengchen MS</td><td>Qing MS, 78 chs. (lacks 64, 67)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>004</code></td><td>Shuxu MS</td><td>Qing MS, 40 chs. (1–40)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>005</code></td><td>Zhengcang MS</td><td>Qing MS, 2 chs. (23–24; 31 folded leaves = 62 pp.)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>006</code></td><td>Qixu (Youzheng)</td><td>1975 reprint of 1911–12 stone lithograph, 80 chs.</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>007</code></td><td>Menggao MS</td><td>Qing MS, 120 chs. (incl. supplied &amp; back 40)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>008</code></td><td>Jiachen MS</td><td>Qing MS, 80 chs. (p.2695 note supplements end from Mengfu)</td><td>OCR 100% · In web v1.0</td></tr>
-              <tr><td><code>009</code></td><td>Chengjia (1791)</td><td>Cuiwen Shuwu wooden movable-type print, 120 chs.</td><td>Full 3,234 pp. live (IIIF v3)</td></tr>
+              <tr><td><code>001</code></td><td>Jiaxu MS</td><td>Qing MS (B&amp;W facsimile), 16 chs. (1–8, 13–16, 25–28)</td><td>489 pp. (IIIF v3)</td></tr>
+              <tr><td><code>002</code></td><td>Jimao MS</td><td>Qing MS edited facsimile (1980 Fanli removed Tao Zhu's additions/notes), 41.5+ orig. chs. + Jiaqing-era 64, 67</td><td>996 pp. (IIIF v3)</td></tr>
+              <tr><td><code>003</code></td><td>Gengchen MS</td><td>Qing MS (double-page openings), 78 chs. (lacks 64, 67; Chs. 17–18 undivided)</td><td>955 openings (IIIF v3)</td></tr>
+              <tr><td><code>004</code></td><td>Shuxu MS</td><td>Qing MS, 40 chs. (1–40)</td><td>1,242 pp. (IIIF v3)</td></tr>
+              <tr><td><code>005</code></td><td>Zheng MS</td><td>Qing fragment MS, 2 chs. (23–24)</td><td>62 pp. (IIIF v3)</td></tr>
+              <tr><td><code>006</code></td><td>Qixu (Youzheng)</td><td>1975 reprint of 1911–12 stone lithograph (preface notes retouching &amp; omitted top notes), 80 chs.</td><td>1,595 pp. (IIIF v3)</td></tr>
+              <tr><td><code>007</code></td><td>Menggao MS</td><td>Qing MS, 120 chs. (12 Cheng-supplied chs. + back 40)</td><td>1,364 pp. (IIIF v3)</td></tr>
+              <tr><td><code>008</code></td><td>Jiachen MS</td><td>Qing MS, 80 chs. (p.2695 right margin notes continuation supplied from Mengfu MS)</td><td>2,693 pp. (IIIF v3)</td></tr>
+              <tr><td><code>009</code></td><td>Cheng A (1791)</td><td>Cuiwen Shuwu wooden movable-type print, 120 chs.</td><td>3,234 pp. (IIIF v3)</td></tr>
             </tbody>
           </table>
         </div>
-        <p><strong>Pilot Scope &amp; License:</strong> Web v1.0 exposes Chs. 1–3 and 23–24 (12,630 leaves). Code is released under <strong>MIT License</strong>; documentation under <strong>CC BY-SA 4.0</strong>.</p>
+        <p><strong>Scope &amp; License:</strong> ver1.0 publishes all 9 core facsimile packets totaling <strong>12,630 digitized pages</strong> (581 per-edition chapter navigation entries). Code is released under <strong>MIT License</strong>; original documentation and metadata under <strong>CC BY-SA 4.0</strong>; facsimile images carry <strong>RightsStatements.org CNE/1.0</strong> (non-commercial scholarly use).</p>
       </section>
       <footer class="foot">Hongloumeng Collation (hongloumeng-collation ver1.0) · IIIF Presentation v3 · Open-source for verifiable textual scholarship</footer>
     `
